@@ -1,0 +1,15 @@
+# OS / éditeurs
+.DS_Store
+.idea/
+.vscode/
+
+# Claude Code — réglages et état locaux
+.claude/settings.local.json
+.claude/.cc-writes/
+
+# BMAD — réponses d'installation personnelles
+_bmad/config.user.toml
+
+# Secrets
+.env
+.env.*
