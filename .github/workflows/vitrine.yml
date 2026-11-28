@@ -1,0 +1,59 @@
+# Publie la vitrine d'architecture sur GitHub Pages.
+# La source reste un fragment HTML unique (vitrine.html, sans doctype ni <head>) :
+# ce workflow l'enveloppe dans un document complet au moment du build,
+# pour ne jamais maintenir deux copies.
+name: Vitrine
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "_bmad-output/planning-artifacts/architecture/architecture-jimi-and-the-wolf-2026-11-28/vitrine.html"
+      - ".github/workflows/vitrine.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  VITRINE_SRC: _bmad-output/planning-artifacts/architecture/architecture-jimi-and-the-wolf-2026-11-28/vitrine.html
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Envelopper le fragment dans un document complet
+        run: |
+          mkdir -p _site
+          {
+            printf '%s\n' '<!doctype html>' '<html lang="fr">' \
+              '<meta charset="utf-8">' \
+              '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">' \
+              '<style>body{margin:0}</style>'
+            cat "$VITRINE_SRC"
+            printf '%s\n' '</html>'
+          } > _site/index.html
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
