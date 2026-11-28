@@ -252,7 +252,7 @@ footer { color: var(--ink-2); font-size: 14px; border-top: 1px solid var(--line)
     <div class="prose">
       <p>Le code suit une architecture hexagonale allégée. Au centre, le <strong>domaine</strong> décrit le métier en PHP pur : une marque, un modèle, une apparition, un artiste. Il ne connaît ni Symfony, ni la base de données, ni YouTube.</p>
       <p>Autour, la couche <strong>application</strong> exprime les actions (publier une apparition, signaler une erreur). Tout à l'extérieur, l'<strong>infrastructure</strong> branche les outils : Doctrine pour la base, EasyAdmin pour le back-office, l'API YouTube, le mail.</p>
-      <p>Cette règle n'est pas une bonne intention. L'outil <code>deptrac</code> la vérifie à chaque commit et bloque la fusion si une couche importe ce qu'elle ne doit pas voir. C'est pour elle que le mapping Doctrine est en XML, hors des classes du domaine.</p>
+      <p>Cette règle n'est pas une bonne intention. L'outil <code>deptrac</code> la vérifie dans la CI et bloque la fusion si une couche importe ce qu'elle ne doit pas voir. C'est pour elle que le mapping Doctrine est en XML, hors des classes du domaine.</p>
     </div>
     <div style="display:grid; gap:12px; min-width:0">
       <div class="diagram">
@@ -270,9 +270,9 @@ footer { color: var(--ink-2); font-size: 14px; border-top: 1px solid var(--line)
         </svg>
       </div>
       <div class="modules">
-        <div class="mod"><b>Catalogue</b><span>Marques, modèles, morceaux, artistes, apparitions</span></div>
-        <div class="mod"><b>Médias</b><span>Vidéos YouTube, leur disponibilité, les images</span></div>
-        <div class="mod"><b>Retours</b><span>Les précisions envoyées par les visiteurs</span></div>
+        <div class="mod"><b>Catalogue</b><span>Marques, modèles, morceaux, artistes, apparitions et leurs vidéos</span></div>
+        <div class="mod"><b>Médias</b><span>Les images, leurs variantes et leurs crédits</span></div>
+        <div class="mod"><b>Retours</b><span>Les précisions envoyées par les visiteurs, jusqu'à leur purge</span></div>
         <div class="mod"><b>Identité</b><span>Les comptes du back-office et leurs droits</span></div>
       </div>
     </div>
@@ -297,7 +297,7 @@ footer { color: var(--ink-2); font-size: 14px; border-top: 1px solid var(--line)
     </details>
 
     <details class="dec">
-      <summary><span class="ad">AD-6</span><span class="q">Quel outil pour le back-office où l'auteur saisit le catalogue ?</span><span class="pick">EasyAdmin</span></summary>
+      <summary><span class="ad">AD-6 · AD-7</span><span class="q">Quel outil pour le back-office où l'auteur saisit le catalogue ?</span><span class="pick">EasyAdmin</span></summary>
       <div class="dec-body">
         <div><div class="caps">Le dilemme</div><p>Le back-office doit reprendre la charte du site et pouvoir s'ouvrir un jour à des contributeurs (v2), sans tout réécrire.</p></div>
         <div><div class="caps">Les options</div><ul><li>Sulu : un CMS complet, trop lourd pour un catalogue.</li><li>React Admin : une seconde pile technique à maintenir.</li><li>EasyAdmin : natif Symfony, thémable depuis sa version 5.4.</li></ul></div>
@@ -327,13 +327,13 @@ footer { color: var(--ink-2); font-size: 14px; border-top: 1px solid var(--line)
       <summary><span class="ad">AD-12</span><span class="q">Quelle taille donner à la fenêtre YouTube ?</span><span class="pick">356 × 200</span></summary>
       <div class="dec-body">
         <div><div class="caps">Le dilemme</div><p>Les règles de YouTube imposent une fenêtre d'au moins 200 × 200 pixels, sans rien posé dessus. L'UX voulait un lecteur discret.</p></div>
-        <div><div class="caps">Les options</div><ul><li>Une barre basse fine : interdite par YouTube.</li><li>Une barre haute avec une vidéo 16:9 de 200 px de haut.</li></ul></div>
+        <div><div class="caps">Les options</div><ul><li>Une barre fine, avec une vidéo de moins de 200 px de haut : refusée par les règles de YouTube.</li><li>Une barre haute avec une vidéo 16:9 de 200 px de haut.</li></ul></div>
         <div class="chosen"><div class="caps">Le choix</div><p>356 × 200 px sur ordinateur, une vignette carrée de 200 × 200 px sur mobile. On redimensionne en CSS sans jamais déplacer l'iframe, sinon la vidéo redémarrerait. Les modales s'arrêtent au bord du lecteur.</p></div>
       </div>
     </details>
 
     <details class="dec">
-      <summary><span class="ad">AD-13 · AD-14</span><span class="q">Qui décide qu'une vidéo n'est plus disponible ?</span><span class="pick">Le serveur</span></summary>
+      <summary><span class="ad">AD-13</span><span class="q">Qui décide qu'une vidéo n'est plus disponible ?</span><span class="pick">Le serveur</span></summary>
       <div class="dec-body">
         <div><div class="caps">Le dilemme</div><p>Une vidéo peut être supprimée, rendue privée ou bloquée dans un pays. Si chaque navigateur en jugeait seul, un visiteur bloqué en Allemagne ferait disparaître le passage pour tout le monde.</p></div>
         <div><div class="caps">Les options</div><ul><li>Le navigateur signale et masque.</li><li>Le serveur interroge YouTube chaque jour et tranche seul.</li></ul></div>
@@ -345,7 +345,7 @@ footer { color: var(--ink-2); font-size: 14px; border-top: 1px solid var(--line)
       <summary><span class="ad">AD-15</span><span class="q">Comment mesurer l'audience sans bandeau de cookies ?</span><span class="pick">Umami</span></summary>
       <div class="dec-body">
         <div><div class="caps">Le dilemme</div><p>Le projet doit savoir si les liens partagés ramènent du monde, sans pister les visiteurs ni payer d'abonnement.</p></div>
-        <div><div class="caps">Les options</div><ul><li>Google Analytics : cookies et consentement.</li><li>Plausible ou Fathom hébergés : payants.</li><li>Umami auto-hébergé : gratuit, sans cookie.</li></ul></div>
+        <div><div class="caps">Les options</div><ul><li>Google Analytics : cookies et bandeau de consentement.</li><li>Umami auto-hébergé : gratuit, sans cookie.</li></ul></div>
         <div class="chosen"><div class="caps">Le choix</div><p>Umami sur le même serveur. Un marqueur <code>?via=partage</code> est ajouté au lien au moment où on le copie, compté à l'arrivée, puis retiré de l'adresse.</p></div>
       </div>
     </details>
@@ -355,7 +355,7 @@ footer { color: var(--ink-2); font-size: 14px; border-top: 1px solid var(--line)
       <div class="dec-body">
         <div><div class="caps">Le dilemme</div><p>Le budget est minimal et chaque service managé crée une dépendance. Il faut pourtant des sauvegardes sérieuses et des déploiements sans casse.</p></div>
         <div><div class="caps">Les options</div><ul><li>Un PaaS : simple, mais payant dès qu'il faut une base et un worker.</li><li>Un VPS avec Docker Compose : quelques euros par mois, tout sous contrôle.</li></ul></div>
-        <div class="chosen"><div class="caps">Le choix</div><p>Un VPS, choisi après un comparatif (Hetzner, OVH, Scaleway). Une image construite par GitHub Actions, publiée sur GHCR. Une sauvegarde chiffrée chaque nuit vers Backblaze B2, dont les clés vivent aussi hors du serveur.</p></div>
+        <div class="chosen"><div class="caps">Le choix</div><p>Un VPS, choisi après un comparatif (Hetzner, OVH, Scaleway). Une image construite par GitHub Actions, publiée sur GHCR. Une sauvegarde chiffrée chaque nuit vers un stockage gratuit hors de l'hébergeur (Backblaze B2 ou Cloudflare R2), dont les clés vivent aussi hors du serveur.</p></div>
       </div>
     </details>
 
@@ -378,7 +378,7 @@ footer { color: var(--ink-2); font-size: 14px; border-top: 1px solid var(--line)
   </div>
   <div class="yt">
     <div class="fact"><b>200 × 200 px</b><span>La taille minimale d'une fenêtre YouTube intégrée. Elle a fixé la vignette mobile.</span></div>
-    <div class="fact"><b>10 000</b><span>Unités de quota gratuites par jour sur la Data API. Elles se réinitialisent chaque nuit.</span></div>
+    <div class="fact"><b>10 000</b><span>Unités de quota gratuites par jour sur la Data API. Elles se réinitialisent chaque jour.</span></div>
     <div class="fact"><b>50</b><span>Vidéos vérifiées pour une seule unité de quota. Le catalogue de lancement tient en un appel.</span></div>
   </div>
 </section>
@@ -439,7 +439,7 @@ footer { color: var(--ink-2); font-size: 14px; border-top: 1px solid var(--line)
       text: "Chaque changement de page émet un seul événement, app:page-change. Le module de mesure envoie alors une page vue à Umami, servi sur un sous-domaine par le même proxy. Aucun cookie, aucune donnée personnelle.",
       on: ["content", "proxy", "umami", "a-content-proxy", "a-proxy-umami"], keep: ["player"] },
     { title: "5. La nuit, vérifier les vidéos",
-      text: "Chaque jour, le worker interroge la YouTube Data API par lots de 50 vidéos. Une vidéo supprimée, privée ou non intégrable est marquée indisponible en base, et l'auteur reçoit une alerte. Le blocage dans un seul pays ne compte pas.",
+      text: "Chaque jour, le worker interroge la YouTube Data API par lots de 50 vidéos. Une vidéo supprimée, privée ou non intégrable est marquée indisponible en base et remonte dans les alertes du tableau de bord. Le blocage dans un seul pays ne compte pas. Si la vérification elle-même tombe en panne, l'auteur reçoit un mail.",
       on: ["worker", "dataapi", "db", "a-worker-api", "a-worker-db"], keep: [] }
   ];
   var btns = document.querySelectorAll(".step-btn");
