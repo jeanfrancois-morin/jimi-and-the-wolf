@@ -1,0 +1,464 @@
+<title>Jimi and the Wolf, sous le capot</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Mise en page : une colonne de lecture façon fiche de disquaire, des bacs colorés (aubergine, sable, taupe) pour les grands moments, la charte DESIGN.md du projet, thème clair uniquement comme le site. */
+:root {
+  color-scheme: light;
+  --bg: #EFEFEF;
+  --surface: #FFFFFF;
+  --sunken: #E6E4E2;
+  --ink: #120D11;
+  --ink-2: #5E5F60;
+  --line: #D9D6D3;
+  --line-strong: #A4A3A3;
+  --red: #BD3F30;
+  --red-hover: #A33526;
+  --aubergine: #3F293B;
+  --sable: #D3BAA8;
+  --taupe: #978670;
+  --ok: #1E6B3A;
+  --ok-bg: #DCEFE2;
+  --font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font);
+  font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 64px;
+}
+.wrap { max-width: 980px; margin: 0 auto; display: grid; gap: 56px; }
+h1, h2, h3 { text-wrap: balance; margin: 0; }
+p { margin: 0; }
+code { font-family: var(--mono); font-size: .86em; background: var(--sunken); padding: 1px 5px; border-radius: 4px; }
+.caps { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.prose { max-width: 66ch; display: grid; gap: 14px; }
+.lead { font-size: 18px; line-height: 1.65; }
+section { display: grid; gap: 24px; }
+.sec-head { display: grid; gap: 8px; }
+.sec-head h2 { font-size: 30px; font-weight: 800; letter-spacing: -.01em; line-height: 1.15; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* En-tête */
+.hero { padding-top: 48px; display: grid; gap: 28px; }
+.hero-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { font-weight: 800; letter-spacing: -.01em; font-size: 17px; }
+.brand span { color: var(--red); }
+.hero h1 { font-size: clamp(34px, 6vw, 56px); font-weight: 800; line-height: 1.05; letter-spacing: -.025em; max-width: 18ch; }
+.hero .lead { max-width: 60ch; }
+.sleeves { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.sleeve { aspect-ratio: 1 / 1; max-width: 100%; border-radius: 6px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+.sleeve b { font-size: clamp(26px, 4.6vw, 44px); font-weight: 800; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+.sleeve small { font-size: 13px; font-weight: 600; line-height: 1.3; }
+.s1 { background: var(--aubergine); color: #fff; }
+.s2 { background: var(--sable); color: var(--ink); }
+.s3 { background: var(--taupe); color: var(--ink); }
+.s4 { background: var(--red); color: #fff; }
+@media (max-width: 640px) { .sleeves { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Visite guidée */
+.tour { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 820px) { .tour { grid-template-columns: minmax(0, 1fr); } }
+.diagram { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; }
+.diagram svg { display: block; width: 100%; min-width: 520px; height: auto; }
+.steps { display: grid; gap: 8px; }
+.step-btn {
+  font: inherit; text-align: left; cursor: pointer; background: transparent; color: var(--ink);
+  border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: grid; gap: 2px;
+}
+.step-btn:hover { background: var(--surface); }
+.step-btn[aria-pressed="true"] { background: var(--surface); border-color: var(--ink); }
+.step-btn .t { font-weight: 700; display: flex; gap: 10px; align-items: baseline; }
+.step-btn .n { font-variant-numeric: tabular-nums; color: var(--red); font-weight: 800; }
+.step-btn .d { color: var(--ink-2); font-size: 14px; }
+.step-detail { background: var(--aubergine); color: #fff; border-radius: 8px; padding: 18px; display: grid; gap: 8px; }
+.step-detail h3 { font-size: 18px; }
+.step-detail p { font-size: 15px; line-height: 1.6; color: #EDE3EA; }
+.step-detail code { background: rgba(255,255,255,.12); color: #fff; }
+
+/* SVG */
+.n-box { fill: var(--surface); stroke: var(--line-strong); stroke-width: 1.2; transition: fill .2s, stroke .2s; }
+.n-label { font: 700 13px var(--font); fill: var(--ink); }
+.n-sub { font: 500 11px var(--mono); fill: var(--ink-2); }
+.frame { fill: var(--sunken); stroke: var(--line); }
+.arrow { fill: none; stroke: var(--line-strong); stroke-width: 1.6; transition: stroke .2s; }
+.node.on .n-box { fill: #FBEDEA; stroke: var(--red); stroke-width: 2; }
+.arrow.on { stroke: var(--red); stroke-width: 2.4; }
+.node.keep .n-box { fill: var(--ok-bg); stroke: var(--ok); stroke-width: 2; }
+.keep-tag { font: 700 11px var(--font); fill: var(--ok); opacity: 0; transition: opacity .2s; }
+.node.keep .keep-tag { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .n-box, .arrow, .keep-tag { transition: none; } }
+
+/* Couches */
+.layers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 820px) { .layers { grid-template-columns: minmax(0, 1fr); } }
+.modules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mod { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px; display: grid; gap: 4px; min-width: 0; }
+.mod b { font-size: 15px; }
+.mod span { font-size: 14px; color: var(--ink-2); }
+
+/* Dilemmes */
+.decisions { display: grid; gap: 10px; }
+details.dec { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+details.dec summary {
+  cursor: pointer; list-style: none; padding: 16px 18px; display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: baseline;
+}
+details.dec summary::-webkit-details-marker { display: none; }
+.dec .ad { font: 500 12px var(--mono); color: var(--ink-2); white-space: nowrap; }
+.dec .q { font-weight: 700; font-size: 17px; line-height: 1.35; }
+.dec .pick { font-size: 13px; font-weight: 700; color: var(--red); white-space: nowrap; }
+.dec .pick::after { content: " +"; }
+details.dec[open] .pick::after { content: " −"; }
+.dec-body { padding: 0 18px 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; border-top: 1px solid var(--line); padding-top: 16px; margin: 0 0 0; }
+.dec-body > div { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.dec-body p, .dec-body li { font-size: 15px; line-height: 1.55; }
+.dec-body ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.dec-body .chosen { background: var(--ok-bg); border-radius: 6px; padding: 10px 12px; }
+@media (max-width: 720px) {
+  .dec-body { grid-template-columns: minmax(0, 1fr); }
+  details.dec summary { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+
+/* Chiffres YouTube */
+.yt { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 720px) { .yt { grid-template-columns: minmax(0, 1fr); } }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 16px; display: grid; gap: 6px; min-width: 0; }
+.fact b { font-size: 26px; font-weight: 800; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.fact span { font-size: 14px; color: var(--ink-2); }
+
+/* Démarche */
+.trail { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 820px) { .trail { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stop { border-top: 4px solid var(--line-strong); padding-top: 10px; display: grid; gap: 2px; min-width: 0; }
+.stop.done { border-color: var(--ink); }
+.stop.now { border-color: var(--red); }
+.stop b { font-size: 15px; }
+.stop span { font-size: 13px; color: var(--ink-2); }
+.reviews { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 820px) { .reviews { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rev { background: var(--sunken); border-radius: 8px; padding: 14px; display: grid; gap: 4px; min-width: 0; }
+.rev b { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.rev span { font-size: 14px; }
+
+/* Ouvert */
+.open { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 720px) { .open { grid-template-columns: minmax(0, 1fr); } }
+.open > div { background: var(--surface); border-left: 3px solid var(--taupe); border-radius: 0 8px 8px 0; padding: 14px 16px; display: grid; gap: 4px; }
+.open b { font-size: 15px; }
+.open span { font-size: 14px; color: var(--ink-2); }
+footer { color: var(--ink-2); font-size: 14px; border-top: 1px solid var(--line); padding-top: 20px; }
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero-top">
+    <div class="brand">Jimi <span>and the</span> Wolf</div>
+    <div class="caps">Architecture v1 · 28 novembre 2026</div>
+  </div>
+  <h1>Un disquaire où la musique continue quand on change de rayon</h1>
+  <p class="lead">Jimi and the Wolf recense les instruments iconiques et les passages où on les entend. Cette page raconte comment le site est construit, et pourquoi. Elle s'adresse aux curieux de la démarche, développeurs ou non. Chaque grand choix est présenté comme un dilemme : les options pesées, celle retenue, et la raison.</p>
+  <div class="sleeves" aria-label="L'architecture en quatre chiffres">
+    <div class="sleeve s1"><b>22</b><small>décisions qui gardent le code cohérent</small></div>
+    <div class="sleeve s2"><b>1</b><small>lecteur vidéo qui ne se recharge jamais</small></div>
+    <div class="sleeve s3"><b>6</b><small>services Docker sur un seul petit serveur</small></div>
+    <div class="sleeve s4"><b>0 €</b><small>de logiciel payant, hors l'hébergement</small></div>
+  </div>
+</header>
+
+<section aria-labelledby="t-tour">
+  <div class="sec-head">
+    <div class="caps">Visite guidée</div>
+    <h2 id="t-tour">Le trajet d'un clic sur « Écouter »</h2>
+    <p class="prose">Le cœur du produit tient en une promesse : on lance un passage, puis on continue de fouiller le catalogue sans couper le son. Suivez les cinq étapes pour voir qui fait quoi.</p>
+  </div>
+  <div class="tour">
+    <div class="diagram">
+      <svg viewBox="0 0 760 420" role="img" aria-labelledby="svg-tour-title">
+        <title id="svg-tour-title">Le navigateur à gauche, avec la zone de page et le lecteur ; le serveur au centre ; les services externes à droite.</title>
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#A4A3A3"/></marker>
+          <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#BD3F30"/></marker>
+        </defs>
+        <rect class="frame" x="20" y="20" width="330" height="360" rx="10"/>
+        <text class="caps" x="36" y="42" style="font:700 11px Inter, sans-serif; letter-spacing:.08em; fill:#5E5F60">NAVIGATEUR DU VISITEUR</text>
+        <text x="410" y="18" style="font:700 11px Inter, sans-serif; letter-spacing:.08em; fill:#5E5F60">LE SERVEUR (VPS)</text>
+        <text x="600" y="18" style="font:700 11px Inter, sans-serif; letter-spacing:.08em; fill:#5E5F60">EXTÉRIEUR</text>
+
+        <g class="node" id="content">
+          <rect class="n-box" x="36" y="56" width="298" height="214" rx="6"/>
+          <text class="n-label" x="52" y="80">La page</text>
+          <text class="n-sub" x="52" y="98">turbo-frame#content</text>
+          <rect x="52" y="114" width="80" height="80" rx="4" fill="#3F293B"/>
+          <rect x="142" y="114" width="80" height="80" rx="4" fill="#D3BAA8"/>
+          <rect x="232" y="114" width="80" height="80" rx="4" fill="#978670"/>
+          <text x="52" y="222" style="font:600 12px Inter, sans-serif; fill:#120D11">Gibson Les Paul · 1959</text>
+          <rect x="52" y="234" width="78" height="24" rx="12" fill="#BD3F30"/>
+          <text x="66" y="250" style="font:700 12px Inter, sans-serif; fill:#fff">Écouter</text>
+        </g>
+        <g class="node" id="player">
+          <rect class="n-box" x="36" y="286" width="298" height="80" rx="6"/>
+          <rect x="48" y="298" width="98" height="56" rx="3" fill="#000"/>
+          <text x="66" y="331" style="font:600 10px Inter, sans-serif; fill:#fff">YouTube 16:9</text>
+          <text class="n-label" x="158" y="316">Le lecteur</text>
+          <text class="n-sub" x="158" y="334">hors de la page</text>
+          <text class="keep-tag" x="158" y="352">● continue de jouer</text>
+        </g>
+
+        <g class="node" id="proxy"><rect class="n-box" x="410" y="30" width="150" height="56" rx="6"/><text class="n-label" x="424" y="54">proxy · Caddy</text><text class="n-sub" x="424" y="72">HTTPS, maintenance</text></g>
+        <g class="node" id="app"><rect class="n-box" x="410" y="120" width="150" height="64" rx="6"/><text class="n-label" x="424" y="145">app · Symfony</text><text class="n-sub" x="424" y="163">FrankenPHP, rendu HTML</text></g>
+        <g class="node" id="worker"><rect class="n-box" x="410" y="220" width="150" height="56" rx="6"/><text class="n-label" x="424" y="244">worker</text><text class="n-sub" x="424" y="262">tâches de fond</text></g>
+        <g class="node" id="db"><rect class="n-box" x="410" y="316" width="150" height="56" rx="6"/><text class="n-label" x="424" y="340">PostgreSQL</text><text class="n-sub" x="424" y="358">catalogue</text></g>
+
+        <g class="node" id="umami"><rect class="n-box" x="600" y="30" width="140" height="56" rx="6"/><text class="n-label" x="614" y="54">Umami</text><text class="n-sub" x="614" y="72">mesure sans cookie</text></g>
+        <g class="node" id="dataapi"><rect class="n-box" x="600" y="220" width="140" height="56" rx="6"/><text class="n-label" x="614" y="244">YouTube Data API</text><text class="n-sub" x="614" y="262">videos.list</text></g>
+        <g class="node" id="yt"><rect class="n-box" x="600" y="316" width="140" height="56" rx="6"/><text class="n-label" x="614" y="340">YouTube</text><text class="n-sub" x="614" y="358">nocookie</text></g>
+
+        <path class="arrow" id="a-content-proxy" d="M334 150 H372 V58 H406" marker-end="url(#ah)"/>
+        <path class="arrow" id="a-proxy-app" d="M485 86 V116" marker-end="url(#ah)"/>
+        <path class="arrow" id="a-app-db" d="M410 152 H392 V344 H406" marker-end="url(#ah)"/>
+        <path class="arrow" id="a-proxy-umami" d="M560 58 H596" marker-end="url(#ah)"/>
+        <path class="arrow" id="a-worker-db" d="M485 276 V312" marker-end="url(#ah)"/>
+        <path class="arrow" id="a-worker-api" d="M560 248 H596" marker-end="url(#ah)"/>
+        <path class="arrow" id="a-player-yt" d="M190 366 V398 H670 V376" marker-end="url(#ah)"/>
+      </svg>
+    </div>
+    <div class="steps" role="group" aria-label="Étapes de la visite">
+      <button class="step-btn" type="button" id="step-0" data-i="0"><span class="t"><span class="n">1</span>Arriver sur une fiche</span><span class="d">Une page complète, lisible par Google</span></button>
+      <button class="step-btn" type="button" id="step-1" data-i="1"><span class="t"><span class="n">2</span>Cliquer sur « Écouter »</span><span class="d">Le lecteur s'ouvre et lance le passage</span></button>
+      <button class="step-btn" type="button" id="step-2" data-i="2"><span class="t"><span class="n">3</span>Changer de page</span><span class="d">Seule la zone de page est remplacée</span></button>
+      <button class="step-btn" type="button" id="step-3" data-i="3"><span class="t"><span class="n">4</span>Compter la visite</span><span class="d">Une page vue, sans cookie</span></button>
+      <button class="step-btn" type="button" id="step-4" data-i="4"><span class="t"><span class="n">5</span>La nuit, vérifier les vidéos</span><span class="d">Le serveur repère les passages disparus</span></button>
+      <div class="step-detail" aria-live="polite">
+        <h3 id="sd-title"></h3>
+        <p id="sd-text"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-shape">
+  <div class="sec-head">
+    <div class="caps">La forme du code</div>
+    <h2 id="t-shape">Le métier au centre, les outils autour</h2>
+  </div>
+  <div class="layers">
+    <div class="prose">
+      <p>Le code suit une architecture hexagonale allégée. Au centre, le <strong>domaine</strong> décrit le métier en PHP pur : une marque, un modèle, une apparition, un artiste. Il ne connaît ni Symfony, ni la base de données, ni YouTube.</p>
+      <p>Autour, la couche <strong>application</strong> exprime les actions (publier une apparition, signaler une erreur). Tout à l'extérieur, l'<strong>infrastructure</strong> branche les outils : Doctrine pour la base, EasyAdmin pour le back-office, l'API YouTube, le mail.</p>
+      <p>Cette règle n'est pas une bonne intention. L'outil <code>deptrac</code> la vérifie à chaque commit et bloque la fusion si une couche importe ce qu'elle ne doit pas voir. C'est pour elle que le mapping Doctrine est en XML, hors des classes du domaine.</p>
+    </div>
+    <div style="display:grid; gap:12px; min-width:0">
+      <div class="diagram">
+        <svg viewBox="0 0 440 250" role="img" aria-labelledby="svg-layers-title" style="min-width:320px">
+          <title id="svg-layers-title">Quatre couches concentriques : interface et infrastructure à l'extérieur, application, puis domaine au centre. Les dépendances pointent vers le centre.</title>
+          <rect x="10" y="10" width="420" height="230" rx="12" fill="#E6E4E2"/>
+          <text x="26" y="34" style="font:700 12px Inter, sans-serif; fill:#120D11">Interface · Twig, Turbo, Stimulus</text>
+          <text x="414" y="34" text-anchor="end" style="font:700 12px Inter, sans-serif; fill:#120D11">Infrastructure · Doctrine, EasyAdmin</text>
+          <rect x="60" y="52" width="320" height="168" rx="10" fill="#D3BAA8"/>
+          <text x="76" y="76" style="font:700 12px Inter, sans-serif; fill:#120D11">Application · commandes et requêtes</text>
+          <rect x="120" y="94" width="200" height="104" rx="8" fill="#3F293B"/>
+          <text x="220" y="136" text-anchor="middle" style="font:800 18px Inter, sans-serif; fill:#fff">Domaine</text>
+          <text x="220" y="158" text-anchor="middle" style="font:500 11px 'JetBrains Mono', monospace; fill:#EDE3EA">PHP pur, sans framework</text>
+          <text x="220" y="176" text-anchor="middle" style="font:500 11px 'JetBrains Mono', monospace; fill:#EDE3EA">aucun setter public</text>
+        </svg>
+      </div>
+      <div class="modules">
+        <div class="mod"><b>Catalogue</b><span>Marques, modèles, morceaux, artistes, apparitions</span></div>
+        <div class="mod"><b>Médias</b><span>Vidéos YouTube, leur disponibilité, les images</span></div>
+        <div class="mod"><b>Retours</b><span>Les précisions envoyées par les visiteurs</span></div>
+        <div class="mod"><b>Identité</b><span>Les comptes du back-office et leurs droits</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-dec">
+  <div class="sec-head">
+    <div class="caps">Les dilemmes</div>
+    <h2 id="t-dec">Neuf choix, et ce qu'ils ont coûté</h2>
+    <p class="prose">Chaque ligne renvoie à une décision numérotée de la spine d'architecture (AD-1 à AD-22). Ouvrez-en une pour voir les options pesées.</p>
+  </div>
+  <div class="decisions">
+
+    <details class="dec">
+      <summary><span class="ad">AD-1 · AD-11</span><span class="q">Comment être bien référencé par Google tout en gardant un lecteur qui ne se coupe pas ?</span><span class="pick">Turbo</span></summary>
+      <div class="dec-body">
+        <div><div class="caps">Le dilemme</div><p>Google préfère des pages HTML complètes, rendues par le serveur. Un lecteur qui continue de jouer pendant la navigation demande au contraire de ne jamais recharger la page.</p></div>
+        <div><div class="caps">Les options</div><ul><li>Une application JavaScript (React, Vue) avec rendu serveur : deux mondes à maintenir.</li><li>Des pages classiques : le son se coupe à chaque clic.</li><li>Symfony avec Turbo : le serveur rend tout, le navigateur ne remplace que la zone de page.</li></ul></div>
+        <div class="chosen"><div class="caps">Le choix</div><p>Turbo. Le lecteur vit hors de la zone <code>turbo-frame#content</code>, et chaque navigation est inscrite dans l'historique. Un premier prototype de l'auteur avait déjà validé l'approche. Un spike ouvrira quand même l'implémentation du front.</p></div>
+      </div>
+    </details>
+
+    <details class="dec">
+      <summary><span class="ad">AD-6</span><span class="q">Quel outil pour le back-office où l'auteur saisit le catalogue ?</span><span class="pick">EasyAdmin</span></summary>
+      <div class="dec-body">
+        <div><div class="caps">Le dilemme</div><p>Le back-office doit reprendre la charte du site et pouvoir s'ouvrir un jour à des contributeurs (v2), sans tout réécrire.</p></div>
+        <div><div class="caps">Les options</div><ul><li>Sulu : un CMS complet, trop lourd pour un catalogue.</li><li>React Admin : une seconde pile technique à maintenir.</li><li>EasyAdmin : natif Symfony, thémable depuis sa version 5.4.</li></ul></div>
+        <div class="chosen"><div class="caps">Le choix</div><p>EasyAdmin, branché comme un adaptateur remplaçable. Ses formulaires appellent les mêmes actions que le reste du code. Les droits passent par des voters, prêts pour de futurs rôles de contributeur.</p></div>
+      </div>
+    </details>
+
+    <details class="dec">
+      <summary><span class="ad">AD-4</span><span class="q">Eric Clapton est-il un interprète ou un musicien ?</span><span class="pick">Les deux</span></summary>
+      <div class="dec-body">
+        <div><div class="caps">Le dilemme</div><p>Clapton a une carrière solo et a été le guitariste de Cream. Le PRD distinguait l'interprète (qui signe le morceau) du musicien (qui tient l'instrument).</p></div>
+        <div><div class="caps">Les options</div><ul><li>Deux entités séparées : Clapton existerait deux fois.</li><li>Une seule entité Artiste, dont le rôle se déduit de ses apparitions.</li></ul></div>
+        <div class="chosen"><div class="caps">Le choix</div><p>Un seul Artiste. Il est interprète quand il signe un morceau, musicien quand il joue un instrument dans une apparition. La ligne « Joue pour » de sa page se calcule toute seule.</p></div>
+      </div>
+    </details>
+
+    <details class="dec">
+      <summary><span class="ad">AD-5</span><span class="q">Un passage où l'on entend une Les Paul et une Precision Bass, c'est une ou deux apparitions ?</span><span class="pick">Deux</span></summary>
+      <div class="dec-body">
+        <div><div class="caps">Le dilemme</div><p>Une apparition relie un passage vidéo à un instrument. Permettre plusieurs modèles par apparition complique l'affichage du lecteur et les fiches.</p></div>
+        <div><div class="caps">Les options</div><ul><li>Une apparition pour plusieurs modèles.</li><li>Une apparition par modèle, quitte à dupliquer le passage.</li></ul></div>
+        <div class="chosen"><div class="caps">Le choix</div><p>Une apparition par modèle. Chaque fiche modèle liste ses passages sans ambiguïté, et le lecteur affiche un seul instrument à la fois.</p></div>
+      </div>
+    </details>
+
+    <details class="dec">
+      <summary><span class="ad">AD-12</span><span class="q">Quelle taille donner à la fenêtre YouTube ?</span><span class="pick">356 × 200</span></summary>
+      <div class="dec-body">
+        <div><div class="caps">Le dilemme</div><p>Les règles de YouTube imposent une fenêtre d'au moins 200 × 200 pixels, sans rien posé dessus. L'UX voulait un lecteur discret.</p></div>
+        <div><div class="caps">Les options</div><ul><li>Une barre basse fine : interdite par YouTube.</li><li>Une barre haute avec une vidéo 16:9 de 200 px de haut.</li></ul></div>
+        <div class="chosen"><div class="caps">Le choix</div><p>356 × 200 px sur ordinateur, une vignette carrée de 200 × 200 px sur mobile. On redimensionne en CSS sans jamais déplacer l'iframe, sinon la vidéo redémarrerait. Les modales s'arrêtent au bord du lecteur.</p></div>
+      </div>
+    </details>
+
+    <details class="dec">
+      <summary><span class="ad">AD-13 · AD-14</span><span class="q">Qui décide qu'une vidéo n'est plus disponible ?</span><span class="pick">Le serveur</span></summary>
+      <div class="dec-body">
+        <div><div class="caps">Le dilemme</div><p>Une vidéo peut être supprimée, rendue privée ou bloquée dans un pays. Si chaque navigateur en jugeait seul, un visiteur bloqué en Allemagne ferait disparaître le passage pour tout le monde.</p></div>
+        <div><div class="caps">Les options</div><ul><li>Le navigateur signale et masque.</li><li>Le serveur interroge YouTube chaque jour et tranche seul.</li></ul></div>
+        <div class="chosen"><div class="caps">Le choix</div><p>Le serveur. Le navigateur envoie seulement un signal, qui déclenche une vérification. Le blocage régional ne rend jamais une vidéo indisponible.</p></div>
+      </div>
+    </details>
+
+    <details class="dec">
+      <summary><span class="ad">AD-15</span><span class="q">Comment mesurer l'audience sans bandeau de cookies ?</span><span class="pick">Umami</span></summary>
+      <div class="dec-body">
+        <div><div class="caps">Le dilemme</div><p>Le projet doit savoir si les liens partagés ramènent du monde, sans pister les visiteurs ni payer d'abonnement.</p></div>
+        <div><div class="caps">Les options</div><ul><li>Google Analytics : cookies et consentement.</li><li>Plausible ou Fathom hébergés : payants.</li><li>Umami auto-hébergé : gratuit, sans cookie.</li></ul></div>
+        <div class="chosen"><div class="caps">Le choix</div><p>Umami sur le même serveur. Un marqueur <code>?via=partage</code> est ajouté au lien au moment où on le copie, compté à l'arrivée, puis retiré de l'adresse.</p></div>
+      </div>
+    </details>
+
+    <details class="dec">
+      <summary><span class="ad">AD-19 · AD-20</span><span class="q">Où héberger un projet non commercial ?</span><span class="pick">Un petit VPS</span></summary>
+      <div class="dec-body">
+        <div><div class="caps">Le dilemme</div><p>Le budget est minimal et chaque service managé crée une dépendance. Il faut pourtant des sauvegardes sérieuses et des déploiements sans casse.</p></div>
+        <div><div class="caps">Les options</div><ul><li>Un PaaS : simple, mais payant dès qu'il faut une base et un worker.</li><li>Un VPS avec Docker Compose : quelques euros par mois, tout sous contrôle.</li></ul></div>
+        <div class="chosen"><div class="caps">Le choix</div><p>Un VPS, choisi après un comparatif (Hetzner, OVH, Scaleway). Une image construite par GitHub Actions, publiée sur GHCR. Une sauvegarde chiffrée chaque nuit vers Backblaze B2, dont les clés vivent aussi hors du serveur.</p></div>
+      </div>
+    </details>
+
+    <details class="dec">
+      <summary><span class="ad">Conventions</span><span class="q">TypeScript, oui ou non ?</span><span class="pick">JSDoc vérifié</span></summary>
+      <div class="dec-body">
+        <div><div class="caps">Le dilemme</div><p>Le JavaScript du site tient en une dizaine de petits contrôleurs. Un seul contrat compte vraiment : les messages échangés avec le lecteur.</p></div>
+        <div><div class="caps">Les options</div><ul><li>TypeScript : ajoute une étape de compilation, que le projet évite.</li><li>JavaScript natif annoté en JSDoc, vérifié par TypeScript sans compiler.</li></ul></div>
+        <div class="chosen"><div class="caps">Le choix</div><p>JSDoc avec <code>// @ts-check</code>, contrôlé en CI par <code>tsc --noEmit --checkJs</code>. On garde l'essentiel de la vérification, sans outil de build. La question reviendra si le front grossit en v2.</p></div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<section aria-labelledby="t-yt">
+  <div class="sec-head">
+    <div class="caps">Les contraintes de YouTube</div>
+    <h2 id="t-yt">Trois chiffres qui ont dessiné le lecteur</h2>
+  </div>
+  <div class="yt">
+    <div class="fact"><b>200 × 200 px</b><span>La taille minimale d'une fenêtre YouTube intégrée. Elle a fixé la vignette mobile.</span></div>
+    <div class="fact"><b>10 000</b><span>Unités de quota gratuites par jour sur la Data API. Elles se réinitialisent chaque nuit.</span></div>
+    <div class="fact"><b>50</b><span>Vidéos vérifiées pour une seule unité de quota. Le catalogue de lancement tient en un appel.</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="t-method">
+  <div class="sec-head">
+    <div class="caps">La démarche</div>
+    <h2 id="t-method">Spécifier avant de coder, avec BMAD</h2>
+    <p class="prose">Le projet suit la méthode BMAD : chaque étape produit un document qui fait foi pour la suivante. L'architecture a été construite en conversation avec un agent, puis passée à cinq relecteurs indépendants avant d'être figée.</p>
+  </div>
+  <div class="trail">
+    <div class="stop done"><b>Brief</b><span>27 nov.</span></div>
+    <div class="stop done"><b>PRD</b><span>27 nov.</span></div>
+    <div class="stop done"><b>UX</b><span>28 nov.</span></div>
+    <div class="stop now"><b>Architecture</b><span>28 nov.</span></div>
+    <div class="stop"><b>Epics et stories</b><span>à venir</span></div>
+    <div class="stop"><b>Sprint</b><span>à venir</span></div>
+    <div class="stop"><b>Code</b><span>une story par PR</span></div>
+  </div>
+  <div class="reviews">
+    <div class="rev"><b>2</b><span>réconciliations, avec le PRD puis avec l'UX</span></div>
+    <div class="rev"><b>28</b><span>constats de la relecture à la grille</span></div>
+    <div class="rev"><b>20</b><span>failles cherchées par la relecture adverse</span></div>
+    <div class="rev"><b>15</b><span>versions et outils vérifiés sur le web</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="t-open">
+  <div class="sec-head">
+    <div class="caps">Encore ouvert</div>
+    <h2 id="t-open">Ce que l'architecture laisse à trancher</h2>
+  </div>
+  <div class="open">
+    <div><b>Le spike du lecteur</b><span>Première story du front : prouver que Turbo et l'iframe YouTube cohabitent, avant tout le reste.</span></div>
+    <div><b>Le comparatif d'hébergeurs</b><span>Hetzner, OVH ou Scaleway, à départager sur le prix, la localisation et les sauvegardes.</span></div>
+    <div><b>Les droits des photos</b><span>Tant qu'ils ne sont pas clarifiés, les aperçus de lien utilisent un visuel par défaut.</span></div>
+    <div><b>La durée de conservation</b><span>Les signalements sont gardés 12 mois, à confirmer avant le lancement.</span></div>
+  </div>
+</section>
+
+<footer>Source : la spine d'architecture <code>ARCHITECTURE-SPINE.md</code> et son journal de décisions, dans le dépôt du projet. Stack : Symfony 8.2, PHP 8.5, FrankenPHP, PostgreSQL 18, Turbo et Stimulus, EasyAdmin 5, Umami 3.5.</footer>
+
+</div>
+
+<script>
+(function () {
+  var steps = [
+    { title: "1. Arriver sur une fiche",
+      text: "Le visiteur ouvre la fiche Gibson Les Paul depuis Google. La requête passe par le proxy Caddy, qui gère le HTTPS, puis par Symfony, qui lit le catalogue dans PostgreSQL et renvoie une page HTML complète. Google voit exactement ce que voit le visiteur.",
+      on: ["content", "proxy", "app", "db", "a-content-proxy", "a-proxy-app", "a-app-db"], keep: [] },
+    { title: "2. Cliquer sur « Écouter »",
+      text: "Le bouton envoie un message player:play sur la page. Le contrôleur du lecteur, seul à parler à YouTube, charge l'API la première fois seulement, puis ouvre le passage sur youtube-nocookie.com, au bon horodatage.",
+      on: ["content", "player", "yt", "a-player-yt"], keep: [] },
+    { title: "3. Changer de page",
+      text: "Le visiteur clique sur un artiste. Turbo demande la nouvelle page au serveur et ne remplace que la zone turbo-frame#content. L'adresse et l'historique changent, le bouton Précédent marche, et le lecteur, placé hors de cette zone, n'est jamais touché.",
+      on: ["content", "proxy", "app", "db", "a-content-proxy", "a-proxy-app", "a-app-db"], keep: ["player"] },
+    { title: "4. Compter la visite",
+      text: "Chaque changement de page émet un seul événement, app:page-change. Le module de mesure envoie alors une page vue à Umami, servi sur un sous-domaine par le même proxy. Aucun cookie, aucune donnée personnelle.",
+      on: ["content", "proxy", "umami", "a-content-proxy", "a-proxy-umami"], keep: ["player"] },
+    { title: "5. La nuit, vérifier les vidéos",
+      text: "Chaque jour, le worker interroge la YouTube Data API par lots de 50 vidéos. Une vidéo supprimée, privée ou non intégrable est marquée indisponible en base, et l'auteur reçoit une alerte. Le blocage dans un seul pays ne compte pas.",
+      on: ["worker", "dataapi", "db", "a-worker-api", "a-worker-db"], keep: [] }
+  ];
+  var btns = document.querySelectorAll(".step-btn");
+  var title = document.getElementById("sd-title");
+  var text = document.getElementById("sd-text");
+  function show(i) {
+    var s = steps[i];
+    document.querySelectorAll(".node, .arrow").forEach(function (el) {
+      el.classList.toggle("on", s.on.indexOf(el.id) !== -1);
+      el.classList.toggle("keep", s.keep.indexOf(el.id) !== -1);
+    });
+    document.querySelectorAll(".arrow").forEach(function (el) {
+      el.setAttribute("marker-end", el.classList.contains("on") ? "url(#ahr)" : "url(#ah)");
+    });
+    btns.forEach(function (b, j) { b.setAttribute("aria-pressed", j === i ? "true" : "false"); });
+    title.textContent = s.title;
+    text.textContent = s.text;
+  }
+  btns.forEach(function (b) { b.addEventListener("click", function () { show(+b.dataset.i); }); });
+  show(0);
+})();
+</script>

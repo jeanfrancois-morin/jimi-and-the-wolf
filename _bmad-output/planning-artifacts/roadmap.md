@@ -7,7 +7,7 @@ updated: 2026-11-28
 
 Ce document donne l'ordre des étapes du parcours BMAD, et la raison de cet ordre. Lance chaque étape dans une **nouvelle conversation**, puis coche-la quand le skill est terminé et commité (voir l'hygiène de commit dans `AGENTS.md`). À tout moment, `bmad-help` peut aussi déduire l'état du projet à partir des fichiers produits.
 
-**Étape en cours : 4. Architecture**
+**Étape en cours : 5. Epics et stories**
 
 ## Planification
 
@@ -20,10 +20,8 @@ Ce document donne l'ordre des étapes du parcours BMAD, et la raison de cet ordr
 - [x] **3. UX** (`bmad-ux`) — terminé le 2026-11-28.
   Le résultat est dans `ux-designs/ux-jimi-and-the-wolf-2026-11-27/` : `DESIGN.md` (l'apparence), `EXPERIENCE.md` (le comportement), `.memlog.md` et les maquettes HTML dans `mockups/`. Principales décisions : thème clair uniquement, sur le modèle du shot Mp3million ; lecteur en barre haute sur ordinateur et en vignette flottante sur mobile ; une page propre pour chaque apparition (question ouverte 1 du PRD tranchée) ; les libellés « Artistes » et « Musiciens » dans l'interface ; pas de sources dans les listes. La relecture prose et structure (`bmad-review`) a été appliquée ; la revue multi-lentilles n'a pas été lancée.
 
-- [ ] **4. Architecture** (`bmad-architecture`, menu [CA])
-  - **Entrées** : le PRD et l'UX, plus la stack et les ADR 001 à 004 de la v0.
-  - **Pourquoi** : elle fige les décisions qui gardent les stories cohérentes, avant de les découper.
-  - **À trancher** : l'outil de back-office (EasyAdmin, Sulu ou React Admin), qui doit pouvoir reprendre la charte de `DESIGN.md` ; le modèle de domaine (voir l'addendum du PRD, dont interprète et musicien, et la ligne « Joue pour » de la page musicien) ; le rendu côté serveur exigé par le référencement (NFR-1), à concilier avec un lecteur qui ne se recharge pas pendant la navigation ; et les conditions d'utilisation de YouTube, qui fixent la taille et la forme de la fenêtre vidéo sur ordinateur et sur mobile (voir les Open Items de `EXPERIENCE.md`).
+- [x] **4. Architecture** (`bmad-architecture`) — terminé le 2026-11-28.
+  Le résultat est dans `architecture/architecture-jimi-and-the-wolf-2026-11-28/` : `ARCHITECTURE-SPINE.md` (22 décisions, AD-1 à AD-22), `upstream-deltas.md` (écarts à reporter dans le PRD et l'UX), `.memlog.md`, les relectures dans `reviews/` et la vitrine `vitrine.html`. Principales décisions : hexagonal léger dans un monolithe Symfony 8.2 vérifié par deptrac ; lecteur persistant hors d'un `turbo-frame#content` (spike en première story front) ; EasyAdmin comme adaptateur remplaçable ; un seul Artiste aux rôles déduits ; un modèle par apparition ; fenêtre YouTube de 356 × 200 px (200 × 200 px sur mobile) ; disponibilité des vidéos tranchée par le serveur ; Umami auto-hébergé ; VPS sous Docker Compose (comparatif Hetzner, OVH, Scaleway à faire). Les écarts amont restent à reporter par une branche `docs/…`.
 
 - [ ] **5. Epics et stories** (`bmad-create-epics-and-stories`, menu [CE])
   - **Entrées** : le PRD et l'architecture.
