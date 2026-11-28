@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Maquette — Liste des instruments filtrée</title>
+<style>
+/* Gouverné par : DESIGN.md (Layout & Spacing « Grilles de cartes », Components : header, card-model, tab-bar)
+   EXPERIENCE.md (IA « Liste des modèles », Component Patterns « Filtre par type d'instrument », State Patterns « Liste filtrée vide », UJ-5 étape 4).
+   Deux états : filtre « Basse » actif sur ordinateur · même filtre sur mobile · filtre sans résultat. Contenu d'exemple. */
+:root{--bg:#EFEFEF;--surface:#FFFFFF;--ink:#120D11;--muted:#5E5F60;--outline:#A4A3A3;--line:#D9D6D3;--primary:#BD3F30;}
+*{box-sizing:border-box}
+body{margin:0;background:#cfcfcf;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);padding:24px}
+.wrap{display:flex;gap:32px;justify-content:center;align-items:flex-start}
+.frame{width:1100px;border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.25);background:var(--bg)}
+.chrome{height:34px;background:#e2e2e2;display:flex;align-items:center;gap:8px;padding:0 14px}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#c5c5c5;display:inline-block}
+.chrome span{margin-left:16px;background:#fff;border-radius:6px;padding:3px 12px;font-size:12px;color:#666}
+header{background:var(--surface);border-bottom:1px solid var(--line);height:64px;display:flex;align-items:center;padding:0 40px;gap:30px}
+.logo{font-weight:800;font-size:19px;margin-right:auto}.logo b{color:var(--primary)}
+header a{font-size:14px;font-weight:500;color:var(--muted)}header a.on{color:var(--ink);font-weight:700}
+main{padding:28px 40px 48px}
+h1{font-size:40px;font-weight:800;letter-spacing:-.02em;margin:0 0 6px}
+.count{font-size:15px;color:var(--muted);margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{border:1px solid var(--outline);background:var(--surface);border-radius:9999px;padding:9px 16px;font-size:14px;font-weight:600;color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:20px}
+.img{aspect-ratio:3/4;border-radius:8px}
+.t{font-size:16px;font-weight:700;margin-top:8px}
+.s{font-size:13px;color:var(--muted)}
+.phone{width:375px;height:780px;border-radius:40px;border:10px solid #1b1b1b;background:var(--bg);overflow:hidden;position:relative;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.status{height:38px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:13px;font-weight:600;background:var(--surface)}
+.top{height:50px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 16px}
+.m{padding:14px 16px}
+.m h1{font-size:30px}
+.m .chips{flex-wrap:nowrap;overflow:hidden;margin-right:-16px}
+.m .chip{white-space:nowrap;padding:8px 14px;font-size:13px}
+.m .grid{grid-template-columns:1fr 1fr;gap:14px}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:72px;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:14px}
+.tabs div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;color:var(--muted);font-weight:600}
+.tabs div i{width:20px;height:20px;border-radius:5px;border:2px solid currentColor;display:block}
+.tabs .on{color:var(--primary)}
+.empty{background:var(--surface);border-radius:12px;padding:40px;text-align:center;margin-top:8px}
+.empty p{font-size:17px;margin:0 0 16px}
+.b1{background:var(--primary);color:#fff;border-radius:6px;padding:11px 18px;font-size:14px;font-weight:600;display:inline-block}
+.cap{font-size:14px;font-weight:700;text-align:center;margin:0 0 10px}
+</style>
+</head>
+<body>
+<p class="cap">1 · Ordinateur — Thomas a choisi « Basse » (UJ-5) : le filtre est dans l'URL</p>
+<div class="wrap">
+<div class="frame">
+  <div class="chrome"><i></i><i></i><i></i><span>jimiandthewolf.fr/instruments?type=basse</span></div>
+  <header><div class="logo">Jimi <b>&amp;</b> the Wolf</div><a class="on">Instruments</a><a>Marques</a><a>Morceaux</a><a>Artistes</a><a>Musiciens</a></header>
+  <main>
+    <h1>Instruments</h1>
+    <div class="count">5 basses</div>
+    <div class="chips" role="radiogroup" aria-label="Type d'instrument"><span class="chip">Tous</span><span class="chip">Guitare électrique</span><span class="chip">Guitare acoustique</span><span class="chip on" aria-checked="true">Basse</span><span class="chip">Batterie</span><span class="chip">Clavier</span><span class="chip">Autre</span></div>
+    <div class="grid">
+      <div><div class="img" style="background:linear-gradient(165deg,#d8c7a8,#5a4630 80%)"></div><div class="t">Fender Precision Bass</div><div class="s">Fender · depuis 1951</div></div>
+      <div><div class="img" style="background:linear-gradient(165deg,#e9e2d3,#2f2a24 80%)"></div><div class="t">Fender Jazz Bass</div><div class="s">Fender · depuis 1960</div></div>
+      <div><div class="img" style="background:var(--line);display:grid;place-items:center;color:var(--muted);font-size:12px">Visuel neutre</div><div class="t">Rickenbacker 4001</div><div class="s">Rickenbacker · depuis 1961</div></div>
+      <div><div class="img" style="background:linear-gradient(165deg,#c9a77a,#3b2410 80%)"></div><div class="t">Höfner 500/1</div><div class="s">Höfner · depuis 1956</div></div>
+      <div><div class="img" style="background:linear-gradient(165deg,#8a1f1f,#2a0808 80%)"></div><div class="t">Music Man StingRay</div><div class="s">Music Man · depuis 1976</div></div>
+    </div>
+  </main>
+</div>
+</div>
+
+<p class="cap" style="margin-top:36px">2 · Mobile — même filtre · 3 · Filtre sans résultat</p>
+<div class="wrap">
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●● 5G</span></div>
+  <div class="top"><div class="logo">Jimi <b>&amp;</b> the Wolf</div></div>
+  <div class="m">
+    <h1>Instruments</h1><div class="count">5 basses</div>
+    <div class="chips"><span class="chip">Tous</span><span class="chip on">Basse</span><span class="chip">Guitare électrique</span><span class="chip">Guitare acoustique</span></div>
+    <div class="grid">
+      <div><div class="img" style="background:linear-gradient(165deg,#d8c7a8,#5a4630 80%)"></div><div class="t">Fender Precision Bass</div><div class="s">Fender</div></div>
+      <div><div class="img" style="background:linear-gradient(165deg,#e9e2d3,#2f2a24 80%)"></div><div class="t">Fender Jazz Bass</div><div class="s">Fender</div></div>
+    </div>
+  </div>
+  <div class="tabs"><div class="on"><i></i>Instruments</div><div><i></i>Marques</div><div><i></i>Morceaux</div><div><i></i>Artistes</div><div><i></i>Musiciens</div></div>
+</div>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●● 5G</span></div>
+  <div class="top"><div class="logo">Jimi <b>&amp;</b> the Wolf</div></div>
+  <div class="m">
+    <h1>Instruments</h1><div class="count">0 batterie</div>
+    <div class="chips"><span class="chip">Tous</span><span class="chip on">Batterie</span><span class="chip">Basse</span><span class="chip">Clavier</span></div>
+    <div class="empty"><p>Aucun instrument de ce type pour l'instant.</p><span class="b1">Voir tous les instruments</span></div>
+  </div>
+  <div class="tabs"><div class="on"><i></i>Instruments</div><div><i></i>Marques</div><div><i></i>Morceaux</div><div><i></i>Artistes</div><div><i></i>Musiciens</div></div>
+</div>
+</div>
+<p class="cap" style="font-weight:400;margin-top:16px">Sur mobile, la puce active passe en tête de la rangée, qui défile horizontalement. « Tous » reste toujours la première puce.</p>
+</body>
+</html>

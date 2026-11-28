@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Maquette — Page musicien (David Gilmour)</title>
+<style>
+/* Gouverné par : DESIGN.md (Components : card-typographic, tracklist-row, button-listen, card-model, player-bar)
+   EXPERIENCE.md (IA « Page musicien », Component Patterns « tracklist-row », State Patterns « Lecture en cours », UJ-1 étapes 1 et 2).
+   Contenu d'exemple : les attributions sont illustratives, l'auteur les rédigera et les sourcera. */
+:root{--bg:#EFEFEF;--surface:#FFFFFF;--sunken:#E6E4E2;--ink:#120D11;--muted:#5E5F60;--outline:#A4A3A3;--line:#D9D6D3;--primary:#BD3F30;--ok:#1E6B3A;--ok-bg:#DCEFE2;--un:#7A4A00;--un-bg:#F6E6C8;--aub:#3F293B;--sable:#D3BAA8;--taupe:#978670;}
+*{box-sizing:border-box}
+body{margin:0;background:#cfcfcf;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+.frame{width:1280px;margin:24px auto;border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.25);background:var(--bg)}
+.chrome{height:34px;background:#e2e2e2;display:flex;align-items:center;gap:8px;padding:0 14px}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#c5c5c5;display:inline-block}
+.chrome span{margin-left:16px;background:#fff;border-radius:6px;padding:3px 12px;font-size:12px;color:#666}
+header{background:var(--surface);border-bottom:1px solid var(--line);height:64px;display:flex;align-items:center;padding:0 48px;gap:32px}
+.logo{font-weight:800;font-size:19px;margin-right:auto}.logo b{color:var(--primary)}
+header a{font-size:14px;font-weight:500;color:var(--muted)}header a.on{color:var(--ink);font-weight:700}
+main{max-width:1200px;margin:0 auto;padding:24px 48px 40px}
+.back{font-size:14px;color:var(--muted);font-weight:600}
+.hero{display:grid;grid-template-columns:220px 1fr;gap:36px;margin-top:18px;align-items:end}
+.ct{width:220px;height:220px;border-radius:8px;padding:18px;display:flex;flex-direction:column;justify-content:space-between}
+.ct .k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.ct .n{font-size:30px;font-weight:800;line-height:1.02;letter-spacing:-.01em}
+.caps{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:40px;font-weight:800;letter-spacing:-.02em;margin:8px 0 10px}
+.with{font-size:16px;color:var(--muted)}
+.with a{color:var(--ink);font-weight:600;border-bottom:1px solid var(--line)}
+.stats{font-size:14px;color:var(--muted);margin-top:10px}
+h2{font-size:24px;font-weight:700;margin:40px 0 14px}
+.tl{background:var(--surface);border-radius:8px;overflow:hidden}
+.tr{display:grid;grid-template-columns:56px 1.6fr 1.2fr 1fr 28px;gap:14px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);font-size:14px}
+.tr:last-child{border-bottom:none}
+.tr.h{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 18px}
+.tr.cur{background:var(--sunken)}
+.pl{width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:14px}
+.tt{font-weight:700}
+.tt small{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+.tr.cur .tt{color:var(--primary)}
+.inst{display:flex;align-items:center;gap:10px}
+.mini{width:30px;height:40px;border-radius:4px;flex:none}
+.muted{color:var(--muted)}
+.badge{font-size:12px;padding:2px 7px;border-radius:4px;font-weight:600;background:var(--ok-bg);color:var(--ok);white-space:nowrap}
+.badge.un{background:var(--un-bg);color:var(--un)}
+.chev{color:var(--muted);font-size:18px}
+.na{font-size:12px;color:var(--muted);text-align:center;line-height:1.2}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.img{aspect-ratio:3/4;border-radius:8px}
+.t{font-size:16px;font-weight:700;margin-top:8px}.s{font-size:13px;color:var(--muted)}
+.player{background:var(--surface);border-top:1px solid var(--line);height:232px;display:grid;grid-template-columns:356px 96px 1fr 200px;gap:24px;align-items:center;padding:16px 48px}
+.video{width:356px;height:200px;background:radial-gradient(circle at 40% 40%,#4a3a46,#0d0a0c 70%);border-radius:6px;position:relative}
+.video span{position:absolute;right:8px;bottom:6px;font-size:10px;color:#fff;opacity:.8}
+.thumbs{font-size:11px;font-weight:600}
+.thumb{width:72px;height:96px;border-radius:6px;background:linear-gradient(165deg,#2b2b2b,#000 80%);border:1px solid #444;margin-bottom:6px}
+.now .t2{font-size:18px;font-weight:700}.now .s2{font-size:14px;color:var(--muted);margin-top:4px}
+.prog{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin-top:18px}
+.bar{flex:1;height:4px;border-radius:2px;background:var(--line);position:relative}
+.bar::after{content:"";position:absolute;left:0;top:0;bottom:0;width:22%;background:var(--primary);border-radius:2px}
+.ctrl{display:flex;gap:14px;justify-content:flex-end;align-items:center}
+.pp{width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted)}
+.note{max-width:1280px;margin:0 auto 40px;font-size:13px;color:#333}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="chrome"><i></i><i></i><i></i><span>jimiandthewolf.fr/musiciens/david-gilmour</span></div>
+  <header><div class="logo">Jimi <b>&amp;</b> the Wolf</div><a>Instruments</a><a>Marques</a><a>Morceaux</a><a>Artistes</a><a class="on">Musiciens</a></header>
+  <main>
+    <a class="back">← Musiciens</a>
+    <div class="hero">
+      <div class="ct" style="background:var(--taupe)"><span class="k">Musicien</span><span class="n">David Gilmour</span></div>
+      <div>
+        <div class="caps">Musicien · celui qui tient l'instrument</div>
+        <h1>David Gilmour</h1>
+        <div class="with">Joue pour <a>Pink Floyd</a> et pour <a>David Gilmour</a> <span class="muted">(en solo)</span></div>
+        <div class="stats">4 apparitions · 3 instruments</div>
+      </div>
+    </div>
+
+    <h2>Apparitions</h2>
+    <div class="tl" role="table">
+      <div class="tr h"><span></span><span>Morceau · artiste</span><span>Instrument</span><span>Version</span><span></span></div>
+      <div class="tr"><div class="pl" aria-label="Écouter Another Brick in the Wall pt. 2 sur Gibson Les Paul, à partir de 3:12">▶</div><div class="tt">Another Brick in the Wall pt. 2<small>Pink Floyd · 1979</small></div><div class="inst"><div class="mini" style="background:linear-gradient(165deg,#d9b35a,#5b3c14)"></div>Gibson Les Paul</div><div class="muted">Goldtop de 1955</div><div class="chev">›</div></div>
+      <div class="tr cur"><div class="pl" style="font-size:11px;letter-spacing:1px">▮▮▮</div><div class="tt">Comfortably Numb<small>Pink Floyd · 1979</small></div><div class="inst"><div class="mini" style="background:linear-gradient(165deg,#2b2b2b,#000)"></div>Fender Stratocaster</div><div class="muted">« Black Strat »</div><div class="chev">›</div></div>
+      <div class="tr"><div class="pl">▶</div><div class="tt">Shine On You Crazy Diamond<small>Pink Floyd · 1975</small></div><div class="inst"><div class="mini" style="background:linear-gradient(165deg,#2b2b2b,#000)"></div>Fender Stratocaster</div><div class="muted">« Black Strat »</div><div class="chev">›</div></div>
+      <div class="tr"><div class="na">Écoute bientôt disponible</div><div class="tt">On an Island<small>David Gilmour · 2006</small></div><div class="inst"><div class="mini" style="background:var(--line)"></div>Fender Telecaster</div><div class="muted">—</div><div class="chev">›</div></div>
+    </div>
+
+    <h2>Instruments joués</h2>
+    <div class="grid">
+      <div><div class="img" style="background:linear-gradient(165deg,#2b2b2b,#000 80%)"></div><div class="t">Fender Stratocaster</div><div class="s">2 apparitions</div></div>
+      <div><div class="img" style="background:linear-gradient(165deg,#d9b35a,#5b3c14 80%)"></div><div class="t">Gibson Les Paul</div><div class="s">1 apparition</div></div>
+      <div><div class="img" style="background:var(--line);display:grid;place-items:center;color:var(--muted);font-size:12px">Visuel neutre</div><div class="t">Fender Telecaster</div><div class="s">1 apparition</div></div>
+    </div>
+  </main>
+  <section class="player" aria-label="Lecteur">
+    <div class="video"><span>YouTube</span></div>
+    <div class="thumbs"><div class="thumb"></div>Fender Stratocaster</div>
+    <div class="now"><div class="t2">Comfortably Numb</div><div class="s2">Pink Floyd · Fender Stratocaster</div><div class="prog"><span>5:02</span><div class="bar"></div><span>6:22</span></div></div>
+    <div class="ctrl"><div class="pp">❚❚</div><div class="x">✕</div></div>
+  </section>
+</div>
+<p class="note">UJ-1 : Léa arrive depuis un moteur de recherche et lance une écoute sans quitter la page ; la ligne en cours passe en surbrillance et son bouton devient l'indicateur « en cours ». On voit aussi une apparition sans vidéo. La tracklist n’affiche pas les sources : elles se lisent sur la page de chaque apparition. « Joue pour » relie le musicien aux artistes (groupes ou solo) qui signent ses morceaux : pour un artiste solo, la page musicien et la page artiste existent toutes les deux.</p>
+</body>
+</html>

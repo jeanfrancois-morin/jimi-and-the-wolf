@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Jimi and the Wolf — pistes de couleurs (1)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 32px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #d9d9d9; color: #111; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  .intro { margin: 0 0 28px; max-width: 760px; font-size: 14px; line-height: 1.5; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(520px, 1fr)); gap: 28px; }
+  .theme { border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,.18); background: var(--bg); color: var(--text); }
+  .head { padding: 18px 20px 6px; }
+  .head h2 { margin: 0; font-size: 17px; }
+  .head p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 20px; }
+  .chip { font-size: 11px; padding: 4px 8px 4px 4px; border-radius: 6px; background: var(--surface); color: var(--text); display: flex; align-items: center; gap: 6px; }
+  .chip i { width: 16px; height: 16px; border-radius: 4px; display: inline-block; border: 1px solid rgba(128,128,128,.35); }
+  .page { margin: 6px 20px 0; border-radius: 10px 10px 0 0; background: var(--bg); border: 1px solid var(--line); border-bottom: none; }
+  .nav { display: flex; align-items: center; gap: 16px; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 12px; }
+  .nav b { font-size: 13px; margin-right: auto; }
+  .nav b span { color: var(--accent); }
+  .nav a { color: var(--muted); text-decoration: none; }
+  .nav a.on { color: var(--text); font-weight: 600; }
+  .content { padding: 14px; display: grid; grid-template-columns: 96px 1fr; gap: 14px; }
+  .photo { width: 96px; height: 128px; border-radius: 8px; background: linear-gradient(160deg, #c9a24a, #6e4b1c 70%, #2b1d0e); }
+  .eyebrow { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .title { font-size: 20px; font-weight: 700; margin: 2px 0 6px; }
+  .meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+  .appa { background: var(--surface); border-radius: 8px; padding: 10px 12px; display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; }
+  .appa .t { font-size: 13px; font-weight: 600; }
+  .appa .s { font-size: 11px; color: var(--muted); }
+  .appa p { grid-column: 1 / -1; margin: 6px 0 0; font-size: 12px; line-height: 1.45; }
+  .play { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-size: 13px; grid-row: 1 / 3; grid-column: 2; }
+  .badge { display: inline-block; font-size: 10px; padding: 2px 6px; border-radius: 4px; margin-top: 6px; }
+  .badge.ok { background: var(--ok-bg); color: var(--ok); }
+  .badge.warn { background: var(--warn-bg); color: var(--warn); }
+  .player { margin: 0 20px 20px; border-radius: 0 0 10px 10px; background: var(--player); border: 1px solid var(--line); display: grid; grid-template-columns: 112px 40px 1fr auto; gap: 12px; align-items: center; padding: 10px 12px; }
+  .video { width: 112px; height: 63px; border-radius: 6px; background: #000; position: relative; overflow: hidden; }
+  .video::after { content: "YouTube"; position: absolute; right: 5px; bottom: 4px; font-size: 8px; color: #fff; opacity: .7; }
+  .video::before { content: ""; position: absolute; inset: 0; background: linear-gradient(120deg, #3a2a3a, #111 60%); }
+  .thumb { width: 40px; height: 52px; border-radius: 5px; background: linear-gradient(160deg, #c9a24a, #6e4b1c 70%, #2b1d0e); }
+  .now .t { font-size: 12px; font-weight: 600; }
+  .now .s { font-size: 11px; color: var(--muted); }
+  .bar { height: 4px; border-radius: 2px; background: var(--line); margin-top: 7px; position: relative; }
+  .bar::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 38%; border-radius: 2px; background: var(--accent); }
+  .ctrl { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); }
+  .ctrl .pp { width: 30px; height: 30px; border-radius: 50%; background: var(--text); color: var(--bg); display: grid; place-items: center; }
+</style>
+</head>
+<body>
+<h1>Pistes de couleurs — première passe</h1>
+<p class="intro">Cinq registres, appliqués au même extrait : une page modèle avec une apparition, et le lecteur en pied de page (fenêtre vidéo visible, miniature de l'instrument, contrôles). Les morceaux n'ont pas d'image en v1 : seule la photo de l'instrument porte la couleur. Les valeurs hex sont en commentaire dans le style de chaque piste.</p>
+
+<div class="grid">
+
+<!-- A. Mp3million fidèle (clair) : bg #EFEFEF · surface #FFFFFF · text #120D11 · muted #5E5F60 · line #D9D6D3 · accent #BD3F30 · on-accent #FFFFFF · player #FFFFFF -->
+<section class="theme" style="--bg:#EFEFEF;--surface:#FFFFFF;--text:#120D11;--muted:#5E5F60;--line:#D9D6D3;--accent:#BD3F30;--on-accent:#FFFFFF;--player:#FFFFFF;--ok:#1E6B3A;--ok-bg:#DCEFE2;--warn:#7A4A00;--warn-bg:#F6E6C8;">
+  <div class="head"><h2>A · Disquaire clair</h2><p>La référence Mp3million telle quelle : clair, net, rouge brique pour l'action.</p></div>
+  <div class="chips"><span class="chip"><i style="background:#EFEFEF"></i>fond</span><span class="chip"><i style="background:#FFFFFF"></i>surface</span><span class="chip"><i style="background:#120D11"></i>texte</span><span class="chip"><i style="background:#5E5F60"></i>secondaire</span><span class="chip"><i style="background:#BD3F30"></i>accent</span></div>
+  <div class="page">
+    <div class="nav"><b>Jimi <span>&amp;</span> the Wolf</b><a class="on">Instruments</a><a>Marques</a><a>Morceaux</a><a>Interprètes</a><a>Musiciens</a></div>
+    <div class="content"><div class="photo"></div><div>
+      <div class="eyebrow">Gibson · Guitare électrique · depuis 1952</div>
+      <div class="title">Gibson Les Paul</div>
+      <div class="meta">12 apparitions</div>
+      <div class="appa"><span class="t">Another Brick in the Wall pt. 2</span><span class="play">▶</span><span class="s">Pink Floyd · David Gilmour · Goldtop de 1955</span>
+        <p>Le solo qu'on croit joué sur une Strat. <span class="badge ok">2 sources</span></p></div>
+    </div></div>
+  </div>
+  <div class="player"><div class="video"></div><div class="thumb"></div><div class="now"><div class="t">Another Brick in the Wall pt. 2</div><div class="s">Pink Floyd · Gibson Les Paul</div><div class="bar"></div></div><div class="ctrl"><span class="pp">❚❚</span>✕</div></div>
+</section>
+
+<!-- B. Mp3million transposé en sombre : bg #120D11 · surface #22191F · text #F2ECE8 · muted #A4A3A3 · line #3F293B · accent #D9553F (rouge éclairci pour le contraste) · on-accent #120D11 · player #1A1318 -->
+<section class="theme" style="--bg:#120D11;--surface:#22191F;--text:#F2ECE8;--muted:#A4A3A3;--line:#3F293B;--accent:#D9553F;--on-accent:#120D11;--player:#1A1318;--ok:#8FD6A6;--ok-bg:#1F3A2A;--warn:#F2C879;--warn-bg:#3D2F14;">
+  <div class="head"><h2>B · Disquaire de nuit</h2><p>La palette Mp3million passée en sombre : aubergine profonde, rouge brique éclairci.</p></div>
+  <div class="chips"><span class="chip"><i style="background:#120D11"></i>fond</span><span class="chip"><i style="background:#22191F"></i>surface</span><span class="chip"><i style="background:#F2ECE8"></i>texte</span><span class="chip"><i style="background:#A4A3A3"></i>secondaire</span><span class="chip"><i style="background:#D9553F"></i>accent</span></div>
+  <div class="page">
+    <div class="nav"><b>Jimi <span>&amp;</span> the Wolf</b><a class="on">Instruments</a><a>Marques</a><a>Morceaux</a><a>Interprètes</a><a>Musiciens</a></div>
+    <div class="content"><div class="photo"></div><div>
+      <div class="eyebrow">Gibson · Guitare électrique · depuis 1952</div>
+      <div class="title">Gibson Les Paul</div>
+      <div class="meta">12 apparitions</div>
+      <div class="appa"><span class="t">Another Brick in the Wall pt. 2</span><span class="play">▶</span><span class="s">Pink Floyd · David Gilmour · Goldtop de 1955</span>
+        <p>Le solo qu'on croit joué sur une Strat. <span class="badge ok">2 sources</span></p></div>
+    </div></div>
+  </div>
+  <div class="player"><div class="video"></div><div class="thumb"></div><div class="now"><div class="t">Another Brick in the Wall pt. 2</div><div class="s">Pink Floyd · Gibson Les Paul</div><div class="bar"></div></div><div class="ctrl"><span class="pp">❚❚</span>✕</div></div>
+</section>
+
+<!-- C. Streaming sombre neutre : bg #121212 · surface #1F1F1F · text #FFFFFF · muted #B3B3B3 · line #2A2A2A · accent #F5A524 · on-accent #121212 · player #181818 -->
+<section class="theme" style="--bg:#121212;--surface:#1F1F1F;--text:#FFFFFF;--muted:#B3B3B3;--line:#2A2A2A;--accent:#F5A524;--on-accent:#121212;--player:#181818;--ok:#8FD6A6;--ok-bg:#1E3326;--warn:#F2C879;--warn-bg:#3A2E12;">
+  <div class="head"><h2>C · Plateforme de streaming</h2><p>Le registre Spotify : gris quasi noir, neutre, un seul accent vif (ici ambre).</p></div>
+  <div class="chips"><span class="chip"><i style="background:#121212"></i>fond</span><span class="chip"><i style="background:#1F1F1F"></i>surface</span><span class="chip"><i style="background:#FFFFFF"></i>texte</span><span class="chip"><i style="background:#B3B3B3"></i>secondaire</span><span class="chip"><i style="background:#F5A524"></i>accent</span></div>
+  <div class="page">
+    <div class="nav"><b>Jimi <span>&amp;</span> the Wolf</b><a class="on">Instruments</a><a>Marques</a><a>Morceaux</a><a>Interprètes</a><a>Musiciens</a></div>
+    <div class="content"><div class="photo"></div><div>
+      <div class="eyebrow">Gibson · Guitare électrique · depuis 1952</div>
+      <div class="title">Gibson Les Paul</div>
+      <div class="meta">12 apparitions</div>
+      <div class="appa"><span class="t">Another Brick in the Wall pt. 2</span><span class="play">▶</span><span class="s">Pink Floyd · David Gilmour · Goldtop de 1955</span>
+        <p>Le solo qu'on croit joué sur une Strat. <span class="badge ok">2 sources</span></p></div>
+    </div></div>
+  </div>
+  <div class="player"><div class="video"></div><div class="thumb"></div><div class="now"><div class="t">Another Brick in the Wall pt. 2</div><div class="s">Pink Floyd · Gibson Les Paul</div><div class="bar"></div></div><div class="ctrl"><span class="pp">❚❚</span>✕</div></div>
+</section>
+
+<!-- D. Éditorial clair (registre Qobuz) : bg #FFFFFF · surface #F4F4F2 · text #141414 · muted #5C5C5C · line #E2E2DE · accent #1F4FD1 · on-accent #FFFFFF · player #141414 (lecteur sombre sur page claire) -->
+<section class="theme" style="--bg:#FFFFFF;--surface:#F4F4F2;--text:#141414;--muted:#5C5C5C;--line:#E2E2DE;--accent:#1F4FD1;--on-accent:#FFFFFF;--player:#F4F4F2;--ok:#1E6B3A;--ok-bg:#DCEFE2;--warn:#7A4A00;--warn-bg:#F6E6C8;">
+  <div class="head"><h2>D · Magazine éditorial</h2><p>Le registre Qobuz : blanc, beaucoup d'air, typographie qui porte, accent bleu sobre.</p></div>
+  <div class="chips"><span class="chip"><i style="background:#FFFFFF"></i>fond</span><span class="chip"><i style="background:#F4F4F2"></i>surface</span><span class="chip"><i style="background:#141414"></i>texte</span><span class="chip"><i style="background:#5C5C5C"></i>secondaire</span><span class="chip"><i style="background:#1F4FD1"></i>accent</span></div>
+  <div class="page">
+    <div class="nav"><b>Jimi <span>&amp;</span> the Wolf</b><a class="on">Instruments</a><a>Marques</a><a>Morceaux</a><a>Interprètes</a><a>Musiciens</a></div>
+    <div class="content"><div class="photo"></div><div>
+      <div class="eyebrow">Gibson · Guitare électrique · depuis 1952</div>
+      <div class="title" style="font-family: Georgia, 'Times New Roman', serif;">Gibson Les Paul</div>
+      <div class="meta">12 apparitions</div>
+      <div class="appa"><span class="t">Another Brick in the Wall pt. 2</span><span class="play">▶</span><span class="s">Pink Floyd · David Gilmour · Goldtop de 1955</span>
+        <p style="font-family: Georgia, serif;">Le solo qu'on croit joué sur une Strat. <span class="badge ok" style="font-family:-apple-system,sans-serif">2 sources</span></p></div>
+    </div></div>
+  </div>
+  <div class="player"><div class="video"></div><div class="thumb"></div><div class="now"><div class="t">Another Brick in the Wall pt. 2</div><div class="s">Pink Floyd · Gibson Les Paul</div><div class="bar"></div></div><div class="ctrl"><span class="pp">❚❚</span>✕</div></div>
+</section>
+
+<!-- E. Atelier de luthier (sombre chaud) : bg #17120E · surface #241C16 · text #F3EADF · muted #B5A694 · line #3A2E24 · accent #D4A84B (laiton) · on-accent #17120E · player #1E1712 -->
+<section class="theme" style="--bg:#17120E;--surface:#241C16;--text:#F3EADF;--muted:#B5A694;--line:#3A2E24;--accent:#D4A84B;--on-accent:#17120E;--player:#1E1712;--ok:#A9D49A;--ok-bg:#25331F;--warn:#F0B77A;--warn-bg:#3B2716;">
+  <div class="head"><h2>E · Atelier de luthier</h2><p>Sombre et chaud : palissandre, laiton, la lumière d'un atelier le soir.</p></div>
+  <div class="chips"><span class="chip"><i style="background:#17120E"></i>fond</span><span class="chip"><i style="background:#241C16"></i>surface</span><span class="chip"><i style="background:#F3EADF"></i>texte</span><span class="chip"><i style="background:#B5A694"></i>secondaire</span><span class="chip"><i style="background:#D4A84B"></i>accent</span></div>
+  <div class="page">
+    <div class="nav"><b>Jimi <span>&amp;</span> the Wolf</b><a class="on">Instruments</a><a>Marques</a><a>Morceaux</a><a>Interprètes</a><a>Musiciens</a></div>
+    <div class="content"><div class="photo"></div><div>
+      <div class="eyebrow">Gibson · Guitare électrique · depuis 1952</div>
+      <div class="title">Gibson Les Paul</div>
+      <div class="meta">12 apparitions</div>
+      <div class="appa"><span class="t">Another Brick in the Wall pt. 2</span><span class="play">▶</span><span class="s">Pink Floyd · David Gilmour · Goldtop de 1955</span>
+        <p>Le solo qu'on croit joué sur une Strat. <span class="badge ok">2 sources</span></p></div>
+    </div></div>
+  </div>
+  <div class="player"><div class="video"></div><div class="thumb"></div><div class="now"><div class="t">Another Brick in the Wall pt. 2</div><div class="s">Pink Floyd · Gibson Les Paul</div><div class="bar"></div></div><div class="ctrl"><span class="pp">❚❚</span>✕</div></div>
+</section>
+
+</div>
+</body>
+</html>

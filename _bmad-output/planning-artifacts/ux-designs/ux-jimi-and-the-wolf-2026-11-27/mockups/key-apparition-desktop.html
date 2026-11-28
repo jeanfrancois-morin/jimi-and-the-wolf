@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Maquette — Page apparition, ordinateur</title>
+<style>
+/* Gouverné par : DESIGN.md (Colors, Typography, Components : header, button-listen, footnote-ref, unsourced-note, player-bar)
+   EXPERIENCE.md (IA « Page apparition », Component Patterns « Le lecteur », State Patterns « Lien partagé ouvert », UJ-1 et UJ-2).
+   Contenu d'exemple : l'anecdote et les sources sont fictives, seule la mise en page fait foi. */
+:root{--bg:#EFEFEF;--surface:#FFFFFF;--sunken:#E6E4E2;--ink:#120D11;--muted:#5E5F60;--outline:#A4A3A3;--line:#D9D6D3;--primary:#BD3F30;--ok:#1E6B3A;--ok-bg:#DCEFE2;--aub:#3F293B;--sable:#D3BAA8;--taupe:#978670;}
+*{box-sizing:border-box}
+body{margin:0;background:#cfcfcf;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+.frame{width:1280px;margin:24px auto;border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.25);background:var(--bg)}
+.chrome{height:34px;background:#e2e2e2;display:flex;align-items:center;gap:8px;padding:0 14px}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#c5c5c5;display:inline-block}
+.chrome span{margin-left:16px;background:#fff;border-radius:6px;padding:3px 12px;font-size:12px;color:#666;flex:0 0 520px}
+header{background:var(--surface);border-bottom:1px solid var(--line);height:64px;display:flex;align-items:center;padding:0 48px;gap:32px}
+.logo{font-weight:800;font-size:19px;margin-right:auto;letter-spacing:-.01em}
+.logo b{color:var(--primary)}
+header a{font-size:14px;font-weight:500;color:var(--muted);text-decoration:none}
+header a.on{color:var(--ink);font-weight:700}
+main{max-width:1200px;margin:0 auto;padding:24px 48px 40px}
+.back{font-size:14px;color:var(--muted);text-decoration:none;font-weight:600}
+.hero{display:grid;grid-template-columns:240px 1fr;gap:40px;margin-top:18px;align-items:end}
+.photo{width:240px;height:320px;border-radius:8px;background:linear-gradient(165deg,#d9b35a 0%,#a77a2c 35%,#5b3c14 75%,#2b1c0b 100%);position:relative}
+.credit{font-size:11px;color:var(--muted);margin-top:6px}
+.caps{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:40px;font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:8px 0 6px}
+.sub{font-size:18px;color:var(--muted)}
+.sub a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
+.listen{display:flex;align-items:center;gap:14px;margin-top:24px}
+.btn-listen{width:56px;height:56px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:20px}
+.listen strong{display:block;font-size:16px}
+.listen small{font-size:13px;color:var(--muted)}
+.actions{margin-left:28px;display:flex;gap:10px}
+.btn2{border:1px solid var(--outline);background:var(--surface);border-radius:6px;padding:9px 14px;font-size:14px;font-weight:600}
+.body{display:grid;grid-template-columns:680px 1fr;gap:48px;margin-top:36px}
+.facts{background:var(--surface);border-radius:8px;padding:16px 20px;display:grid;grid-template-columns:140px 1fr;gap:8px 16px;font-size:14px;margin-bottom:24px}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:600}
+h2{font-size:24px;font-weight:700;margin:0 0 12px}
+.anec{font-size:18px;line-height:1.65}
+.anec sup a{color:var(--primary);font-size:13px;text-decoration:none;font-weight:700}
+.sources{margin-top:24px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--muted)}
+.sources ol{padding-left:20px;margin:8px 0 0}
+.sources li{margin-bottom:6px}
+.badge{display:inline-block;font-size:12px;padding:2px 7px;border-radius:4px;background:var(--ok-bg);color:var(--ok);font-weight:600;margin-left:8px;vertical-align:middle}
+aside .card{background:var(--surface);border-radius:8px;padding:16px;margin-bottom:14px}
+aside .row{display:flex;gap:12px;align-items:center;margin-top:10px}
+.mini{width:44px;height:44px;border-radius:6px;display:grid;place-items:end start;padding:4px;font-size:9px;font-weight:800;line-height:1}
+aside .t{font-size:14px;font-weight:700}
+aside .s{font-size:12px;color:var(--muted)}
+.player{position:relative;background:var(--surface);border-top:1px solid var(--line);height:232px;display:grid;grid-template-columns:356px 96px 1fr 260px;gap:24px;align-items:center;padding:16px 48px}
+.video{width:356px;height:200px;background:#000;border-radius:6px;position:relative;overflow:hidden}
+.video::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 40% 40%,#4a3a46,#0d0a0c 70%)}
+.video span{position:absolute;right:8px;bottom:6px;font-size:10px;color:#fff;opacity:.8}
+.video em{position:absolute;left:8px;top:6px;font-size:10px;color:#fff;opacity:.6;font-style:normal}
+.thumbs{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:600}
+.thumb{width:72px;height:96px;border-radius:6px;background:linear-gradient(165deg,#d9b35a,#5b3c14 75%)}
+.now .t{font-size:18px;font-weight:700}
+.now .s{font-size:14px;color:var(--muted);margin-top:4px}
+.now .s a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+.prog{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin-top:18px}
+.bar{flex:1;height:4px;border-radius:2px;background:var(--line);position:relative}
+.bar::after{content:"";position:absolute;left:0;top:0;bottom:0;width:42%;background:var(--primary);border-radius:2px}
+.ctrl{display:flex;align-items:center;gap:14px;justify-content:flex-end}
+.pp{width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:15px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted)}
+.note{max-width:1280px;margin:0 auto 40px;font-size:13px;color:#333}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="chrome"><i></i><i></i><i></i><span>jimiandthewolf.fr/apparitions/gibson-les-paul-another-brick-in-the-wall-pt-2</span></div>
+  <header>
+    <div class="logo">Jimi <b>&amp;</b> the Wolf</div>
+    <a class="on">Instruments</a><a>Marques</a><a>Morceaux</a><a>Artistes</a><a>Musiciens</a>
+  </header>
+  <main>
+    <a class="back">← Instruments</a>
+    <div class="hero">
+      <div><div class="photo"></div><div class="credit">Photo : Nom du photographe · CC BY-SA 4.0</div></div>
+      <div>
+        <div class="caps">Apparition · Gibson Les Paul</div>
+        <h1>Another Brick in the Wall pt. 2</h1>
+        <div class="sub"><a>Pink Floyd</a> · joué par <a>David Gilmour</a> · <a>Gibson Les Paul</a></div>
+        <div class="listen">
+          <div class="btn-listen" aria-label="Écouter Another Brick in the Wall pt. 2 sur Gibson Les Paul, à partir de 3:12">▶</div>
+          <div><strong>Écouter le passage</strong><small>à partir de 3:12 · le solo</small></div>
+          <div class="actions"><span class="btn2">Partager</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="body">
+      <div>
+        <dl class="facts">
+          <dt>Version</dt><dd>Goldtop de 1955</dd>
+          <dt>Enregistrement</dt><dd>studio, <i>The Wall</i>, 1979</dd>
+
+        </dl>
+        <h2>L'anecdote</h2>
+        <p class="anec">Texte d'exemple. On attend une Stratocaster, et c'est une Les Paul qui chante ce solo<sup><a>[1]</a></sup>. L'anecdote raconte en quelques paragraphes la version réellement jouée, le contexte de la séance et ce qui corrige l'idée reçue, avec le ton d'un musicien qui parle à d'autres musiciens<sup><a>[2]</a></sup>.</p>
+        <div class="sources"><strong style="color:var(--ink)">Sources</strong>
+          <ol><li>Interview d'exemple, magazine, année. <a style="color:var(--primary)">↑</a></li><li>Documentaire d'exemple, réalisateur, année. <a style="color:var(--primary)">↑</a></li></ol><p style="margin:12px 0 0"><a style="color:var(--muted);text-decoration:underline">Apporter une précision</a></p>
+        </div>
+      </div>
+      <aside>
+        <div class="card"><div class="caps">Voir aussi</div>
+          <div class="row"><div class="mini" style="background:linear-gradient(165deg,#d9b35a,#5b3c14)"></div><div><div class="t">Gibson Les Paul</div><div class="s">Instrument · 12 apparitions</div></div></div>
+          <div class="row"><div class="mini" style="background:var(--aub);color:#fff">ANOTHER BRICK</div><div><div class="t">Another Brick in the Wall pt. 2</div><div class="s">Morceau · 1979</div></div></div>
+          <div class="row"><div class="mini" style="background:var(--sable)">PINK FLOYD</div><div><div class="t">Pink Floyd</div><div class="s">Artiste</div></div></div>
+          <div class="row"><div class="mini" style="background:var(--taupe)">DAVID GILMOUR</div><div><div class="t">David Gilmour</div><div class="s">Musicien</div></div></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <section class="player" aria-label="Lecteur">
+    <div class="video"><em>Fenêtre vidéo YouTube — taille fixée en architecture</em><span>YouTube</span></div>
+    <div class="thumbs"><div class="thumb"></div>Gibson Les Paul</div>
+    <div class="now">
+      <div class="t">Another Brick in the Wall pt. 2</div>
+      <div class="s"><a>Pink Floyd</a> · <a>Gibson Les Paul</a></div>
+      <div class="prog"><span>3:31</span><div class="bar"></div><span>4:00</span></div>
+    </div>
+    <div class="ctrl"><span class="btn2">Partager</span><div class="pp" aria-label="Mettre en pause">❚❚</div><div class="x" aria-label="Fermer le lecteur">✕</div></div>
+  </section>
+</div>
+<p class="note">Lien partagé ouvert par Marc, puis écoute lancée : la page reste lisible au-dessus de la barre haute du lecteur, qui porte la fenêtre vidéo, la miniature de l'instrument et les contrôles. Les éléments « Voir aussi » sont des cartes typographiques réduites, sauf l'instrument qui a sa photo.</p>
+</body>
+</html>

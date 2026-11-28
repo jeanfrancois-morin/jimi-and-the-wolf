@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Maquette — Page apparition, mobile</title>
+<style>
+/* Gouverné par : DESIGN.md (Components : tab-bar, button-listen, player-mobile, toast)
+   EXPERIENCE.md (IA « Page apparition », Component Patterns « Le lecteur », State Patterns « Lien partagé ouvert », UJ-2 étapes 4 à 6).
+   Trois états : lien partagé ouvert (rien ne joue) · lecture lancée (vignette flottante) · panneau du lecteur déplié.
+   Contenu d'exemple : anecdote et sources fictives. */
+:root{--bg:#EFEFEF;--surface:#FFFFFF;--sunken:#E6E4E2;--ink:#120D11;--muted:#5E5F60;--outline:#A4A3A3;--line:#D9D6D3;--primary:#BD3F30;--ok:#1E6B3A;--ok-bg:#DCEFE2;}
+*{box-sizing:border-box}
+body{margin:0;background:#cfcfcf;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);padding:28px}
+h3{font-size:14px;margin:0 0 10px;text-align:center}
+.row{display:flex;gap:36px;justify-content:center;align-items:flex-start}
+.phone{width:375px;height:780px;border-radius:40px;background:var(--bg);box-shadow:0 10px 40px rgba(0,0,0,.25);overflow:hidden;position:relative;border:10px solid #1b1b1b}
+.status{height:38px;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:13px;font-weight:600;background:var(--surface)}
+.top{height:50px;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 16px}
+.logo{font-weight:800;font-size:17px}.logo b{color:var(--primary)}
+.content{padding:12px 16px 200px}
+.back{font-size:13px;color:var(--muted);font-weight:600}
+.head{display:flex;gap:14px;margin-top:10px}
+.photo{width:96px;height:128px;border-radius:8px;flex:none;background:linear-gradient(165deg,#d9b35a,#a77a2c 35%,#5b3c14 75%,#2b1c0b)}
+.caps{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:26px;font-weight:800;line-height:1.12;margin:6px 0 6px;letter-spacing:-.01em}
+.sub{font-size:14px;color:var(--muted)}
+.sub b{color:var(--ink)}
+.listen{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:8px;padding:12px;margin-top:16px}
+.btn-listen{width:48px;height:48px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:17px;flex:none}
+.listen strong{display:block;font-size:15px}.listen small{font-size:12px;color:var(--muted)}
+.acts{display:flex;gap:8px;margin-top:10px}
+.btn2{flex:1;text-align:center;border:1px solid var(--outline);background:var(--surface);border-radius:6px;padding:10px 0;font-size:13px;font-weight:600}
+.facts{font-size:13px;margin-top:16px;line-height:1.6}
+.facts span{color:var(--muted)}
+.badge{font-size:11px;padding:2px 6px;border-radius:4px;background:var(--ok-bg);color:var(--ok);font-weight:600}
+.anec{font-size:16px;line-height:1.6;margin-top:12px}
+.anec sup{color:var(--primary);font-weight:700;font-size:11px}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:72px;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:14px}
+.tabs div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;color:var(--muted);font-weight:600}
+.tabs div i{width:20px;height:20px;border-radius:5px;border:2px solid currentColor;display:block}
+.tabs .on{color:var(--primary)}
+.mini{position:absolute;left:10px;right:10px;bottom:82px;background:var(--surface);border-radius:12px;box-shadow:0 8px 24px rgba(18,13,17,.18);overflow:hidden}
+.mini .video{height:150px;background:radial-gradient(circle at 40% 40%,#4a3a46,#0d0a0c 70%);position:relative}
+.mini .video span{position:absolute;right:8px;bottom:6px;font-size:10px;color:#fff;opacity:.8}
+.mini .video em{position:absolute;left:8px;top:6px;font-size:10px;color:#fff;opacity:.65;font-style:normal}
+.mini .bar{height:3px;background:var(--line);position:relative}
+.mini .bar::after{content:"";position:absolute;left:0;top:0;bottom:0;width:38%;background:var(--primary)}
+.mini .info{display:flex;align-items:center;gap:10px;padding:8px 10px}
+.mini .th{width:30px;height:40px;border-radius:4px;background:linear-gradient(165deg,#d9b35a,#5b3c14)}
+.mini .t{font-size:13px;font-weight:700;flex:1;line-height:1.2}
+.mini .t small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.pp{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px}
+.x{width:40px;height:40px;display:grid;place-items:center;color:var(--muted)}
+.sheet{position:absolute;inset:38px 0 0 0;background:var(--surface);border-radius:16px 16px 0 0;padding:10px 16px}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
+.sheet .bigvideo{height:196px;border-radius:8px;background:radial-gradient(circle at 40% 40%,#4a3a46,#0d0a0c 70%);position:relative}
+.sheet .bigvideo span{position:absolute;right:8px;bottom:6px;font-size:10px;color:#fff;opacity:.8}
+.sheet h2{font-size:22px;font-weight:800;margin:16px 0 4px}
+.sheet .s{font-size:14px;color:var(--muted)}
+.sheet .s b{color:var(--ink);border-bottom:1px solid var(--line)}
+.prog{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin:18px 0}
+.prog .b{flex:1;height:4px;border-radius:2px;background:var(--line);position:relative}
+.prog .b::after{content:"";position:absolute;left:0;top:0;bottom:0;width:38%;background:var(--primary);border-radius:2px}
+.ctrls{display:flex;justify-content:center;align-items:center;gap:28px}
+.ctrls .pp{width:60px;height:60px;font-size:18px}
+.models{margin-top:22px}
+.models .m{display:flex;gap:12px;align-items:center;background:var(--bg);border-radius:8px;padding:10px;margin-top:8px}
+.models .th{width:40px;height:54px;border-radius:5px;background:linear-gradient(165deg,#d9b35a,#5b3c14)}
+.reduce{position:absolute;right:16px;top:12px;font-size:13px;font-weight:600;color:var(--muted)}
+.note{max-width:1200px;margin:24px auto 0;font-size:13px;color:#333;text-align:center}
+</style>
+</head>
+<body>
+<div class="row">
+
+<div>
+<h3>1 · Lien partagé ouvert — rien ne joue</h3>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●● 5G</span></div>
+  <div class="top"><div class="logo">Jimi <b>&amp;</b> the Wolf</div></div>
+  <div class="content">
+    <div class="back">← Instruments</div>
+    <div class="head"><div class="photo"></div><div>
+      <div class="caps">Apparition</div>
+      <h1>Another Brick in the Wall pt. 2</h1>
+      <div class="sub"><b>Pink Floyd</b> · <b>David Gilmour</b><br><b>Gibson Les Paul</b></div>
+    </div></div>
+    <div class="listen"><div class="btn-listen">▶</div><div><strong>Écouter le passage</strong><small>à partir de 3:12 · le solo</small></div></div>
+    <div class="acts"><span class="btn2">Partager</span></div>
+    <div class="facts"><span>Version</span> Goldtop de 1955<br><span>Enregistrement</span> studio, <i>The Wall</i>, 1979</div>
+    <p class="anec">Texte d'exemple. On attend une Stratocaster, et c'est une Les Paul qui chante ce solo<sup>[1]</sup>…</p><p style="font-size:12px;margin:10px 0 0"><a style="color:var(--muted);text-decoration:underline">Apporter une précision</a></p>
+  </div>
+  <div class="tabs"><div class="on"><i></i>Instruments</div><div><i></i>Marques</div><div><i></i>Morceaux</div><div><i></i>Artistes</div><div><i></i>Musiciens</div></div>
+</div>
+</div>
+
+<div>
+<h3>2 · Écoute lancée — vignette flottante</h3>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●● 5G</span></div>
+  <div class="top"><div class="logo">Jimi <b>&amp;</b> the Wolf</div></div>
+  <div class="content">
+    <div class="back">← Instruments</div>
+    <div class="head"><div class="photo"></div><div>
+      <div class="caps">Apparition</div>
+      <h1>Another Brick in the Wall pt. 2</h1>
+      <div class="sub"><b>Pink Floyd</b> · <b>David Gilmour</b><br><b>Gibson Les Paul</b></div>
+    </div></div>
+    <div class="listen"><div class="btn-listen" style="font-size:12px;letter-spacing:1px">▮▮▮</div><div><strong>En cours d'écoute</strong><small>à partir de 3:12 · le solo</small></div></div>
+    <div class="acts"><span class="btn2">Partager</span></div>
+  </div>
+  <div class="mini">
+    <div class="video"><em>Vidéo YouTube — taille fixée en architecture</em><span>YouTube</span></div>
+    <div class="bar"></div>
+    <div class="info"><div class="th"></div><div class="t">Another Brick in the Wall pt. 2<small>Pink Floyd · Gibson Les Paul</small></div><div class="pp">❚❚</div><div class="x">✕</div></div>
+  </div>
+  <div class="tabs"><div class="on"><i></i>Instruments</div><div><i></i>Marques</div><div><i></i>Morceaux</div><div><i></i>Artistes</div><div><i></i>Musiciens</div></div>
+</div>
+</div>
+
+<div>
+<h3>3 · Panneau du lecteur déplié</h3>
+<div class="phone">
+  <div class="status"><span>9:41</span><span>●●● 5G</span></div>
+  <div class="sheet">
+    <div class="grab"></div><span class="reduce">Réduire</span>
+    <div class="bigvideo"><span>YouTube</span></div>
+    <h2>Another Brick in the Wall pt. 2</h2>
+    <div class="s"><b>Pink Floyd</b></div>
+    <div class="prog"><span>3:31</span><div class="b"></div><span>4:00</span></div>
+    <div class="ctrls"><span class="x">Partager</span><div class="pp">❚❚</div><span class="x">✕</span></div>
+    <div class="models"><div class="caps">Instrument de ce passage</div>
+      <div class="m"><div class="th"></div><div><b>Gibson Les Paul</b><br><span style="font-size:12px;color:var(--muted)">Goldtop de 1955 · joué par David Gilmour</span></div></div>
+    </div>
+  </div>
+</div>
+</div>
+
+</div>
+<p class="note">UJ-2 : Inès ouvre le lien de Marc (1), touche « Écouter le passage » (2) et la vignette flottante apparaît au-dessus des onglets ; un toucher sur la mini-barre déplie le panneau (3). La vidéo reste visible dans tous les états. Les proportions de la vidéo sont indicatives : la taille minimale YouTube est fixée en architecture.</p>
+</body>
+</html>

@@ -1,13 +1,13 @@
 ---
 title: "Feuille de route BMAD : Jimi and the Wolf"
-updated: 2026-11-27
+updated: 2026-11-28
 ---
 
 # Feuille de route BMAD : Jimi and the Wolf
 
 Ce document donne l'ordre des étapes du parcours BMAD, et la raison de cet ordre. Lance chaque étape dans une **nouvelle conversation**, puis coche-la quand le skill est terminé et commité (voir l'hygiène de commit dans `AGENTS.md`). À tout moment, `bmad-help` peut aussi déduire l'état du projet à partir des fichiers produits.
 
-**Étape en cours : 3. UX**
+**Étape en cours : 4. Architecture**
 
 ## Planification
 
@@ -17,15 +17,13 @@ Ce document donne l'ordre des étapes du parcours BMAD, et la raison de cet ordr
 - [x] **2. PRD** (`bmad-prd`) — terminé le 2026-11-27.
   Le résultat est dans `prds/prd-jimi-and-the-wolf-2026-11-27/` : `prd.md`, `addendum.md`, `.memlog.md`, la recherche concurrentielle (`research-competitive.md`, ce qui coche aussi l'option ci-dessous), les réconciliations et la revue.
 
-- [ ] **3. UX** (`bmad-ux`, menu [CU])
-  - **Entrées** : le PRD et son addendum (section « Pour l'UX »).
-  - **Pourquoi** : cette étape est vivement conseillée, car l'interface est au cœur du produit. Il faut concevoir le lecteur persistant avec une fenêtre vidéo visible (FR-14), les cinq entrées (modèle, marque, morceau, interprète, musicien), le partage et l'aperçu d'un lien, et une page qui reste utile sans le son.
-  - **À trancher** : la forme de l'accès direct à une apparition (question ouverte 1 du PRD).
+- [x] **3. UX** (`bmad-ux`) — terminé le 2026-11-28.
+  Le résultat est dans `ux-designs/ux-jimi-and-the-wolf-2026-11-27/` : `DESIGN.md` (l'apparence), `EXPERIENCE.md` (le comportement), `.memlog.md` et les maquettes HTML dans `mockups/`. Principales décisions : thème clair uniquement, sur le modèle du shot Mp3million ; lecteur en barre haute sur ordinateur et en vignette flottante sur mobile ; une page propre pour chaque apparition (question ouverte 1 du PRD tranchée) ; les libellés « Artistes » et « Musiciens » dans l'interface ; pas de sources dans les listes. La revue multi-lentilles n'a pas été lancée.
 
 - [ ] **4. Architecture** (`bmad-architecture`, menu [CA])
   - **Entrées** : le PRD et l'UX, plus la stack et les ADR 001 à 004 de la v0.
   - **Pourquoi** : elle fige les décisions qui gardent les stories cohérentes, avant de les découper.
-  - **À trancher** : l'outil de back-office (EasyAdmin, Sulu ou React Admin), le modèle de domaine (voir l'addendum du PRD, dont interprète et musicien), le rendu côté serveur exigé par le référencement (NFR-1) alors que la v0 partait sur une SPA, et les conditions d'utilisation de YouTube pour le lecteur persistant.
+  - **À trancher** : l'outil de back-office (EasyAdmin, Sulu ou React Admin), qui doit pouvoir reprendre la charte de `DESIGN.md` ; le modèle de domaine (voir l'addendum du PRD, dont interprète et musicien, et la ligne « Joue pour » de la page musicien) ; le rendu côté serveur exigé par le référencement (NFR-1), à concilier avec un lecteur qui ne se recharge pas pendant la navigation ; et les conditions d'utilisation de YouTube, qui fixent la taille et la forme de la fenêtre vidéo sur ordinateur et sur mobile (voir les Open Items de `EXPERIENCE.md`).
 
 - [ ] **5. Epics et stories** (`bmad-create-epics-and-stories`, menu [CE])
   - **Entrées** : le PRD et l'architecture.
