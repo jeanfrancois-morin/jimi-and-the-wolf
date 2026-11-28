@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Maquette — Accueil, ordinateur</title>
+<style>
+/* Gouverné par : DESIGN.md (Brand & Style, Layout & Spacing, Components : header, card-model, card-typographic, carousel-arrow)
+   EXPERIENCE.md (IA « Accueil », Component Patterns « Carrousel des modèles en vedette », UJ-5).
+   Aucun lecteur affiché : il n'existe qu'après une première écoute (FR-13, NFR-4). */
+:root{--bg:#EFEFEF;--surface:#FFFFFF;--ink:#120D11;--muted:#5E5F60;--outline:#A4A3A3;--line:#D9D6D3;--primary:#BD3F30;--aub:#3F293B;--sable:#D3BAA8;--taupe:#978670;}
+*{box-sizing:border-box}
+body{margin:0;background:#cfcfcf;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+.frame{width:1280px;margin:24px auto;border-radius:12px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.25);background:var(--bg)}
+.chrome{height:34px;background:#e2e2e2;display:flex;align-items:center;gap:8px;padding:0 14px}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#c5c5c5;display:inline-block}
+.chrome span{margin-left:16px;background:#fff;border-radius:6px;padding:3px 12px;font-size:12px;color:#666;flex:0 0 320px}
+header{background:var(--surface);border-bottom:1px solid var(--line);height:64px;display:flex;align-items:center;padding:0 48px;gap:32px}
+.logo{font-weight:800;font-size:19px;margin-right:auto}.logo b{color:var(--primary)}
+header a{font-size:14px;font-weight:500;color:var(--muted)}
+main{max-width:1200px;margin:0 auto;padding:32px 48px 56px}
+.hero{background:var(--surface);border-radius:12px;padding:40px 56px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;position:relative}
+.stack{position:relative;height:340px}
+.stack .p{position:absolute;border-radius:8px;box-shadow:0 6px 20px rgba(18,13,17,.18)}
+.p1{left:0;top:40px;width:150px;height:220px;background:linear-gradient(165deg,#e8e8e8,#9aa0a6 50%,#3b3f44);opacity:.75}
+.p2{left:70px;top:20px;width:170px;height:250px;background:linear-gradient(165deg,#f2e4c4,#c49a52 50%,#4e2f10);opacity:.9}
+.p3{left:160px;top:0;width:220px;height:300px;background:linear-gradient(165deg,#d9b35a,#a77a2c 35%,#5b3c14 75%,#2b1c0b)}
+.label{position:absolute;left:160px;top:310px;font-size:13px;color:var(--muted)}
+.label b{color:var(--ink)}
+.caps{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:40px;font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:10px 0 14px}
+.lead{font-size:17px;line-height:1.6;color:var(--muted);margin:0 0 22px}
+.btns{display:flex;gap:10px}
+.b1{background:var(--primary);color:#fff;border-radius:6px;padding:11px 18px;font-size:14px;font-weight:600}
+.b2{border:1px solid var(--outline);border-radius:6px;padding:11px 18px;font-size:14px;font-weight:600;background:var(--surface)}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:grid;place-items:center;font-size:16px}
+.arrow.l{left:-22px}.arrow.r{right:-22px}
+.dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);display:block}.dots i.on{background:var(--ink)}
+section{margin-top:44px}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+h2{font-size:24px;font-weight:700;margin:0}
+.sh a{font-size:13px;font-weight:600;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.cm .img{aspect-ratio:3/4;border-radius:8px}
+.cm .t{font-size:16px;font-weight:700;margin-top:8px}
+.cm .s{font-size:13px;color:var(--muted)}
+.ct{aspect-ratio:1/1;border-radius:8px;padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+.ct .k{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.ct .n{font-size:22px;font-weight:800;line-height:1.05;letter-spacing:-.01em}
+.below{font-size:13px;color:var(--muted);margin-top:8px}
+.brands{display:flex;flex-wrap:wrap;gap:10px}
+.brands span{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 20px;font-weight:700;font-size:15px}
+footer{border-top:1px solid var(--line);padding:24px 48px;font-size:13px;color:var(--muted);display:flex;gap:24px;background:var(--surface)}
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="chrome"><i></i><i></i><i></i><span>jimiandthewolf.fr</span></div>
+  <header><div class="logo">Jimi <b>&amp;</b> the Wolf</div><a>Instruments</a><a>Marques</a><a>Morceaux</a><a>Artistes</a><a>Musiciens</a></header>
+  <main>
+    <div class="hero">
+      <div>
+        <div class="caps">Comme dans Pierre et le Loup, chaque instrument est un personnage</div>
+        <h1>Sur quoi il joue, là ?</h1>
+        <p class="lead">Des instruments iconiques et les passages où on les entend. Lisez l'anecdote sourcée, puis écoutez le passage au moment exact où l'instrument sonne.</p>
+        <div class="btns"><span class="b1">Découvrir la Gibson Les Paul</span><span class="b2">Tous les instruments</span></div>
+      </div>
+      <div class="stack"><div class="p p1"></div><div class="p p2"></div><div class="p p3"></div>
+        <div class="label"><b>Gibson Les Paul</b> · Guitare électrique · 12 apparitions</div></div>
+      <div class="arrow l" aria-label="Modèle précédent">‹</div><div class="arrow r" aria-label="Modèle suivant">›</div>
+      <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <section>
+      <div class="sh"><h2>Instruments en vedette</h2><a>Tous les instruments →</a></div>
+      <div class="grid">
+        <div class="cm"><div class="img" style="background:linear-gradient(165deg,#d9b35a,#5b3c14 75%)"></div><div class="t">Gibson Les Paul</div><div class="s">Gibson · Guitare électrique</div></div>
+        <div class="cm"><div class="img" style="background:linear-gradient(165deg,#e8e8e8,#3b3f44 80%)"></div><div class="t">Fender Stratocaster</div><div class="s">Fender · Guitare électrique</div></div>
+        <div class="cm"><div class="img" style="background:linear-gradient(165deg,#f2e4c4,#4e2f10 80%)"></div><div class="t">Fender Telecaster</div><div class="s">Fender · Guitare électrique</div></div>
+        <div class="cm"><div class="img" style="background:linear-gradient(165deg,#b5413a,#3a0f0c 80%)"></div><div class="t">Gibson SG</div><div class="s">Gibson · Guitare électrique</div></div>
+        <div class="cm"><div class="img" style="background:linear-gradient(165deg,#d8c7a8,#5a4630 80%)"></div><div class="t">Fender Precision Bass</div><div class="s">Fender · Basse</div></div>
+        <div class="cm"><div class="img" style="background:var(--line);display:grid;place-items:center;color:var(--muted);font-size:12px">Visuel neutre</div><div class="t">Rickenbacker 4001</div><div class="s">Rickenbacker · Basse</div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><h2>Morceaux en vedette</h2><a>Tous les morceaux →</a></div>
+      <div class="grid">
+        <div><div class="ct" style="background:var(--aub);color:#fff"><span class="k">Morceau</span><span class="n">Another Brick in the Wall pt. 2</span></div><div class="below">Pink Floyd · 1979</div></div>
+        <div><div class="ct" style="background:var(--sable)"><span class="k">Morceau</span><span class="n">Whole Lotta Love</span></div><div class="below">Led Zeppelin · 1969</div></div>
+        <div><div class="ct" style="background:var(--taupe)"><span class="k">Morceau</span><span class="n">Sweet Child O' Mine</span></div><div class="below">Guns N' Roses · 1987</div></div>
+        <div><div class="ct" style="background:var(--primary);color:#fff"><span class="k">Morceau</span><span class="n">La Grange</span></div><div class="below">ZZ Top · 1973</div></div>
+        <div><div class="ct" style="background:var(--aub);color:#fff"><span class="k">Morceau</span><span class="n">Comfortably Numb</span></div><div class="below">Pink Floyd · 1979</div></div>
+        <div><div class="ct" style="background:var(--sable)"><span class="k">Morceau</span><span class="n">Little Wing</span></div><div class="below">The Jimi Hendrix Experience · 1967</div></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sh"><h2>Marques</h2><a>Toutes les marques →</a></div>
+      <div class="brands"><span>Fender</span><span>Gibson</span><span>Gretsch</span><span>Rickenbacker</span><span>Martin</span><span>Ludwig</span><span>Hammond</span></div>
+    </section>
+  </main>
+  <footer><span>À propos du projet</span><span>Code source (MIT)</span><span>Vie privée</span><span>Crédits photos</span></footer>
+</div>
+</body>
+</html>
