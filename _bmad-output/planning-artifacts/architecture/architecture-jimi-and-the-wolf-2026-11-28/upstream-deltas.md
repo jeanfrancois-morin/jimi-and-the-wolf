@@ -1,7 +1,7 @@
 ---
 title: "Écarts à reporter en amont : architecture Jimi and the Wolf"
 created: 2026-11-28
-updated: 2026-11-28
+updated: 2026-11-29
 companion-of: ARCHITECTURE-SPINE.md
 ---
 
@@ -37,3 +37,14 @@ La spine d'architecture contredit ou précise sur quelques points le PRD et l'UX
 | `player-bar`, `player-mobile` | Un seul modèle. La fenêtre fait 356 × 200 px sur ordinateur (barre d'environ 232 px de haut), 200 × 200 px dans la vignette mobile. | AD-5, AD-12 |
 | `scrim` (superpositions) | Le voile n'atteint pas le lecteur. | AD-12 |
 | `skeleton` | Il n'est plus utilisé pour les transitions entre pages. | AD-1 |
+
+## Spine d'architecture et vitrine (`ARCHITECTURE-SPINE.md`, `vitrine.html`)
+
+Ces écarts viennent du découpage en epics et stories (`epics.md`, 2026-11-29). Ils précisent la spine sans contredire ses décisions.
+
+| Où | Écart | Story |
+| --- | --- | --- |
+| AD-19 (poste local) | L'auteur saisit son contenu réel dans une instance de contenu séparée : un dossier à lui qui suit `main`, son propre projet Compose (nom, ports, conteneurs, volumes `external`), la base `app_contenu` distincte de `app_dev` (démonstration, par défaut) et `app_test`. Un garde-fou refuse les fixtures hors des bases `_dev` et `_test`, les images sont rangées par base, la mise à jour sauvegarde avant de migrer, et `AGENTS.md` interdit aux agents de toucher à cette instance. | 1.2, 1.13 |
+| AD-19 (mise en ligne) | Le contenu local est transféré une seule fois en production par un script SSH (`ops/transfer-content.sh`), qui refuse d'écraser une production qui a déjà du contenu. Ensuite, la production est la référence. Le sens inverse (production vers local, par la restauration restic) est une piste après la v1. | 6.8 |
+| AD-21 (supervision) | Ember (FrankenPHP) s'ajoute comme outil de diagnostic ponctuel par SSH (`docker compose exec app ember`, commande à vérifier), sans port exposé. Il ne remplace ni la sonde ni les heartbeats. | 6.7 |
+| `vitrine.html` | Mentionner cette configuration : l'auteur saisit son contenu pendant que le projet évolue, sans interférence avec le travail des agents. | — |
