@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=../schema.json
+doctrine:
+    dbal:
+        url: '%env(resolve:DATABASE_URL)%'
+
+        # The server version is set in DATABASE_URL (serverVersion=18).
+
+        profiling_collect_backtrace: '%kernel.debug%'
+    orm:
+        validate_xml_mapping: true
+        naming_strategy: doctrine.orm.naming_strategy.underscore
+        identity_generation_preferences:
+            Doctrine\DBAL\Platforms\PostgreSQLPlatform: identity
+        auto_mapping: false
+        # Each module declares its XML mapping, stored in its Infrastructure/ layer (AD-2):
+        #   Catalog:
+        #       type: xml
+        #       dir: '%kernel.project_dir%/src/Catalog/Infrastructure/Doctrine/mapping'
+        #       prefix: 'App\Catalog\Domain'
+        #       is_bundle: false
+        mappings: {}
+
+when@test:
+    doctrine:
+        dbal:
+            # "TEST_TOKEN" is typically set by ParaTest
+            dbname_suffix: '_test%env(default::TEST_TOKEN)%'
+        orm:
+            mappings:
+                # Test-only aggregate used to check the command bus and its outbox.
+                SharedMessengerFixture:
+                    type: xml
+                    dir: '%kernel.project_dir%/tests/Integration/Shared/Messenger/Fixture/mapping'
+                    prefix: 'App\Tests\Integration\Shared\Messenger\Fixture'
+                    is_bundle: false
+
+when@prod:
+    doctrine:
+        orm:
+            query_cache_driver:
+                pool: doctrine.system_cache_pool
+            result_cache_driver:
+                pool: doctrine.result_cache_pool
+
+    cache:
+        pools:
+            doctrine.result_cache_pool: null
+            doctrine.system_cache_pool:
+                adapter: cache.system

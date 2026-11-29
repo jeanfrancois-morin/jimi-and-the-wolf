@@ -10,6 +10,37 @@
 # BMAD — réponses d'installation personnelles
 _bmad/config.user.toml
 
-# Secrets
-.env
-.env.*
+# Secrets : .env, .env.dev et .env.test sont versionnés sans secret ;
+# les surcharges locales (.env.local, .env.*.local) ne le sont jamais.
+
+# Node (CI seulement : tsc)
+/node_modules/
+
+###> symfony/framework-bundle ###
+/.env.local
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+###< symfony/framework-bundle ###
+
+###> symfony/asset-mapper ###
+/public/assets/
+/assets/vendor/
+###< symfony/asset-mapper ###
+
+###> friendsofphp/php-cs-fixer ###
+/.php-cs-fixer.php
+/.php-cs-fixer.cache
+###< friendsofphp/php-cs-fixer ###
+
+###> phpunit/phpunit ###
+/phpunit.xml
+/.phpunit.cache/
+###< phpunit/phpunit ###
+
+###> deptrac/deptrac ###
+/.deptrac.cache
+###< deptrac/deptrac ###

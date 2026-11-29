@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../schema.json
+# A single catalogue for every visible text: translations/messages.fr.yaml (NFR-10).
+translation:
+    default_path: '%kernel.project_dir%/translations'
+    fallbacks:
+        - fr
+    providers:

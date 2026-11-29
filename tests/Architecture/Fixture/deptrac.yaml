@@ -1,0 +1,8 @@
+# Reuses the real layers and ruleset of deptrac.yaml on a fixture tree that
+# breaks AD-2 on purpose. Never analysed by the main deptrac run (paths: ./src).
+imports:
+  - ../../../deptrac.yaml
+
+deptrac:
+  paths:
+    - ./src
