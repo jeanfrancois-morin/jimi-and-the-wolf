@@ -7,7 +7,7 @@ updated: 2026-11-29
 
 Ce document donne l'ordre des étapes du parcours BMAD, et la raison de cet ordre. Lance chaque étape dans une **nouvelle conversation**, puis coche-la quand le skill est terminé et commité (voir l'hygiène de commit dans `AGENTS.md`). À tout moment, `bmad-help` peut aussi déduire l'état du projet à partir des fichiers produits.
 
-**Étape en cours : 6. Sprint planning**
+**Étape en cours : 7. Build, story par story** (première story : 1.1)
 
 ## Planification
 
@@ -26,8 +26,8 @@ Ce document donne l'ordre des étapes du parcours BMAD, et la raison de cet ordr
 - [x] **5. Epics et stories** (`bmad-create-epics-and-stories`) — terminé le 2026-11-29.
   Le résultat est `epics.md` : 6 epics et 50 stories, avec critères d'acceptation. L'ordre : (1) Jef saisit son catalogue, (2) le visiteur parcourt le catalogue, en commençant par le spike du layout et du lecteur, (3) l'écoute et le partage, (4) les vidéos disparues, (5) les précisions et la mesure, (6) la mise en ligne. Principales décisions : la mise en ligne vient en dernier ; Jef saisit son contenu dans une instance locale séparée (`app_contenu`) pendant que les agents développent, puis le transfère une fois en production ; Ember s'ajoute à la supervision comme outil de diagnostic. Trois écarts sont ajoutés à `upstream-deltas.md` (AD-19, AD-21, vitrine), à reporter par une branche `docs/architecture-…`.
 
-- [ ] **6. Sprint planning** (`bmad-sprint-planning`, menu [SP])
-  - **Pourquoi** : il vérifie que la planification est assez complète (PASS, CONCERNS ou FAIL), puis génère le suivi de sprint.
+- [x] **6. Sprint planning** (`bmad-sprint-planning`) — terminé le 2026-11-29.
+  La porte de readiness donne **PASS** : chaque FR est couverte, les dépendances entre stories vont toutes vers l'arrière, et les décisions encore ouvertes (spike de la story 2.1, hébergeur et services en 6.1, questions du lancement en 6.8) sont consignées dans des stories. Le suivi est dans `_bmad-output/implementation-artifacts/sprint-status.yaml` : 6 epics, 50 stories, toutes en `backlog`, et une rétrospective facultative par epic. Les écarts de `upstream-deltas.md` restent à reporter en amont ; ils ne bloquent pas le build, car `epics.md` fait primer l'architecture.
 
 ## Implémentation
 
