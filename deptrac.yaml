@@ -1,0 +1,136 @@
+# Layers of AD-2, one set per module (AD-3) plus src/Shared/.
+# Enforced on Domain/: it may depend on Shared_Domain, the Domain/ of other modules,
+# Psr\Clock and Symfony\Component\Uid (UUID v7). Any other Symfony\, Doctrine\ or Psr\
+# class is a violation that fails the CI. Other vendor namespaces are not policed.
+deptrac:
+  paths:
+    - ./src
+  layers:
+    - name: Catalog_Domain
+      collectors:
+        - type: directory
+          value: src/Catalog/Domain/.*
+    - name: Catalog_Application
+      collectors:
+        - type: directory
+          value: src/Catalog/Application/.*
+    - name: Catalog_Infrastructure
+      collectors:
+        - type: directory
+          value: src/Catalog/Infrastructure/.*
+    - name: Catalog_UI
+      collectors:
+        - type: directory
+          value: src/Catalog/UI/.*
+    - name: Media_Domain
+      collectors:
+        - type: directory
+          value: src/Media/Domain/.*
+    - name: Media_Application
+      collectors:
+        - type: directory
+          value: src/Media/Application/.*
+    - name: Media_Infrastructure
+      collectors:
+        - type: directory
+          value: src/Media/Infrastructure/.*
+    - name: Media_UI
+      collectors:
+        - type: directory
+          value: src/Media/UI/.*
+    - name: Feedback_Domain
+      collectors:
+        - type: directory
+          value: src/Feedback/Domain/.*
+    - name: Feedback_Application
+      collectors:
+        - type: directory
+          value: src/Feedback/Application/.*
+    - name: Feedback_Infrastructure
+      collectors:
+        - type: directory
+          value: src/Feedback/Infrastructure/.*
+    - name: Feedback_UI
+      collectors:
+        - type: directory
+          value: src/Feedback/UI/.*
+    - name: Identity_Domain
+      collectors:
+        - type: directory
+          value: src/Identity/Domain/.*
+    - name: Identity_Application
+      collectors:
+        - type: directory
+          value: src/Identity/Application/.*
+    - name: Identity_Infrastructure
+      collectors:
+        - type: directory
+          value: src/Identity/Infrastructure/.*
+    - name: Identity_UI
+      collectors:
+        - type: directory
+          value: src/Identity/UI/.*
+    - name: Shared_Domain
+      collectors:
+        - type: directory
+          value: src/Shared/Domain/.*
+    - name: Shared_Application
+      collectors:
+        - type: directory
+          value: src/Shared/Application/.*
+    - name: Shared_Infrastructure
+      collectors:
+        - type: directory
+          value: src/Shared/Infrastructure/.*
+    # Vendor layers, matched by class name.
+    - name: Uid
+      collectors:
+        - type: classLike
+          value: '^Symfony\\Component\\Uid\\.*'
+    - name: PsrClock
+      collectors:
+        - type: classLike
+          value: '^Psr\\Clock\\.*'
+    - name: Symfony
+      collectors:
+        - type: bool
+          must:
+            - type: classLike
+              value: '^Symfony\\.*'
+          must_not:
+            - type: classLike
+              value: '^Symfony\\Component\\Uid\\.*'
+    - name: Doctrine
+      collectors:
+        - type: classLike
+          value: '^Doctrine\\.*'
+    - name: Psr
+      collectors:
+        - type: bool
+          must:
+            - type: classLike
+              value: '^Psr\\.*'
+          must_not:
+            - type: classLike
+              value: '^Psr\\Clock\\.*'
+
+  ruleset:
+    Catalog_Domain: [Shared_Domain, Media_Domain, Feedback_Domain, Identity_Domain, Uid, PsrClock]
+    Catalog_Application: [Catalog_Domain, Shared_Domain, Shared_Application, Media_Domain, Feedback_Domain, Identity_Domain, Uid, PsrClock]
+    Catalog_Infrastructure: [Catalog_Domain, Catalog_Application, Shared_Domain, Shared_Application, Shared_Infrastructure, Media_Domain, Feedback_Domain, Identity_Domain, Uid, PsrClock, Symfony, Doctrine, Psr]
+    Catalog_UI: [Catalog_Application, Catalog_Domain, Shared_Domain, Shared_Application, Uid, PsrClock, Symfony, Psr]
+    Media_Domain: [Shared_Domain, Catalog_Domain, Feedback_Domain, Identity_Domain, Uid, PsrClock]
+    Media_Application: [Media_Domain, Shared_Domain, Shared_Application, Catalog_Domain, Feedback_Domain, Identity_Domain, Uid, PsrClock]
+    Media_Infrastructure: [Media_Domain, Media_Application, Shared_Domain, Shared_Application, Shared_Infrastructure, Catalog_Domain, Feedback_Domain, Identity_Domain, Uid, PsrClock, Symfony, Doctrine, Psr]
+    Media_UI: [Media_Application, Media_Domain, Shared_Domain, Shared_Application, Uid, PsrClock, Symfony, Psr]
+    Feedback_Domain: [Shared_Domain, Catalog_Domain, Media_Domain, Identity_Domain, Uid, PsrClock]
+    Feedback_Application: [Feedback_Domain, Shared_Domain, Shared_Application, Catalog_Domain, Media_Domain, Identity_Domain, Uid, PsrClock]
+    Feedback_Infrastructure: [Feedback_Domain, Feedback_Application, Shared_Domain, Shared_Application, Shared_Infrastructure, Catalog_Domain, Media_Domain, Identity_Domain, Uid, PsrClock, Symfony, Doctrine, Psr]
+    Feedback_UI: [Feedback_Application, Feedback_Domain, Shared_Domain, Shared_Application, Uid, PsrClock, Symfony, Psr]
+    Identity_Domain: [Shared_Domain, Catalog_Domain, Media_Domain, Feedback_Domain, Uid, PsrClock]
+    Identity_Application: [Identity_Domain, Shared_Domain, Shared_Application, Catalog_Domain, Media_Domain, Feedback_Domain, Uid, PsrClock]
+    Identity_Infrastructure: [Identity_Domain, Identity_Application, Shared_Domain, Shared_Application, Shared_Infrastructure, Catalog_Domain, Media_Domain, Feedback_Domain, Uid, PsrClock, Symfony, Doctrine, Psr]
+    Identity_UI: [Identity_Application, Identity_Domain, Shared_Domain, Shared_Application, Uid, PsrClock, Symfony, Psr]
+    Shared_Domain: [Uid, PsrClock]
+    Shared_Application: [Shared_Domain, Uid, PsrClock]
+    Shared_Infrastructure: [Shared_Domain, Shared_Application, Uid, PsrClock, Symfony, Doctrine, Psr]
