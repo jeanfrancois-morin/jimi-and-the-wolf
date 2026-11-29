@@ -1,0 +1,104 @@
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created, ready for development
+#   - in-progress: Developer actively working on implementation
+#   - review: Implementation complete, ready for review
+#   - done: Story completed
+
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+
+# Action Item Status:
+#   - open: Committed during a retrospective, not yet addressed
+#   - in-progress: Actively being worked on
+#   - done: Completed
+
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when its first story starts (via build's sprint sync)
+# - Stories can be worked in parallel if team capacity allows
+# - Developer typically creates the next story after the previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+# - Retrospective appends its action items to action_items; the status view surfaces open ones
+generated: 11-29-2026 12:00
+last_updated: 11-29-2026 12:00
+project: Jimi and the wolf
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+development_status:
+  epic-1: backlog
+  1-1-initialiser-le-dépôt-applicatif-et-sa-ci: backlog
+  1-2-protéger-le-contenu-éditorial-local: backlog
+  1-3-se-connecter-au-back-office: backlog
+  1-4-gérer-les-marques-et-leur-statut: backlog
+  1-5-gérer-les-modèles: backlog
+  1-6-gérer-les-artistes-et-les-morceaux: backlog
+  1-7-saisir-une-apparition-et-sa-vidéo: backlog
+  1-8-sourcer-une-apparition: backlog
+  1-9-créer-à-la-volée-un-morceau-ou-un-artiste: backlog
+  1-10-associer-des-images-aux-marques-et-aux-modèles: backlog
+  1-11-mettre-en-vedette-modèles-et-morceaux: backlog
+  1-12-renommer-une-fiche-sans-casser-ses-liens: backlog
+  1-13-disposer-d-un-jeu-de-démonstration: backlog
+  epic-1-retrospective: optional
+
+  epic-2: backlog
+  2-1-valider-par-un-spike-le-montage-du-layout-et-du-lecteur: backlog
+  2-2-poser-les-fondations-visuelles-et-la-navigation: backlog
+  2-3-protéger-les-pages-et-gérer-les-erreurs: backlog
+  2-4-consulter-les-pages-marque-et-modèle: backlog
+  2-5-lire-la-page-d-une-apparition: backlog
+  2-6-consulter-les-pages-morceau-interprète-et-musicien: backlog
+  2-7-parcourir-les-listes-et-filtrer-les-instruments: backlog
+  2-8-découvrir-le-projet-depuis-l-accueil: backlog
+  2-9-garder-valides-les-anciens-liens: backlog
+  2-10-être-bien-référencé-et-bien-partagé: backlog
+  2-11-prévisualiser-un-brouillon: backlog
+  2-12-lire-les-pages-de-pied: backlog
+  epic-2-retrospective: optional
+
+  epic-3: backlog
+  3-1-écouter-un-passage-depuis-la-page-apparition: backlog
+  3-2-écouter-depuis-toute-tracklist: backlog
+  3-3-garder-le-lecteur-pendant-la-navigation: backlog
+  3-4-écouter-sur-mobile: backlog
+  3-5-utiliser-le-lecteur-au-clavier-et-avec-un-lecteur-d-écran: backlog
+  3-6-comprendre-un-échec-de-chargement: backlog
+  3-7-partager-une-apparition: backlog
+  epic-3-retrospective: optional
+
+  epic-4: backlog
+  4-1-afficher-une-apparition-dont-la-vidéo-est-indisponible: backlog
+  4-2-vérifier-chaque-jour-la-disponibilité-des-vidéos: backlog
+  4-3-signaler-l-échec-du-lecteur-au-serveur: backlog
+  4-4-prévenir-jef-d-une-vidéo-indisponible: backlog
+  4-5-remplacer-la-vidéo-d-une-apparition: backlog
+  epic-4-retrospective: optional
+
+  epic-5: backlog
+  5-1-apporter-une-précision-sur-une-apparition: backlog
+  5-2-recevoir-et-traiter-les-signalements: backlog
+  5-3-purger-les-signalements-et-informer-sur-la-vie-privée: backlog
+  5-4-mesurer-l-audience-sans-cookie: backlog
+  5-5-lire-l-audience-sur-le-tableau-de-bord: backlog
+  epic-5-retrospective: optional
+
+  epic-6: backlog
+  6-1-choisir-l-hébergeur-et-les-services-externes: backlog
+  6-2-publier-l-image-de-production: backlog
+  6-3-préparer-le-serveur: backlog
+  6-4-faire-tourner-le-compose-de-production: backlog
+  6-5-déployer-et-revenir-en-arrière: backlog
+  6-6-sauvegarder-et-restaurer-le-contenu: backlog
+  6-7-superviser-le-site: backlog
+  6-8-mettre-en-ligne-le-contenu-saisi-en-local: backlog
+  epic-6-retrospective: optional
