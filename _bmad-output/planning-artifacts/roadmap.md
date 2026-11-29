@@ -1,13 +1,13 @@
 ---
 title: "Feuille de route BMAD : Jimi and the Wolf"
-updated: 2026-11-28
+updated: 2026-11-29
 ---
 
 # Feuille de route BMAD : Jimi and the Wolf
 
 Ce document donne l'ordre des étapes du parcours BMAD, et la raison de cet ordre. Lance chaque étape dans une **nouvelle conversation**, puis coche-la quand le skill est terminé et commité (voir l'hygiène de commit dans `AGENTS.md`). À tout moment, `bmad-help` peut aussi déduire l'état du projet à partir des fichiers produits.
 
-**Étape en cours : 5. Epics et stories**
+**Étape en cours : 6. Sprint planning**
 
 ## Planification
 
@@ -23,8 +23,8 @@ Ce document donne l'ordre des étapes du parcours BMAD, et la raison de cet ordr
 - [x] **4. Architecture** (`bmad-architecture`) — terminé le 2026-11-28.
   Le résultat est dans `architecture/architecture-jimi-and-the-wolf-2026-11-28/` : `ARCHITECTURE-SPINE.md` (22 décisions, AD-1 à AD-22), `upstream-deltas.md` (écarts à reporter dans le PRD et l'UX), `.memlog.md`, les relectures dans `reviews/` et la vitrine `vitrine.html`. Principales décisions : hexagonal léger dans un monolithe Symfony 8.2 vérifié par deptrac ; lecteur persistant hors d'un `turbo-frame#content` (spike en première story front) ; EasyAdmin comme adaptateur remplaçable ; un seul Artiste aux rôles déduits ; un modèle par apparition ; fenêtre YouTube de 356 × 200 px (200 × 200 px sur mobile) ; disponibilité des vidéos tranchée par le serveur ; Umami auto-hébergé ; VPS sous Docker Compose (comparatif Hetzner, OVH, Scaleway à faire). Les écarts amont restent à reporter par une branche `docs/…`.
 
-- [ ] **5. Epics et stories** (`bmad-create-epics-and-stories`, menu [CE])
-  - **Entrées** : le PRD et l'architecture.
+- [x] **5. Epics et stories** (`bmad-create-epics-and-stories`) — terminé le 2026-11-29.
+  Le résultat est `epics.md` : 6 epics et 50 stories, avec critères d'acceptation. L'ordre : (1) Jef saisit son catalogue, (2) le visiteur parcourt le catalogue, en commençant par le spike du layout et du lecteur, (3) l'écoute et le partage, (4) les vidéos disparues, (5) les précisions et la mesure, (6) la mise en ligne. Principales décisions : la mise en ligne vient en dernier ; Jef saisit son contenu dans une instance locale séparée (`app_contenu`) pendant que les agents développent, puis le transfère une fois en production ; Ember s'ajoute à la supervision comme outil de diagnostic. Trois écarts sont ajoutés à `upstream-deltas.md` (AD-19, AD-21, vitrine), à reporter par une branche `docs/architecture-…`.
 
 - [ ] **6. Sprint planning** (`bmad-sprint-planning`, menu [SP])
   - **Pourquoi** : il vérifie que la planification est assez complète (PASS, CONCERNS ou FAIL), puis génère le suivi de sprint.
