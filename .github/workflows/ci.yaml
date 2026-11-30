@@ -58,18 +58,19 @@ jobs:
       database:
         image: postgres:18-alpine
         env:
-          POSTGRES_DB: app
+          POSTGRES_DB: app_test
           POSTGRES_USER: app
           POSTGRES_PASSWORD: '!ChangeMe!'
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -d app -U app"
+          --health-cmd "pg_isready -d app_test -U app"
           --health-interval 5s
           --health-timeout 5s
           --health-retries 10
     env:
-      DATABASE_URL: postgresql://app:!ChangeMe!@127.0.0.1:5432/app?serverVersion=18&charset=utf8
+      # Server and credentials only: the test kernel always uses "app_test" (story 1.2).
+      DATABASE_URL: postgresql://app:!ChangeMe!@127.0.0.1:5432
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -146,6 +147,27 @@ jobs:
           docker compose exec -T app php -v | tee /dev/stderr | grep -q '^PHP 8\.5\.'
       - name: Check PostgreSQL version, as seen from app
         run: docker compose exec -T app bin/console dbal:run-sql --force-fetch "SHOW server_version" | tee /dev/stderr | grep -Eq '^\s*18\.'
+      - name: Check that the development instance uses app_dev
+        run: docker compose exec -T app bin/console dbal:run-sql --force-fetch "SELECT current_database()" | tee /dev/stderr | grep -Eq '^\s*app_dev\s*$'
+      - name: Check that a missing app_dev is recreated at startup (existing volume)
+        run: |
+          docker compose exec -T database dropdb -U app --force app_dev
+          docker compose restart app
+          docker compose up --wait --no-build
+          docker compose exec -T app bin/console dbal:run-sql --force-fetch "SELECT current_database()" | tee /dev/stderr | grep -Eq '^\s*app_dev\s*$'
+      - name: Check the merged configuration of a content instance
+        run: |
+          env_file="$RUNNER_TEMP/content-instance.env"
+          printf '%s\n' COMPOSE_PROJECT_NAME=jimi-contenu-ci POSTGRES_DB=app_ci_content DATABASE_PORT=55432 \
+            HTTP_PORT=18080 HTTPS_PORT=18443 HTTP3_PORT=18443 >"$env_file"
+          docker compose --env-file "$env_file" -f compose.yaml -f compose.override.yaml -f compose.content.yaml config --format json \
+            | jq -e '
+                .services.app.environment.DATABASE_NAME == "app_ci_content"
+                and .volumes.database_data.external == true
+                and .volumes.database_data.name == "jimi-contenu-ci_content_database"
+                and .volumes.uploads_data.external == true
+                and .volumes.uploads_data.name == "jimi-contenu-ci_content_uploads"
+              '
       - name: Check Mercure reachability
         run: curl -vI --insecure --fail-with-body https://localhost/.well-known/mercure?match=test
       - name: Show logs on failure

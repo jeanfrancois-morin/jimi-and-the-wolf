@@ -3,3 +3,7 @@
 # ni point d'exclamation ni emoji (EXPERIENCE.md, Voice and Tone).
 app:
     name: Jimi and the Wolf
+
+console:
+    fixtures:
+        refused_database: "Fixtures refusées sur la base « %database% » : seules les bases dont le nom finit par _dev ou _test les acceptent. Aucune donnée n'a été modifiée."
