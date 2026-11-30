@@ -27,7 +27,12 @@ doctrine:
         #       dir: '%kernel.project_dir%/src/Catalog/Infrastructure/Doctrine/mapping'
         #       prefix: 'App\Catalog\Domain'
         #       is_bundle: false
-        mappings: {}
+        mappings:
+            Identity:
+                type: xml
+                dir: '%kernel.project_dir%/src/Identity/Infrastructure/Doctrine/mapping'
+                prefix: 'App\Identity\Domain'
+                is_bundle: false
 
 when@test:
     doctrine:

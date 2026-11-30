@@ -16,4 +16,9 @@ return [
         'path' => './assets/app.js',
         'entrypoint' => true,
     ],
+    // Back-office: EasyAdmin dashboard and login page (story 1.3).
+    'admin' => [
+        'path' => './assets/admin.js',
+        'entrypoint' => true,
+    ],
 ];
