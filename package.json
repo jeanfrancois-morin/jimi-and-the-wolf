@@ -1,0 +1,12 @@
+{
+    "name": "jimi-and-the-wolf",
+    "private": true,
+    "description": "Outils JavaScript de la CI uniquement : aucune étape de build, AssetMapper sert les modules tels quels.",
+    "license": "MIT",
+    "scripts": {
+        "check:js": "tsc --noEmit --checkJs -p tsconfig.json"
+    },
+    "devDependencies": {
+        "typescript": "7.0.2"
+    }
+}

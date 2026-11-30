@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema.json
+# Command bus, domain events and outbox (AD-14).
+framework:
+    messenger:
+        default_bus: command.bus
+        failure_transport: failed
+
+        buses:
+            # Use cases: synchronous, in one Doctrine transaction. The domain events
+            # recorded by the aggregates are collected inside that transaction and
+            # sent to event.bus, so their outbox row is committed with the writes.
+            command.bus:
+                middleware:
+                    - doctrine_transaction
+                    - App\Shared\Infrastructure\Messenger\DispatchDomainEventsMiddleware
+            # Domain events: always routed to the "async" outbox. Their handlers run in the worker.
+            event.bus:
+                default_middleware:
+                    enabled: true
+                    allow_no_handlers: true
+
+        transports:
+            # https://symfony.com/doc/current/messenger.html#transport-configuration
+            async:
+                # Doctrine transport on the default connection: same transaction as the writes.
+                dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+                options:
+                    queue_name: async
+                retry_strategy:
+                    max_retries: 3
+            failed:
+                dsn: 'doctrine://default?queue_name=failed&auto_setup=0'
+
+        routing:
+            App\Shared\Domain\DomainEvent: async
