@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../schema.json
+# Editorial status of Brand, then Model and Appearance (AD-8). A moderation circuit adds places here.
+framework:
+    workflows:
+        editorial_status:
+            type: state_machine
+            # The records have no setter: the store writes through publish() and unpublish().
+            marking_store:
+                service: App\Catalog\Infrastructure\Workflow\EditorialStatusMarkingStore
+            supports:
+                - App\Catalog\Domain\Brand\Brand
+            initial_marking: draft
+            places:
+                - draft
+                - published
+            transitions:
+                publish:
+                    from: draft
+                    to: published
+                unpublish:
+                    from: published
+                    to: draft

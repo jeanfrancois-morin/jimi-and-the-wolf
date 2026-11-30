@@ -12,12 +12,41 @@ admin:
         submit: Se connecter
     menu:
         dashboard: Tableau de bord
+        brands: Marques
         logout: Se déconnecter
     dashboard:
         title: Tableau de bord
         create:
             title: Créer
             empty: Aucune fiche à créer pour le moment.
+            brand: Créer une marque
+    status:
+        draft: Brouillon
+        published: Publié
+    brand:
+        label:
+            singular: Marque
+            plural: Marques
+        title:
+            index: Marques
+            new: Créer une marque
+            edit: "Marque « %name% »"
+        field:
+            name: Nom
+            status: Statut
+            presentation: Présentation
+        help:
+            presentation: "Facultative. Le nom ne se modifie pas ici : le renommage arrivera avec une prochaine version."
+        action:
+            publish: Publier
+            unpublish: Dépublier
+        error:
+            name_empty: Saisissez le nom de la marque.
+            name_too_long: "Le nom compte %max% caractères au plus."
+            name_forbidden_character: "Le nom contient un caractère invisible ou de contrôle, souvent venu d'un copier-coller. Retapez-le."
+            name_no_letter_or_digit: Le nom doit contenir au moins une lettre ou un chiffre.
+            has_models: "Cette marque a des modèles. Supprimez-les ou rattachez-les à une autre marque, puis supprimez la marque."
+            transition_not_allowed: "Le statut de cette marque a déjà changé. La page est à jour."
 
 security:
     login:
