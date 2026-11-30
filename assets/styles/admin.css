@@ -1,0 +1,144 @@
+/*
+ * Back-office theme: EasyAdmin's own variables, plugged on the design tokens of tokens.css.
+ * No color value here: only var(--jw-…).
+ *
+ * ":root:root" outweighs EasyAdmin's ":root" whatever the order of the stylesheets.
+ */
+:root:root {
+    /* Global knobs of EasyAdmin: every accent derives from them */
+    --ea-primary: var(--jw-color-primary);
+    --ea-primary-foreground: var(--jw-color-on-primary);
+    --ea-primary-strong: var(--jw-color-primary-hover);
+    --ea-radius: var(--jw-radius-sm);
+    --ea-focus-ring-width: var(--jw-focus-ring-width);
+
+    /* Typography */
+    --font-family-sans-serif: var(--jw-font-family);
+    --font-family-base: var(--jw-font-family);
+
+    /* Text and surfaces */
+    --text-color: var(--jw-color-on-surface);
+    --text-muted: var(--jw-color-on-surface-variant);
+    --text-on-primary: var(--jw-color-on-primary);
+    --link-color: var(--jw-color-on-surface);
+    --body-bg: var(--jw-color-background);
+    --content-bg: var(--jw-color-surface);
+    --main-content-border-color: var(--jw-color-outline-variant);
+    --main-content-border-radius: var(--jw-radius-md);
+    --content-top-border-color: var(--jw-color-outline-variant);
+    --content-section-border-color: var(--jw-color-outline-variant);
+    --border-secondary-color: var(--jw-color-outline-variant);
+
+    /* Side menu */
+    --sidebar-bg: var(--jw-color-background);
+    --sidebar-border-color: var(--jw-color-outline-variant);
+    --sidebar-logo-color: var(--jw-color-on-surface);
+    --sidebar-menu-color: var(--jw-color-on-surface-variant);
+    --sidebar-menu-icon-color: var(--jw-color-on-surface-variant);
+    --sidebar-menu-header-color: var(--jw-color-on-surface-variant);
+    --sidebar-menu-active-item-bg: var(--jw-color-surface);
+    --sidebar-menu-active-item-color: var(--jw-color-on-surface);
+    --sidebar-menu-hover-color: var(--jw-color-on-surface);
+    --sidebar-item-hover-bg: var(--jw-color-surface-sunken);
+    --responsive-header-bg: var(--jw-color-surface);
+    --responsive-header-border-color: var(--jw-color-outline-variant);
+    --responsive-header-logo-color: var(--jw-color-on-surface);
+    --user-name-color: var(--jw-color-on-surface-variant);
+
+    /* Buttons and fields (DESIGN.md: button-primary, input) */
+    --button-border-radius: var(--jw-radius-default);
+    --form-control-border-radius: var(--jw-radius-default);
+    --form-control-bg: var(--jw-color-surface);
+    --form-label-color: var(--jw-color-on-surface);
+    --form-input-text-color: var(--jw-color-on-surface);
+    --form-input-placeholder-color: var(--jw-color-on-surface-variant);
+    --form-input-border-color: var(--jw-color-outline);
+    --form-input-hover-border-color: var(--jw-color-on-surface);
+    --form-input-focus-border-color: var(--jw-color-on-surface);
+    --form-input-error-border-color: var(--jw-color-error);
+    --form-focus-ring-color: var(--jw-color-focus-ring);
+
+    /* Alerts (DESIGN.md: admin-alert) and status badges (badge-status) */
+    --alert-danger-bg: var(--jw-color-error-container);
+    --alert-danger-color: var(--jw-color-error);
+    --alert-danger-border-color: var(--jw-color-error-container);
+    --badge-success-bg: var(--jw-color-success-container);
+    --badge-success-color: var(--jw-color-success);
+    --badge-secondary-bg: var(--jw-color-surface-sunken);
+    --badge-secondary-color: var(--jw-color-on-surface);
+    --color-success: var(--jw-color-success);
+    --color-danger: var(--jw-color-error);
+
+    /* Login page */
+    --page-login-bg: var(--jw-color-background);
+    --page-login-form-bg: var(--jw-color-surface);
+    --page-login-form-control-bg: var(--jw-color-surface);
+    --page-login-form-control-border-color: var(--jw-color-outline);
+    --page-login-form-control-button-bg: var(--jw-color-primary);
+}
+
+body.ea {
+    background-color: var(--jw-color-background);
+    color: var(--jw-color-on-surface);
+    font-family: var(--jw-font-family);
+}
+
+/* Focus ring of DESIGN.md, on every interactive element */
+.ea a:focus-visible,
+.ea button:focus-visible,
+.ea input:focus-visible,
+.ea select:focus-visible,
+.ea textarea:focus-visible {
+    outline: var(--jw-focus-ring-width) solid var(--jw-color-focus-ring);
+    outline-offset: var(--jw-focus-ring-offset);
+}
+
+.ea .btn-primary {
+    --button-c-tone: var(--jw-color-primary);
+    font-size: var(--jw-font-label-md-size);
+    font-weight: var(--jw-font-label-md-weight);
+}
+
+.ea .btn-primary:hover {
+    --button-c-tone: var(--jw-color-primary-hover);
+}
+
+/* Login page */
+.admin-login__title {
+    color: var(--jw-color-on-surface);
+    font-size: var(--jw-font-headline-sm-size);
+    font-weight: var(--jw-font-headline-sm-weight);
+    line-height: var(--jw-font-headline-sm-line-height);
+    margin: 0 0 var(--jw-spacing-4);
+}
+
+/* Dashboard: "Create" shortcuts */
+.admin-shortcuts {
+    background: var(--jw-color-surface);
+    border-radius: var(--jw-radius-md);
+    padding: var(--jw-spacing-4) var(--jw-spacing-6);
+}
+
+.admin-shortcuts__title {
+    color: var(--jw-color-on-surface);
+    font-size: var(--jw-font-headline-sm-size);
+    font-weight: var(--jw-font-headline-sm-weight);
+    line-height: var(--jw-font-headline-sm-line-height);
+    margin: 0 0 var(--jw-spacing-3);
+}
+
+.admin-shortcuts__empty {
+    color: var(--jw-color-on-surface-variant);
+    font-size: var(--jw-font-body-md-size);
+    line-height: var(--jw-font-body-md-line-height);
+    margin: 0;
+}
+
+.admin-shortcuts__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--jw-spacing-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}

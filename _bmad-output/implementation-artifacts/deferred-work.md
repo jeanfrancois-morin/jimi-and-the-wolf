@@ -21,3 +21,6 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-2-proteger-contenu-editorial-local.md`
   summary: Appliquer par des règles `deny` de `.claude/settings.json` l'interdiction faite aux agents de toucher à l'instance de contenu.
   evidence: `AGENTS.md` interdit `app_contenu`, `bin/content-instance`, les volumes et `backups/` de l'instance, mais aucune permission ne l'impose ; fichier de contexte agent, à décider par Jef.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-3-se-connecter-au-back-office.md`
+  summary: Configurer `trusted_proxies` et `trusted_headers` pour que la limitation des connexions compte la vraie IP du client derrière le proxy Caddy.
+  evidence: `LoginRateLimiter::clientNetwork()` lit `Request::getClientIp()` ; derrière un proxy non déclaré, tous les clients partagent l'IP du proxy et 5 échecs bloquent tout le monde (epic 6).

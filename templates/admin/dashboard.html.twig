@@ -1,0 +1,20 @@
+{% extends '@EasyAdmin/page/content.html.twig' %}
+
+{% block page_title %}{{ 'admin.dashboard.title'|trans }}{% endblock %}
+{% block content_title %}{{ 'admin.dashboard.title'|trans }}{% endblock %}
+
+{% block main %}
+    <section class="admin-shortcuts" aria-labelledby="admin-shortcuts-title">
+        <h2 id="admin-shortcuts-title" class="admin-shortcuts__title">{{ 'admin.dashboard.create.title'|trans }}</h2>
+
+        {% if create_shortcuts is empty %}
+            <p class="admin-shortcuts__empty">{{ 'admin.dashboard.create.empty'|trans }}</p>
+        {% else %}
+            <ul class="admin-shortcuts__list">
+                {% for shortcut in create_shortcuts %}
+                    <li><a class="btn btn-primary" href="{{ shortcut.url }}">{{ shortcut.label|trans }}</a></li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </section>
+{% endblock %}
