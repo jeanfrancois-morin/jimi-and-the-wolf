@@ -1,0 +1,153 @@
+---
+# Blocking quality gate (story 1.1): every job must pass before a merge to main.
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request: ~
+  workflow_dispatch: ~
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
+env:
+  PHP_VERSION: '8.5'
+  PHP_EXTENSIONS: apcu, intl, opcache, zip, pdo_pgsql
+
+jobs:
+  quality:
+    name: Quality (PHPStan, CS-Fixer, deptrac, audit)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: ${{ env.PHP_EXTENSIONS }}
+          coverage: none
+          tools: composer:v2
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress --no-interaction
+      - name: Validate composer.json
+        run: composer validate --strict
+      - name: Audit dependencies
+        run: composer audit
+      - name: Warm up the dev container (PHPStan Symfony extension)
+        run: bin/console cache:warmup --env=dev
+      - name: PHPStan (level max)
+        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+      - name: PHP-CS-Fixer (Symfony rules)
+        run: vendor/bin/php-cs-fixer fix --dry-run --diff
+      - name: Deptrac (layers of AD-2)
+        run: vendor/bin/deptrac analyse --no-progress
+
+  tests:
+    name: Tests (PHPUnit)
+    runs-on: ubuntu-latest
+    services:
+      database:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_DB: app
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: '!ChangeMe!'
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -d app -U app"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://app:!ChangeMe!@127.0.0.1:5432/app?serverVersion=18&charset=utf8
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ env.PHP_VERSION }}
+          extensions: ${{ env.PHP_EXTENSIONS }}
+          coverage: none
+          tools: composer:v2
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress --no-interaction
+      - name: Create the test database
+        run: bin/console --env=test doctrine:database:create --if-not-exists
+      - name: Run migrations
+        run: bin/console --env=test doctrine:migrations:migrate --no-interaction
+      - name: PHPUnit
+        run: bin/phpunit
+
+  js:
+    name: JavaScript (tsc --checkJs)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Install TypeScript
+        run: npm ci --no-audit --no-fund
+      - name: Type-check JS modules
+        run: npm run check:js
+
+  docker:
+    name: Docker (build, compose up, HTTP)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+      - name: Build Docker images
+        uses: docker/bake-action@v7
+        with:
+          pull: true
+          load: true
+          source: .
+          files: |
+            compose.yaml
+            compose.override.yaml
+          set: |
+            *.cache-from=type=gha,scope=${{github.ref}}
+            *.cache-from=type=gha,scope=refs/heads/main
+            *.cache-to=type=gha,scope=${{github.ref}},mode=max
+      - name: Start services
+        run: docker compose up --wait --no-build
+      - name: Check that Symfony answers over HTTPS
+        # No route yet: Symfony's dev welcome page answers 404 (Caddy alone would answer a 308 on HTTP).
+        run: |
+          status=$(curl -sk -o response.html -w '%{http_code}' https://localhost)
+          test "$status" = 404
+          grep -q '<title>Welcome to Symfony!</title>' response.html
+      - name: Check Symfony and PHP versions
+        run: |
+          docker compose exec -T app bin/console --version | tee /dev/stderr | grep -Eq 'Symfony v?8\.2\.'
+          docker compose exec -T app php -v | tee /dev/stderr | grep -q '^PHP 8\.5\.'
+      - name: Check PostgreSQL version, as seen from app
+        run: docker compose exec -T app bin/console dbal:run-sql --force-fetch "SHOW server_version" | tee /dev/stderr | grep -Eq '^\s*18\.'
+      - name: Check Mercure reachability
+        run: curl -vI --insecure --fail-with-body https://localhost/.well-known/mercure?match=test
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs

@@ -1,0 +1,17 @@
+# Travail reporté
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-1-initialiser-depot-ci.md`
+  summary: Durcir la configuration de production héritée du starter : Mercure désactivé en prod (`anonymous` et `subscriptions` du Caddyfile), `compose.prod.yaml` qui échoue si `APP_SECRET`, `CADDY_MERCURE_JWT_SECRET` ou `POSTGRES_PASSWORD` manquent (`${VAR:?}`), aucun mot de passe par défaut en prod.
+  evidence: Le Caddyfile active `anonymous` et `subscriptions` pour tous les environnements ; `compose.prod.yaml` passe `${APP_SECRET}` sans garde ; AD-19 réserve Mercure au développement. À traiter avec les stories 6.2 et 6.4.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-1-initialiser-depot-ci.md`
+  summary: Construire en CI la cible `frankenphp_prod` (image de production) pour détecter une image cassée avant le merge.
+  evidence: Le job `docker` ne construit que `compose.yaml` et `compose.override.yaml` (cible dev). Relève de la story 6.2 (image GHCR).
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-1-initialiser-depot-ci.md`
+  summary: Ajouter le service `worker` (`messenger:consume async scheduler_default`) qui consomme la boîte d'envoi.
+  evidence: Les événements sont routés vers `async`, mais rien ne les consomme ; AD-19 décrit le service `worker`. À poser avec le premier handler d'événement (epic 4).
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-1-initialiser-depot-ci.md`
+  summary: Vider ou réinitialiser l'EntityManager après une commande en échec sur `command.bus`.
+  evidence: Après un rollback, les entités persistées restent planifiées dans l'UnitOfWork ; une seconde commande dans la même requête ou le même processus les écrirait. Le worker Messenger vide l'EM entre deux messages, pas entre deux commandes d'une même requête.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-1-initialiser-depot-ci.md`
+  summary: Choisir le format de sérialisation des événements dans la boîte d'envoi (JSON versionné plutôt que la sérialisation PHP native).
+  evidence: `async` utilise le sérialiseur PHP natif par défaut : renommer ou déplacer une classe d'événement rend illisibles les messages déjà en file. À trancher avant le premier événement consommé en production.
