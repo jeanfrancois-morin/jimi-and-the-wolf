@@ -29,14 +29,14 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-29-2026 12:00
-last_updated: 11-29-2026 21:00
+last_updated: 11-30-2026 09:00
 project: Jimi and the wolf
 project_key: NOKEY
 tracking_system: file-system
 story_location: _bmad-output/implementation-artifacts
 development_status:
   epic-1: in-progress
-  1-1-initialiser-le-dépôt-applicatif-et-sa-ci: review
+  1-1-initialiser-le-dépôt-applicatif-et-sa-ci: done
   1-2-protéger-le-contenu-éditorial-local: backlog
   1-3-se-connecter-au-back-office: backlog
   1-4-gérer-les-marques-et-leur-statut: backlog
