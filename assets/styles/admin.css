@@ -116,7 +116,7 @@ body.ea {
 .admin-shortcuts {
     background: var(--jw-color-surface);
     border-radius: var(--jw-radius-md);
-    padding: var(--jw-spacing-4) 0;
+    padding: var(--jw-spacing-4) var(--jw-spacing-6);
 }
 
 .admin-shortcuts__title {
