@@ -10,6 +10,9 @@ services:
       - ./:/app
       - ./frankenphp/Caddyfile:/etc/frankenphp/Caddyfile:ro
       - ./frankenphp/conf.d/20-app.dev.ini:/usr/local/etc/php/app.conf.d/20-app.dev.ini:ro
+      # mkcert authority (output of "mkcert -CAROOT"), read-only, never copied into the repository.
+      # Empty MKCERT_CAROOT: an empty folder is mounted and Caddy keeps its own authority.
+      - ${MKCERT_CAROOT:-./frankenphp/mkcert}:/etc/mkcert:ro
       # Keep var/ off the bind-mount for faster I/O on Mac/Windows; comment to inspect from the host.
       - /app/var
       # If you develop on Mac or Windows you can remove the vendor/ directory
