@@ -241,6 +241,9 @@ final class ContentInstanceScriptTest extends TestCase
     {
         $this->runScript('backup');
         $backup = $this->backups()[0];
+        // Distinct content: the restore must read the chosen backup, not the safety one.
+        $this->filesystem->dumpFile($this->root.'/backups/'.$backup.'/'.self::DATABASE.'.dump', 'chosen-dump');
+        $this->filesystem->dumpFile($this->root.'/backups/'.$backup.'/uploads.tar.gz', 'chosen-archive');
         $this->filesystem->dumpFile($this->root.'/calls.log', '');
 
         $process = $this->runScript('restore', [], $backup, "oui\n");
@@ -258,8 +261,8 @@ final class ContentInstanceScriptTest extends TestCase
         self::assertStringContainsString('dropdb -U app --if-exists --force '.self::DATABASE, $calls);
         self::assertStringContainsString('createdb -U app '.self::DATABASE, $calls);
         self::assertStringContainsString('pg_restore -U app -d '.self::DATABASE, $calls);
-        self::assertStringContainsString("stdin database-dump\n", $calls);
-        self::assertStringContainsString("stdin uploads-archive\n", $calls);
+        self::assertStringContainsString("stdin chosen-dump\n", $calls);
+        self::assertStringContainsString("stdin chosen-archive\n", $calls);
     }
 
     /**

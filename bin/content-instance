@@ -88,19 +88,19 @@ restore() {
 	case "$1" in
 	*/* | . | ..) die "horodatage invalide : $1" ;;
 	esac
-	dir="$BACKUP_ROOT/$1"
-	[ -f "$dir/$DATABASE.dump" ] || die "aucune sauvegarde de la base $DATABASE dans $dir."
-	[ -f "$dir/uploads.tar.gz" ] || die "aucune archive d'images dans $dir."
+	source="$BACKUP_ROOT/$1"
+	[ -f "$source/$DATABASE.dump" ] || die "aucune sauvegarde de la base $DATABASE dans $source."
+	[ -f "$source/uploads.tar.gz" ] || die "aucune archive d'images dans $source."
 
 	printf 'La base %s et ses images vont être remplacées par la sauvegarde %s.\nTapez « oui » pour confirmer : ' "$DATABASE" "$1"
 	read -r answer || answer=''
 	[ "$answer" = oui ] || die "restauration annulée."
 
 	# Nothing is dropped before both files are known to be readable.
-	compose exec -T database pg_restore --list <"$dir/$DATABASE.dump" >/dev/null ||
-		die "la sauvegarde de la base $dir/$DATABASE.dump est illisible, rien n'a été modifié."
-	compose exec -T app tar -tzf - <"$dir/uploads.tar.gz" >/dev/null ||
-		die "l'archive d'images $dir/uploads.tar.gz est illisible, rien n'a été modifié."
+	compose exec -T database pg_restore --list <"$source/$DATABASE.dump" >/dev/null ||
+		die "la sauvegarde de la base $source/$DATABASE.dump est illisible, rien n'a été modifié."
+	compose exec -T app tar -tzf - <"$source/uploads.tar.gz" >/dev/null ||
+		die "l'archive d'images $source/uploads.tar.gz est illisible, rien n'a été modifié."
 
 	# Safety backup of the current state, restorable if this backup was the wrong one.
 	backup -avant-restauration
@@ -108,13 +108,13 @@ restore() {
 
 	compose exec -T database dropdb -U "$DB_USER" --if-exists --force "$DATABASE"
 	compose exec -T database createdb -U "$DB_USER" "$DATABASE"
-	compose exec -T database pg_restore -U "$DB_USER" -d "$DATABASE" --exit-on-error <"$dir/$DATABASE.dump"
+	compose exec -T database pg_restore -U "$DB_USER" -d "$DATABASE" --exit-on-error <"$source/$DATABASE.dump"
 	# shellcheck disable=SC2016 # $1 is expanded by the container's shell.
-	compose exec -T app sh -c 'rm -rf "var/uploads/$1" && mkdir -p var/uploads && tar -C var/uploads -xzf -' sh "$DATABASE" <"$dir/uploads.tar.gz"
+	compose exec -T app sh -c 'rm -rf "var/uploads/$1" && mkdir -p var/uploads && tar -C var/uploads -xzf -' sh "$DATABASE" <"$source/uploads.tar.gz"
 	# The app keeps database connections open: restart it on the restored database.
 	compose restart app
 
-	echo "Restauration terminée : $dir"
+	echo "Restauration terminée : $source"
 }
 
 update_failed() {
