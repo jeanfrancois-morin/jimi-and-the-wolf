@@ -1,6 +1,10 @@
 {
 	skip_install_trust
 
+	# Local authority for HTTPS certificates, written by docker-entrypoint
+	# when the mkcert authority is mounted; no file means Caddy's own authority.
+	import /etc/frankenphp/caddy.d/*.caddy
+
 	{$CADDY_GLOBAL_OPTIONS}
 
 	frankenphp {

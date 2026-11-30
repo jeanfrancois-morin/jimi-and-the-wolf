@@ -12,11 +12,33 @@ docker compose up --wait
 docker compose exec app bin/console doctrine:migrations:migrate
 ```
 
-Le site répond sur <https://localhost> (acceptez le certificat local). Si les ports 80 et 443 sont déjà pris, choisissez-en d'autres :
+Le site répond sur <https://localhost>. Si les ports 80 et 443 sont déjà pris, choisissez-en d'autres :
 
 ```console
 HTTP_PORT=8080 HTTPS_PORT=8443 HTTP3_PORT=8443 docker compose up --wait
 ```
+
+### HTTPS local sans avertissement (mkcert)
+
+Par défaut, Caddy signe le certificat local avec sa propre autorité, que les navigateurs refusent. Pour qu'ils l'acceptent, faites-le signer par [mkcert](https://github.com/FiloSottile/mkcert) :
+
+1. Une fois par poste, installez mkcert et approuvez son autorité :
+
+   ```console
+   mkcert -install
+   ```
+
+2. Donnez le dossier de cette autorité à Docker Compose dans `MKCERT_CAROOT`. Compose ne lit pas `.env.local` pour l'instance de développement : exportez la variable dans votre profil de shell (`~/.zshrc`, `~/.bashrc`), ce qui sert aussi à l'instance de contenu :
+
+   ```console
+   echo 'export MKCERT_CAROOT="$(mkcert -CAROOT)"' >> ~/.zshrc
+   ```
+
+   L'instance de contenu lit aussi son `.env.local` : `MKCERT_CAROOT=<sortie de mkcert -CAROOT>` y fonctionne.
+
+3. Relancez `docker compose up --wait --build`.
+
+Le dossier est monté en lecture seule dans `app` (`/etc/mkcert`) et n'est jamais copié dans le dépôt : sa clé privée ne doit pas être versionnée. Au démarrage, l'entrypoint écrit la configuration `pki` de Caddy et oublie les certificats signés par l'ancienne autorité. Sans `MKCERT_CAROOT`, rien ne change : Caddy garde sa propre autorité.
 
 Le service applicatif s'appelle `app` ; la base PostgreSQL 18, `database`. L'application utilise la base `app_dev` (créée au démarrage du conteneur si elle manque), les tests la base `app_test`. `DATABASE_URL` ne porte que le serveur et les identifiants : le nom de base vient de `DATABASE_NAME` (`app_dev` par défaut), et les images sont rangées dans `var/uploads/<base>`. Un volume de développement créé avant ce changement garde ses données dans l'ancienne base `app`, qui ne sert plus : si vous n'en avez pas besoin, supprimez-la avec `docker compose exec -T database dropdb -U app app`. Les migrations ne sont jamais lancées au démarrage du conteneur : lancez-les vous-même après chaque `git pull` qui en ajoute.
 
