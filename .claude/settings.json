@@ -1,0 +1,57 @@
+{
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": true,
+    "excludedCommands": [
+      "docker",
+      "git push",
+      "git pull",
+      "git fetch",
+      "gh"
+    ],
+    "network": {
+      "allowedDomains": [
+        "pypi.org",
+        "files.pythonhosted.org",
+        "github.com",
+        "api.github.com",
+        "codeload.github.com",
+        "objects.githubusercontent.com",
+        "repo.packagist.org",
+        "packagist.org",
+        "getcomposer.org",
+        "registry.npmjs.org"
+      ]
+    }
+  },
+  "permissions": {
+    "allow": [
+      "Bash(docker compose ps*)",
+      "Bash(docker compose logs*)",
+      "Bash(docker compose config*)",
+      "Bash(docker compose build*)",
+      "Bash(docker compose up*)",
+      "Bash(docker compose stop*)",
+      "Bash(docker compose down)",
+      "Bash(docker compose exec -T app vendor/bin/phpunit*)",
+      "Bash(docker compose exec app vendor/bin/phpunit*)",
+      "Bash(docker compose exec -T app vendor/bin/phpstan*)",
+      "Bash(docker compose exec app vendor/bin/phpstan*)",
+      "Bash(docker compose exec -T app vendor/bin/php-cs-fixer*)",
+      "Bash(docker compose exec app vendor/bin/php-cs-fixer*)",
+      "Bash(docker compose exec -T app vendor/bin/deptrac*)",
+      "Bash(docker compose exec app vendor/bin/deptrac*)",
+      "Bash(docker compose exec -T app composer audit*)",
+      "Bash(docker compose exec app composer audit*)",
+      "Bash(docker compose exec -T app composer validate*)",
+      "Bash(docker compose exec app composer validate*)",
+      "Bash(docker version*)",
+      "Bash(docker manifest inspect *)",
+      "Bash(git fetch*)",
+      "Bash(git pull --ff-only*)",
+      "Bash(git push -u origin story/*)",
+      "Bash(git push origin story/*)",
+      "Bash(npm view *)"
+    ]
+  }
+}

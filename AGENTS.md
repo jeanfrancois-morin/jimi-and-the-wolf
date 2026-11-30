@@ -9,6 +9,12 @@ La feuille de route du parcours BMAD est dans [`_bmad-output/planning-artifacts/
 - Les artefacts de planification sont dans `_bmad-output/planning-artifacts/`.
 - `docs/draft-v0/` est une ébauche antérieure. Elle sert d'inspiration et ne fait pas foi.
 
+## Commandes
+
+- **PHP, Composer et la console Symfony s'exécutent dans le conteneur**, jamais sur le poste : `docker compose exec -T app composer …`, `docker compose exec -T app bin/console …`, `docker compose exec -T app vendor/bin/phpunit`. Les outils de qualité (`phpstan`, `php-cs-fixer`, `deptrac`) suivent la même forme.
+- **Garde la forme exacte `docker compose exec -T app …`** : c'est elle que les autorisations de `.claude/settings.json` reconnaissent. Une variante (autre service, `docker exec`, chemin différent) déclenche une demande d'autorisation.
+- **Ne préfixe pas une commande par `cd … &&`** : le shell est déjà à la racine du dépôt ou du worktree. Lance une commande par appel plutôt qu'une longue chaîne.
+
 ## Hygiène de commit
 
 ### Pendant la planification
