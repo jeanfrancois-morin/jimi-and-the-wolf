@@ -1,9 +1,18 @@
 # yaml-language-server: $schema=../schema.json
 doctrine:
     dbal:
-        url: '%env(resolve:DATABASE_URL)%'
-
-        # The server version is set in DATABASE_URL (serverVersion=18).
+        # DATABASE_URL gives the server and the credentials only: DoctrineBundle forbids
+        # "dbname" next to "url", and a database name in the URL would win over it.
+        # Its database name and query string, if any, are ignored (story 1.2).
+        driver: pdo_pgsql
+        host: '%env(string:key:host:url:DATABASE_URL)%'
+        port: '%env(string:key:port:url:DATABASE_URL)%'
+        user: '%env(string:key:user:url:DATABASE_URL)%'
+        password: '%env(string:key:pass:url:DATABASE_URL)%'
+        # One parameter chooses the database and the image directory (config/services.yaml).
+        dbname: '%app.database_name%'
+        server_version: '18'
+        charset: utf8
 
         profiling_collect_backtrace: '%kernel.debug%'
     orm:
@@ -22,9 +31,7 @@ doctrine:
 
 when@test:
     doctrine:
-        dbal:
-            # "TEST_TOKEN" is typically set by ParaTest
-            dbname_suffix: '_test%env(default::TEST_TOKEN)%'
+        # The test database name ("app_test") is set by app.database_name (config/services.yaml).
         orm:
             mappings:
                 # Test-only aggregate used to check the command bus and its outbox.

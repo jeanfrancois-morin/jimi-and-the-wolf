@@ -8,7 +8,11 @@ services:
       MERCURE_TRUSTED_ISSUERS: ${CADDY_MERCURE_JWT_ISSUER:-https://localhost}
       MERCURE_PUBLISHER_JWT_KEY: ${CADDY_MERCURE_JWT_SECRET:-!ChangeThisMercureHubJWTSecretKey!}
       MERCURE_SUBSCRIBER_JWT_KEY: ${CADDY_MERCURE_JWT_SECRET:-!ChangeThisMercureHubJWTSecretKey!}
-      DATABASE_URL: postgresql://${POSTGRES_USER:-app}:${POSTGRES_PASSWORD:-!ChangeMe!}@database:5432/${POSTGRES_DB:-app}?serverVersion=18&charset=${POSTGRES_CHARSET:-utf8}
+      # Server and credentials only: the database name, server version and charset are set
+      # in config/packages/doctrine.yaml (story 1.2).
+      # The database is chosen by DATABASE_NAME: "app_dev" unless POSTGRES_DB is set (content instance).
+      DATABASE_URL: postgresql://${POSTGRES_USER:-app}:${POSTGRES_PASSWORD:-!ChangeMe!}@database:5432
+      DATABASE_NAME: ${POSTGRES_DB:-app_dev}
       # Run "composer require symfony/mercure-bundle" to install and configure the Mercure integration
       MERCURE_URL: ${CADDY_MERCURE_URL:-http://app/.well-known/mercure}
       MERCURE_PUBLIC_URL: ${CADDY_MERCURE_PUBLIC_URL:-https://${SERVER_NAME:-localhost}:${HTTPS_PORT:-443}/.well-known/mercure}
@@ -17,6 +21,8 @@ services:
     volumes:
       - caddy_data:/data
       - caddy_config:/config
+      # Images, stored per database under var/uploads/<database> (story 1.2).
+      - uploads_data:/app/var/uploads
     ports:
       - name: http
         target: 80
@@ -39,12 +45,12 @@ services:
   database:
     image: postgres:18-alpine
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-app}
+      POSTGRES_DB: ${POSTGRES_DB:-app_dev}
       # You should definitely change the password in production
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-!ChangeMe!}
       POSTGRES_USER: ${POSTGRES_USER:-app}
     healthcheck:
-      test: ["CMD", "pg_isready", "-d", "${POSTGRES_DB:-app}", "-U", "${POSTGRES_USER:-app}"]
+      test: ["CMD", "pg_isready", "-d", "${POSTGRES_DB:-app_dev}", "-U", "${POSTGRES_USER:-app}"]
       timeout: 5s
       retries: 5
       start_period: 60s
@@ -57,6 +63,7 @@ services:
 volumes:
   caddy_data:
   caddy_config:
+  uploads_data:
 ###> symfony/mercure-bundle ###
 ###< symfony/mercure-bundle ###
 

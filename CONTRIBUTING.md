@@ -18,7 +18,9 @@ Le site répond sur <https://localhost> (acceptez le certificat local). Si les p
 HTTP_PORT=8080 HTTPS_PORT=8443 HTTP3_PORT=8443 docker compose up --wait
 ```
 
-Le service applicatif s'appelle `app` ; la base PostgreSQL 18, `database`. Les migrations ne sont jamais lancées au démarrage du conteneur : lancez-les vous-même après chaque `git pull` qui en ajoute.
+Le service applicatif s'appelle `app` ; la base PostgreSQL 18, `database`. L'application utilise la base `app_dev` (créée au démarrage du conteneur si elle manque), les tests la base `app_test`. `DATABASE_URL` ne porte que le serveur et les identifiants : le nom de base vient de `DATABASE_NAME` (`app_dev` par défaut), et les images sont rangées dans `var/uploads/<base>`. Un volume de développement créé avant ce changement garde ses données dans l'ancienne base `app`, qui ne sert plus : si vous n'en avez pas besoin, supprimez-la avec `docker compose exec -T database dropdb -U app app`. Les migrations ne sont jamais lancées au démarrage du conteneur : lancez-les vous-même après chaque `git pull` qui en ajoute.
+
+Les fixtures (`doctrine:fixtures:load`) sont refusées sur toute base dont le nom ne finit ni par `_dev` ni par `_test`. Le contenu éditorial réel vit dans une instance séparée, décrite dans la section « Instance de contenu » du [`README.md`](README.md) : n'y touchez pas depuis votre instance de développement.
 
 La configuration passe uniquement par des variables d'environnement. `.env`, `.env.dev` et `.env.test` sont versionnés et ne contiennent aucun secret. Vos surcharges personnelles vont dans `.env.local` ou `.env.<env>.local`, que Git ignore. Ne versionnez jamais de secret.
 
