@@ -1,0 +1,172 @@
+#!/bin/sh
+# Content instance (story 1.2): runs Jef's real editorial content in its own folder,
+# Compose project, ports and external volumes, apart from the development instance.
+#
+# Run it from a clone or worktree on "main" whose .env.local (never versioned) sets
+# COMPOSE_PROJECT_NAME, HTTP_PORT, HTTPS_PORT, HTTP3_PORT, DATABASE_PORT and POSTGRES_DB.
+# See the "Instance de contenu" section of README.md.
+set -eu
+
+ROOT=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
+ENV_FILE="$ROOT/.env.local"
+BACKUP_ROOT="$ROOT/backups"
+
+die() {
+	printf 'content-instance: %s\n' "$*" >&2
+	exit 1
+}
+
+usage() {
+	cat <<'USAGE'
+Usage : bin/content-instance <commande>
+
+  up                     crée les volumes externes manquants et démarre l'instance
+  down                   arrête l'instance (les volumes externes sont conservés)
+  backup                 sauvegarde la base et les images dans backups/<horodatage UTC>/
+  restore <horodatage>   remplace la base et les images par une sauvegarde (confirmation)
+  update                 sur main : sauvegarde, git pull, reconstruction, migrations
+  compose <arguments>    lance docker compose avec la configuration de l'instance
+USAGE
+}
+
+# Last value of KEY in .env.local, without surrounding quotes.
+env_value() {
+	sed -n "s/^[[:space:]]*$1[[:space:]]*=[[:space:]]*//p" "$ENV_FILE" | tail -n 1 | sed -e 's/^"\(.*\)"$/\1/' -e "s/^'\(.*\)'$/\1/"
+}
+
+load_config() {
+	[ -f "$ENV_FILE" ] || die "aucun fichier .env.local dans $ROOT : l'instance de contenu se configure par son seul .env.local (voir README.md)."
+	PROJECT=$(env_value COMPOSE_PROJECT_NAME)
+	[ -n "$PROJECT" ] || die "COMPOSE_PROJECT_NAME manque dans $ENV_FILE."
+	DATABASE=$(env_value POSTGRES_DB)
+	[ -n "$DATABASE" ] || die "POSTGRES_DB manque dans $ENV_FILE."
+	# Fixtures are allowed on "_dev" and "_test" databases: never on real content.
+	if printf '%s\n' "$DATABASE" | grep -Eq '_(dev|test[0-9]*)$'; then
+		die "POSTGRES_DB=$DATABASE est refusé : une base qui finit par _dev ou _test accepte les fixtures. Choisissez le nom donné dans le README."
+	fi
+	DB_USER=$(env_value POSTGRES_USER)
+	DB_USER=${DB_USER:-app}
+}
+
+compose() {
+	(cd "$ROOT" && docker compose --env-file "$ENV_FILE" -p "$PROJECT" \
+		-f compose.yaml -f compose.override.yaml -f compose.content.yaml "$@")
+}
+
+ensure_volumes() {
+	for volume in content_database content_uploads; do
+		name="${PROJECT}_$volume"
+		if ! docker volume inspect "$name" >/dev/null 2>&1; then
+			docker volume create "$name" >/dev/null
+			echo "Volume externe créé : $name"
+		fi
+	done
+}
+
+# backup [suffix]: sets BACKUP_NAME to the folder name under backups/.
+backup() {
+	BACKUP_NAME=$(date -u +%Y%m%dT%H%M%SZ)${1:-}
+	dir="$BACKUP_ROOT/$BACKUP_NAME"
+	[ ! -e "$dir" ] || die "la sauvegarde $dir existe déjà."
+	mkdir -p "$dir"
+
+	if ! compose exec -T database pg_dump -U "$DB_USER" -d "$DATABASE" --format=custom >"$dir/$DATABASE.dump"; then
+		rm -rf "$dir"
+		die "échec de pg_dump, sauvegarde annulée."
+	fi
+	# shellcheck disable=SC2016 # $1 is expanded by the container's shell.
+	if ! compose exec -T app sh -c 'mkdir -p "var/uploads/$1" && tar -C var/uploads -czf - "$1"' sh "$DATABASE" >"$dir/uploads.tar.gz"; then
+		rm -rf "$dir"
+		die "échec de l'archivage des images, sauvegarde annulée."
+	fi
+
+	echo "Sauvegarde : $dir"
+}
+
+restore() {
+	[ $# -eq 1 ] || die "précisez l'horodatage de la sauvegarde : bin/content-instance restore <horodatage>."
+	case "$1" in
+	*/* | . | ..) die "horodatage invalide : $1" ;;
+	esac
+	dir="$BACKUP_ROOT/$1"
+	[ -f "$dir/$DATABASE.dump" ] || die "aucune sauvegarde de la base $DATABASE dans $dir."
+	[ -f "$dir/uploads.tar.gz" ] || die "aucune archive d'images dans $dir."
+
+	printf 'La base %s et ses images vont être remplacées par la sauvegarde %s.\nTapez « oui » pour confirmer : ' "$DATABASE" "$1"
+	read -r answer || answer=''
+	[ "$answer" = oui ] || die "restauration annulée."
+
+	# Nothing is dropped before both files are known to be readable.
+	compose exec -T database pg_restore --list <"$dir/$DATABASE.dump" >/dev/null ||
+		die "la sauvegarde de la base $dir/$DATABASE.dump est illisible, rien n'a été modifié."
+	compose exec -T app tar -tzf - <"$dir/uploads.tar.gz" >/dev/null ||
+		die "l'archive d'images $dir/uploads.tar.gz est illisible, rien n'a été modifié."
+
+	# Safety backup of the current state, restorable if this backup was the wrong one.
+	backup -avant-restauration
+	echo "État actuel sauvegardé avant restauration : bin/content-instance restore $BACKUP_NAME"
+
+	compose exec -T database dropdb -U "$DB_USER" --if-exists --force "$DATABASE"
+	compose exec -T database createdb -U "$DB_USER" "$DATABASE"
+	compose exec -T database pg_restore -U "$DB_USER" -d "$DATABASE" --exit-on-error <"$dir/$DATABASE.dump"
+	# shellcheck disable=SC2016 # $1 is expanded by the container's shell.
+	compose exec -T app sh -c 'rm -rf "var/uploads/$1" && mkdir -p var/uploads && tar -C var/uploads -xzf -' sh "$DATABASE" <"$dir/uploads.tar.gz"
+	# The app keeps database connections open: restart it on the restored database.
+	compose restart app
+
+	echo "Restauration terminée : $dir"
+}
+
+update_failed() {
+	status=$?
+	if [ "$status" -ne 0 ]; then
+		printf "content-instance: mise à jour interrompue. L'état d'avant la mise à jour est dans %s : bin/content-instance restore %s\n" "$BACKUP_ROOT/$BACKUP_NAME" "$BACKUP_NAME" >&2
+	fi
+}
+
+update() {
+	branch=$(git -C "$ROOT" rev-parse --abbrev-ref HEAD)
+	[ "$branch" = main ] || die "l'instance de contenu ne se met à jour que sur main (branche actuelle : $branch)."
+
+	# Backup first: if it fails, nothing is pulled nor migrated.
+	backup
+	# Any later failure tells which backup holds the state before the update.
+	trap update_failed EXIT
+	git -C "$ROOT" pull --ff-only
+	compose up --wait --build
+	compose exec -T app composer install --no-interaction --no-progress
+	compose exec -T app bin/console doctrine:migrations:migrate --no-interaction --allow-no-migration
+}
+
+[ $# -ge 1 ] || {
+	usage >&2
+	exit 1
+}
+command=$1
+shift
+
+case "$command" in
+-h | --help | help)
+	usage
+	exit 0
+	;;
+up | down | backup | restore | update | compose) ;;
+*)
+	usage >&2
+	exit 1
+	;;
+esac
+
+load_config
+
+case "$command" in
+up)
+	ensure_volumes
+	compose up --wait "$@"
+	;;
+down) compose down "$@" ;;
+backup) backup ;;
+restore) restore "$@" ;;
+update) update ;;
+compose) compose "$@" ;;
+esac

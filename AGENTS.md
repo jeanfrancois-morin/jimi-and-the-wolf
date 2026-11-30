@@ -15,6 +15,15 @@ La feuille de route du parcours BMAD est dans [`_bmad-output/planning-artifacts/
 - **Garde la forme exacte `docker compose exec -T app …`** : c'est elle que les autorisations de `.claude/settings.json` reconnaissent. Une variante (autre service, `docker exec`, chemin différent) déclenche une demande d'autorisation.
 - **Ne préfixe pas une commande par `cd … &&`** : le shell est déjà à la racine du dépôt ou du worktree. Lance une commande par appel plutôt qu'une longue chaîne.
 
+## Contenu éditorial réel : interdit aux agents
+
+Jef saisit le contenu réel dans une **instance de contenu** séparée : un autre dossier (clone ou worktree sur `main`), son propre projet Compose, ses ports, sa base `app_contenu` et ses volumes `external`, pilotés par `bin/content-instance`. Une perte de ce contenu est irréversible.
+
+- **N'utilise jamais la base `app_contenu`** : ni connexion, ni `DATABASE_NAME`, ni `POSTGRES_DB`, ni commande qui la vise. Ton instance utilise `app_dev`, PHPUnit utilise `app_test`.
+- **Ne crée ni ne modifie de `.env.local`** qui sélectionne `app_contenu` ou le projet Compose de l'instance de contenu, et aucun fichier versionné ne doit la sélectionner.
+- **N'agis jamais sur le dossier, les conteneurs, les volumes ni les sauvegardes (`backups/`) de l'instance de contenu**, et ne lance pas `bin/content-instance` : seul Jef s'en sert.
+- Les fixtures sont refusées sur toute base dont le nom ne finit ni par `_dev` ni par `_test`. Ne contourne pas ce garde-fou.
+
 ## Hygiène de commit
 
 ### Pendant la planification

@@ -15,3 +15,9 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-1-initialiser-depot-ci.md`
   summary: Choisir le format de sérialisation des événements dans la boîte d'envoi (JSON versionné plutôt que la sérialisation PHP native).
   evidence: `async` utilise le sérialiseur PHP natif par défaut : renommer ou déplacer une classe d'événement rend illisibles les messages déjà en file. À trancher avant le premier événement consommé en production.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-2-proteger-contenu-editorial-local.md`
+  summary: En production, `DATABASE_NAME` doit être exigé (pas de repli sur `app_dev`).
+  evidence: `config/services.yaml` déclare `env(DATABASE_NAME): app_dev` pour tous les environnements ; un déploiement qui oublie la variable écrirait dans `app_dev` (à régler avec les stories 6.2 et 6.4).
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-2-proteger-contenu-editorial-local.md`
+  summary: Appliquer par des règles `deny` de `.claude/settings.json` l'interdiction faite aux agents de toucher à l'instance de contenu.
+  evidence: `AGENTS.md` interdit `app_contenu`, `bin/content-instance`, les volumes et `backups/` de l'instance, mais aucune permission ne l'impose ; fichier de contexte agent, à décider par Jef.

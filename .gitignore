@@ -13,6 +13,9 @@ _bmad/config.user.toml
 # Secrets : .env, .env.dev et .env.test sont versionnés sans secret ;
 # les surcharges locales (.env.local, .env.*.local) ne le sont jamais.
 
+# Sauvegardes locales de l'instance de contenu (bin/content-instance backup)
+/backups/
+
 # Node (CI seulement : tsc)
 /node_modules/
 

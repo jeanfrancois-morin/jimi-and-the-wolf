@@ -1,0 +1,22 @@
+---
+# Content instance override (story 1.2): Jef's real editorial content.
+# Never use it directly: run "bin/content-instance", which reads the
+# instance's own .env.local (COMPOSE_PROJECT_NAME, ports, POSTGRES_DB)
+# and adds this file after compose.yaml and compose.override.yaml.
+services:
+  database:
+    ports: !override
+      # Local access only: the content database keeps the default password.
+      - "127.0.0.1:${DATABASE_PORT:?DATABASE_PORT must be set in .env.local}:5432"
+
+# External volumes: "docker compose down -v" never removes them. Their names differ from
+# those a plain "docker compose" gives its own volumes ("<project>_database_data"), so a
+# bare "docker compose down -v" in this folder cannot reach them either.
+# "bin/content-instance up" creates them when they are missing.
+volumes:
+  database_data:
+    external: true
+    name: ${COMPOSE_PROJECT_NAME:?COMPOSE_PROJECT_NAME must be set in .env.local}_content_database
+  uploads_data:
+    external: true
+    name: ${COMPOSE_PROJECT_NAME:?COMPOSE_PROJECT_NAME must be set in .env.local}_content_uploads

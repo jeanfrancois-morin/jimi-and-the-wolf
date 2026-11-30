@@ -7,6 +7,11 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
+    # The database is chosen by DATABASE_NAME ("app_dev" by default, never the content
+    # database in a versioned file); images are stored per database (story 1.2).
+    env(DATABASE_NAME): app_dev
+    app.database_name: '%env(DATABASE_NAME)%'
+    app.uploads_dir: '%kernel.project_dir%/var/uploads/%app.database_name%'
 
 services:
     # default configuration for services in *this* file
@@ -27,6 +32,10 @@ services:
     # please note that last definitions always *replace* previous ones
 
 when@test:
+    parameters:
+        # "TEST_TOKEN" is typically set by ParaTest.
+        app.database_name: 'app_test%env(default::TEST_TOKEN)%'
+
     services:
         _defaults:
             autowire: true
