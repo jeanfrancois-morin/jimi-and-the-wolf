@@ -1,0 +1,4 @@
+# Point de montage par défaut quand MKCERT_CAROOT est vide (voir CONTRIBUTING.md).
+# Ne jamais versionner une autorité ici : sa clé privée resterait dans l historique.
+*
+!.gitignore
