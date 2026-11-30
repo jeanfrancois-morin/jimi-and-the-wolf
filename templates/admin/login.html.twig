@@ -1,0 +1,24 @@
+{#
+    EasyAdmin's login page, dressed with the design tokens through the "admin" AssetMapper entry.
+    Its error message is translated in messages.fr.yaml (LoginController::errorMessage()).
+#}
+{% extends '@EasyAdmin/page/login.html.twig' %}
+
+{% block page_title %}{{ 'app.name'|trans }}{% endblock %}
+
+{% block head_javascript %}
+    {{ parent() }}
+    {{ importmap('admin') }}
+{% endblock head_javascript %}
+
+{% block login_form_wrapper %}
+    <h1 class="admin-login__title">{{ 'admin.login.title'|trans }}</h1>
+
+    {% if error_message %}
+        <div class="w-100 alert alert-danger" role="alert">
+            {{ error_message.key|trans(error_message.parameters) }}
+        </div>
+    {% endif %}
+
+    {{ parent() }}
+{% endblock login_form_wrapper %}

@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=../schema.json
+# Login throttling of AD-7, used by App\Identity\Infrastructure\Security\LoginRateLimiter:
+# 5 attempts per fixed 15 minute window, one counter per client IP and one per identifier.
+framework:
+    rate_limiter:
+        login_ip:
+            policy: fixed_window
+            limit: 5
+            interval: '15 minutes'
+            cache_pool: cache.login_throttling
+            # Local flock lock (config/packages/lock.yaml): consuming an attempt is atomic.
+            lock_factory: lock.factory
+        login_identifier:
+            policy: fixed_window
+            limit: 5
+            interval: '15 minutes'
+            cache_pool: cache.login_throttling
+            # Local flock lock (config/packages/lock.yaml): consuming an attempt is atomic.
+            lock_factory: lock.factory
+
+    cache:
+        pools:
+            cache.login_throttling:
+                adapter: cache.app

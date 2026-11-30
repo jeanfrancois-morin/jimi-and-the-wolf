@@ -1,0 +1,5 @@
+# yaml-language-server: $schema=../schema.json
+# Local locks (flock): one application server. The login limiters take this lock so that
+# parallel attempts cannot exceed their limit (config/packages/rate_limiter.yaml).
+framework:
+    lock: flock
