@@ -142,3 +142,30 @@ body.ea {
     margin: 0;
     padding: 0;
 }
+
+/* badge-status (DESIGN.md): editorial status in the lists */
+.badge-status {
+    border-radius: var(--jw-radius-sm);
+    display: inline-block;
+    font-size: var(--jw-font-caption-size);
+    font-weight: var(--jw-font-caption-weight);
+    line-height: var(--jw-font-caption-line-height);
+    padding: var(--jw-spacing-1) var(--jw-spacing-2);
+    white-space: nowrap;
+}
+
+.badge-status--draft {
+    background: var(--jw-color-surface-sunken);
+    color: var(--jw-color-on-surface);
+}
+
+.badge-status--published {
+    background: var(--jw-color-success-container);
+    color: var(--jw-color-success);
+}
+
+/* Rich text editor (Trix): no attachment, no heading (the public page has its own h1) */
+.ea trix-toolbar .trix-button-group--file-tools,
+.ea trix-toolbar .trix-button--icon-heading-1 {
+    display: none;
+}

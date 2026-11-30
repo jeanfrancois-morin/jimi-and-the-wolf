@@ -1,0 +1,5 @@
+{# badge-status of DESIGN.md: "Brouillon" or "Publié" (UX-DR33). field.value is an EditorialStatus. #}
+{% set published = field.value.value is same as('published') %}
+<span class="badge-status {{ published ? 'badge-status--published' : 'badge-status--draft' }}">
+    {{- (published ? 'admin.status.published' : 'admin.status.draft')|trans -}}
+</span>

@@ -20,6 +20,7 @@
         "symfony/dotenv": "8.2.*",
         "symfony/flex": "^2",
         "symfony/framework-bundle": "8.2.*",
+        "symfony/html-sanitizer": "8.2.*",
         "symfony/lock": "8.2.*",
         "symfony/messenger": "8.2.*",
         "symfony/rate-limiter": "8.2.*",
@@ -28,6 +29,7 @@
         "symfony/translation": "8.2.*",
         "symfony/twig-bundle": "8.2.*",
         "symfony/uid": "8.2.*",
+        "symfony/workflow": "8.2.*",
         "symfony/yaml": "8.2.*"
     },
     "require-dev": {

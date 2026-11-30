@@ -24,3 +24,9 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-3-se-connecter-au-back-office.md`
   summary: Configurer `trusted_proxies` et `trusted_headers` pour que la limitation des connexions compte la vraie IP du client derrière le proxy Caddy.
   evidence: `LoginRateLimiter::clientNetwork()` lit `Request::getClientIp()` ; derrière un proxy non déclaré, tous les clients partagent l'IP du proxy et 5 échecs bloquent tout le monde (epic 6).
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-4-gerer-marques-statut.md`
+  summary: Traiter dans `CommandCrudController` les commandes de modification refusées (erreur sous le champ ou flash) au lieu d'une 500.
+  evidence: `updateEntity()` envoie la commande sans filet ; sans risque en 1.4 (seule la présentation change), mais les modifications de Model, Song ou Appearance (1.5 à 1.7) auront des règles du domaine.
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-4-gerer-marques-statut.md`
+  summary: Le contrôle d'origine des actions Publier/Dépublier exige `trusted_proxies` derrière le proxy TLS de production.
+  evidence: `comesFromThisSite()` compare `Origin` à `getSchemeAndHttpHost()` ; derrière Caddy sans en-têtes de confiance, la requête paraît en http et toutes les actions répondraient 403 (même cause que le constat 16 de la 1.3, epic 6).

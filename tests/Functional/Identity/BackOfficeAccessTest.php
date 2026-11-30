@@ -97,7 +97,7 @@ final class BackOfficeAccessTest extends WebTestCase
         $this->client->followRedirect();
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('.admin-shortcuts', 'Créer');
-        self::assertSelectorTextContains('.admin-shortcuts', 'Aucune fiche à créer pour le moment.');
+        self::assertSelectorTextContains('.admin-shortcuts', 'Créer une marque');
         self::assertStringContainsString('/assets/styles/admin-', (string) $this->client->getResponse()->getContent());
     }
 
