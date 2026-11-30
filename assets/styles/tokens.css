@@ -1,0 +1,100 @@
+/*
+ * Design tokens of DESIGN.md, declared once as CSS variables (prefix "jw-", so that they never
+ * collide with the variables of EasyAdmin, such as its own --color-primary).
+ * This is the only file of the project that holds color values: every other style
+ * (back-office theme, public site) reads these variables.
+ */
+:root {
+    /* Colors */
+    --jw-color-background: #EFEFEF;
+    --jw-color-surface: #FFFFFF;
+    --jw-color-surface-sunken: #E6E4E2;
+    --jw-color-on-surface: #120D11;
+    --jw-color-on-surface-variant: #5E5F60;
+    --jw-color-outline: #A4A3A3;
+    --jw-color-outline-variant: #D9D6D3;
+    --jw-color-primary: #BD3F30;
+    --jw-color-primary-hover: #A33526;
+    --jw-color-on-primary: #FFFFFF;
+    --jw-color-focus-ring: #120D11;
+    --jw-color-card-aubergine: #3F293B;
+    --jw-color-on-card-aubergine: #FFFFFF;
+    --jw-color-card-sable: #D3BAA8;
+    --jw-color-on-card-sable: #120D11;
+    --jw-color-card-taupe: #978670;
+    --jw-color-on-card-taupe: #120D11;
+    --jw-color-success: #1E6B3A;
+    --jw-color-success-container: #DCEFE2;
+    --jw-color-error: #A8261A;
+    --jw-color-error-container: #F8DAD5;
+    --jw-color-video-backdrop: #000000;
+    --jw-color-scrim: rgba(18, 13, 17, 0.5);
+
+    /* Shadows */
+    --jw-shadow-card-hover: 0 4px 12px rgba(18, 13, 17, 0.10);
+    --jw-shadow-overlay: 0 8px 24px rgba(18, 13, 17, 0.18);
+
+    /* Typography: one family (self-hosted Inter comes with story 2.2) */
+    --jw-font-family: Inter, system-ui, sans-serif;
+
+    --jw-font-display-lg-size: 40px;
+    --jw-font-display-lg-weight: 800;
+    --jw-font-display-lg-line-height: 1.1;
+    --jw-font-display-lg-letter-spacing: -0.02em;
+    --jw-font-display-lg-mobile-size: 30px;
+    --jw-font-display-lg-mobile-weight: 800;
+    --jw-font-display-lg-mobile-line-height: 1.15;
+    --jw-font-display-lg-mobile-letter-spacing: -0.01em;
+    --jw-font-headline-md-size: 24px;
+    --jw-font-headline-md-weight: 700;
+    --jw-font-headline-md-line-height: 1.25;
+    --jw-font-headline-sm-size: 18px;
+    --jw-font-headline-sm-weight: 700;
+    --jw-font-headline-sm-line-height: 1.3;
+    --jw-font-card-title-size: 22px;
+    --jw-font-card-title-weight: 800;
+    --jw-font-card-title-line-height: 1.1;
+    --jw-font-card-title-letter-spacing: -0.01em;
+    --jw-font-body-lg-size: 18px;
+    --jw-font-body-lg-weight: 400;
+    --jw-font-body-lg-line-height: 1.65;
+    --jw-font-body-md-size: 16px;
+    --jw-font-body-md-weight: 400;
+    --jw-font-body-md-line-height: 1.55;
+    --jw-font-label-md-size: 14px;
+    --jw-font-label-md-weight: 600;
+    --jw-font-label-md-line-height: 1.3;
+    --jw-font-label-caps-size: 12px;
+    --jw-font-label-caps-weight: 600;
+    --jw-font-label-caps-line-height: 1.3;
+    --jw-font-label-caps-letter-spacing: 0.08em;
+    --jw-font-caption-size: 13px;
+    --jw-font-caption-weight: 400;
+    --jw-font-caption-line-height: 1.4;
+
+    /* Shapes */
+    --jw-radius-sm: 4px;
+    --jw-radius-default: 6px;
+    --jw-radius-md: 8px;
+    --jw-radius-lg: 12px;
+    --jw-radius-full: 9999px;
+
+    /* Spacing */
+    --jw-spacing-unit: 8px;
+    --jw-spacing-1: 4px;
+    --jw-spacing-2: 8px;
+    --jw-spacing-3: 12px;
+    --jw-spacing-4: 16px;
+    --jw-spacing-6: 24px;
+    --jw-spacing-8: 32px;
+    --jw-spacing-12: 48px;
+    --jw-spacing-margin-mobile: 16px;
+    --jw-spacing-margin-desktop: 48px;
+    --jw-spacing-content-max: 1200px;
+    --jw-spacing-reading-max: 680px;
+    --jw-spacing-tap-min: 44px;
+
+    /* Focus ring */
+    --jw-focus-ring-width: 2px;
+    --jw-focus-ring-offset: 2px;
+}

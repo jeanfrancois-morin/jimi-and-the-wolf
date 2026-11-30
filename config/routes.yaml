@@ -9,3 +9,15 @@
 
 controllers:
     resource: routing.controllers
+
+when@test:
+    # /apercu has no page yet (stories 2.11 and later): without a route, the router would answer
+    # 404 before the firewall runs. This test-only route lets the tests check the access control.
+    test_apercu:
+        path: /apercu/{rest}
+        requirements:
+            rest: .+
+        controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController::urlRedirectAction
+        defaults:
+            path: /admin
+            permanent: false

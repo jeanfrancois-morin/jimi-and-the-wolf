@@ -28,6 +28,17 @@ services:
             - '../src/*/Domain/'
             - '../src/Kernel.php'
 
+    # Use case handlers: Application/ stays framework-free (no #[AsMessageHandler]),
+    # so they are put on command.bus here (AD-14). Each handles the command of its __invoke().
+    command_handlers:
+        namespace: App\
+        resource: '../src/*/Application/**/*Handler.php'
+        tags:
+            - { name: messenger.message_handler, bus: command.bus }
+
+    # Domain/ is excluded above, so its repository interfaces are bound here (AD-2).
+    App\Identity\Domain\UserRepository: '@App\Identity\Infrastructure\Doctrine\DoctrineUserRepository'
+
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
 
@@ -47,4 +58,9 @@ when@test:
 
         App\Shared\Application\Bus\CommandBus:
             alias: App\Shared\Infrastructure\Messenger\MessengerCommandBus
+            public: true
+
+        # Emptied before each login test: the attempt counters must not leak from one test to the next.
+        test.cache.login_throttling:
+            alias: cache.login_throttling
             public: true

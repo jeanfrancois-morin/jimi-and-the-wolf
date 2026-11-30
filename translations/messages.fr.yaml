@@ -4,6 +4,37 @@
 app:
     name: Jimi and the Wolf
 
+admin:
+    login:
+        title: Connexion au back-office
+        identifier: Identifiant
+        password: Mot de passe
+        submit: Se connecter
+    menu:
+        dashboard: Tableau de bord
+        logout: Se déconnecter
+    dashboard:
+        title: Tableau de bord
+        create:
+            title: Créer
+            empty: Aucune fiche à créer pour le moment.
+
+security:
+    login:
+        invalid_credentials: Identifiant ou mot de passe incorrect.
+        invalid_csrf: La page de connexion a expiré. Rechargez-la, puis reconnectez-vous.
+        too_many_attempts: "{1} Trop de tentatives de connexion. Réessayez dans %count% minute.|]1,Inf[ Trop de tentatives de connexion. Réessayez dans %count% minutes."
+
 console:
     fixtures:
         refused_database: "Fixtures refusées sur la base « %database% » : seules les bases dont le nom finit par _dev ou _test les acceptent. Aucune donnée n'a été modifiée."
+    author:
+        interactive_only: "Cette commande est interactive : le mot de passe se saisit au clavier, deux fois. Aucun compte n'a été créé."
+        ask_identifier: Identifiant de connexion (sans espace)
+        ask_password: Mot de passe (%min% caractères au moins)
+        ask_password_confirmation: Confirmez le mot de passe
+        invalid_identifier: "Identifiant refusé : il doit être renseigné, sans espace, et compter au plus 180 caractères. Aucun compte n'a été créé."
+        identifier_taken: "L'identifiant « %identifier% » est déjà pris. Aucun compte n'a été créé."
+        password_too_short: "Mot de passe trop court : %min% caractères au moins. Aucun compte n'a été créé."
+        password_mismatch: "Les deux mots de passe sont différents. Aucun compte n'a été créé."
+        created: "Le compte auteur « %identifier% » est créé. Il peut se connecter sur /admin."

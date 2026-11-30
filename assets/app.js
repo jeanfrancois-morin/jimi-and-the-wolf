@@ -4,4 +4,5 @@
  * Every module starts with "// @ts-check" and documents its types in JSDoc:
  * the CI checks them with "tsc --noEmit --checkJs".
  */
+import './styles/tokens.css';
 import './styles/app.css';
