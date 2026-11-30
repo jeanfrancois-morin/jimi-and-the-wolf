@@ -51,7 +51,10 @@
       "Bash(git pull --ff-only*)",
       "Bash(git push -u origin story/*)",
       "Bash(git push origin story/*)",
-      "Bash(npm view *)"
+      "Bash(npm view *)",
+      "Bash(tail *)",
+      "Bash(head *)",
+      "Bash(grep *)"
     ]
   }
 }
