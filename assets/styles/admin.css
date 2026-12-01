@@ -164,8 +164,14 @@ body.ea {
     color: var(--jw-color-success);
 }
 
-/* Rich text editor (Trix): no attachment, no heading (the public page has its own h1) */
+/* Rich text editor (Trix): no attachment, no h1 (the public page has its own);
+   the h2 and h3 buttons come from assets/admin.js */
 .ea trix-toolbar .trix-button-group--file-tools,
 .ea trix-toolbar .trix-button--icon-heading-1 {
     display: none;
+}
+
+.ea trix-toolbar .trix-button--subheading {
+    font-weight: 600;
+    min-inline-size: 2.6em;
 }

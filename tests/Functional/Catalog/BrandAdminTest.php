@@ -223,6 +223,11 @@ final class BrandAdminTest extends WebTestCase
         self::assertSelectorTextContains('h1', 'Marque « Gibson »');
         self::assertSelectorNotExists('input[name="Brand[name]"]');
         self::assertSame('<div>Avant</div>', $crawler->filter('textarea[name="Brand[presentation]"]')->text());
+        /** @var array{blockAttributes: array<string, array{tagName: string}>, lang: array<string, string>} $trixConfig */
+        $trixConfig = json_decode((string) $crawler->filter('textarea[name="Brand[presentation]"]')->attr('data-trix-editor-config'), true, flags: \JSON_THROW_ON_ERROR);
+        self::assertSame(['heading2', 'heading3'], array_keys($trixConfig['blockAttributes']));
+        self::assertSame('h2', $trixConfig['blockAttributes']['heading2']['tagName']);
+        self::assertSame('Intertitre', $trixConfig['lang']['heading2']);
 
         $form = $crawler->filter('form#edit-Brand-form')->form();
         $form->setValues(['Brand[presentation]' => '<div>Après <a href="https://www.gibson.com">site</a></div>']);

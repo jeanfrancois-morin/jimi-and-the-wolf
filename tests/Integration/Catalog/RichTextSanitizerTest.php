@@ -27,6 +27,7 @@ final class RichTextSanitizerTest extends KernelTestCase
     public function testKeepsTheTagsOfTheEditor(): void
     {
         $html = '<div>Une <strong>marque</strong> <em>américaine</em> <del>texane</del><br>de Fullerton.</div>'
+            .'<h2>Histoire</h2><h3>Débuts</h3>'
             .'<blockquote>Citation</blockquote><pre>code</pre><ul><li>un</li></ul><ol><li>deux</li></ol>';
 
         // The sanitizer writes void elements in XHTML style.
@@ -50,7 +51,8 @@ final class RichTextSanitizerTest extends KernelTestCase
         yield 'event handler' => ['<div onclick="alert(1)">Texte</div>', '<div>Texte</div>'];
         yield 'javascript link' => ['<div><a href="javascript:alert(1)">Lien</a></div>', '<div><a rel="noopener noreferrer">Lien</a></div>'];
         yield 'image' => ['<div>Texte<img src="x" onerror="alert(1)"></div>', '<div>Texte</div>'];
-        yield 'heading keeps its text' => ['<h1>Titre</h1><div>Texte</div>', 'Titre<div>Texte</div>'];
+        yield 'h1 keeps its text' => ['<h1>Titre</h1><div>Texte</div>', 'Titre<div>Texte</div>'];
+        yield 'h4 keeps its text' => ['<h4>Détail</h4><div>Texte</div>', 'Détail<div>Texte</div>'];
         yield 'style' => ['<div style="color:red">Texte</div><style>div{}</style>', '<div>Texte</div>'];
     }
 
