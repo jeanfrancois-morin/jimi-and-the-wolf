@@ -23,6 +23,9 @@ admin:
     status:
         draft: Brouillon
         published: Publié
+    rich_text:
+        heading2: Intertitre
+        heading3: Sous-intertitre
     brand:
         label:
             singular: Marque

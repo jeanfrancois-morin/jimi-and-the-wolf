@@ -10,7 +10,7 @@ use Symfony\Component\HtmlSanitizer\HtmlSanitizerInterface;
 
 /**
  * The "app.rich_text" sanitizer of config/packages/html_sanitizer.yaml: the tags of the Trix
- * editor, without attachments nor headings.
+ * editor, without attachments, with h2 and h3 as the only headings.
  */
 final readonly class SymfonyRichTextSanitizer implements RichTextSanitizer
 {

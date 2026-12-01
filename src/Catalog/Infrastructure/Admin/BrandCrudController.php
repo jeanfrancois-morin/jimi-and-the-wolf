@@ -104,7 +104,27 @@ final class BrandCrudController extends CommandCrudController
         yield TextEditorField::new('presentation', 'admin.brand.field.presentation')
             ->onlyOnForms()
             ->setRequired(false)
-            ->setHelp('admin.brand.help.presentation');
+            ->setHelp('admin.brand.help.presentation')
+            ->setTrixEditorConfig($this->subheadingsConfig());
+    }
+
+    /**
+     * Two subheading levels for Trix (h2, h3), whose buttons assets/admin.js adds to the
+     * toolbar. The h1 stays out: the public page already has its own (the brand name).
+     *
+     * @return array<string, mixed>
+     */
+    private function subheadingsConfig(): array
+    {
+        $heading = static fn (string $tagName): array => ['tagName' => $tagName, 'terminal' => true, 'breakOnReturn' => true, 'group' => false];
+
+        return [
+            'blockAttributes' => ['heading2' => $heading('h2'), 'heading3' => $heading('h3')],
+            'lang' => [
+                'heading2' => $this->translator->trans('admin.rich_text.heading2'),
+                'heading3' => $this->translator->trans('admin.rich_text.heading3'),
+            ],
+        ];
     }
 
     /**
