@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=../schema.json
+# HTML typed in the rich text editor (Trix), cleaned before it is stored (story 1.4).
+framework:
+    html_sanitizer:
+        sanitizers:
+            app.rich_text:
+                allow_elements:
+                    div: []
+                    p: []
+                    br: []
+                    strong: []
+                    em: []
+                    del: []
+                    a: [href]
+                    h2: []
+                    h3: []
+                    blockquote: []
+                    pre: []
+                    ul: []
+                    ol: []
+                    li: []
+                # Removed, their text kept. h1: the public page already has its own;
+                # h4 to h6: the editor only offers two subheading levels.
+                # Any other element is dropped with its content (script, style, img…).
+                block_elements: [h1, h4, h5, h6, span, b, i, u, s, small, sub, sup, code, figure, figcaption, section, article, font]
+                allowed_link_schemes: [http, https, mailto]
+                allow_relative_links: false
+                force_attributes:
+                    a:
+                        rel: noopener noreferrer
+                # Bytes; the default (20 000) would cut a long presentation.
+                max_input_length: 200000

@@ -38,6 +38,12 @@ services:
 
     # Domain/ is excluded above, so its repository interfaces are bound here (AD-2).
     App\Identity\Domain\UserRepository: '@App\Identity\Infrastructure\Doctrine\DoctrineUserRepository'
+    App\Catalog\Domain\Brand\BrandRepository: '@App\Catalog\Infrastructure\Doctrine\DoctrineBrandRepository'
+    App\Catalog\Domain\Brand\BrandModels: '@App\Catalog\Infrastructure\Doctrine\DoctrineBrandModels'
+    App\Catalog\Domain\Slug\SlugRegistry: '@App\Catalog\Infrastructure\Doctrine\DoctrineSlugRegistry'
+
+    # The only producer of slugs (AD-10): a domain service, declared here since Domain/ is excluded.
+    App\Catalog\Domain\Slug\SlugService: ~
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones

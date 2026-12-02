@@ -21,13 +21,14 @@ doctrine:
         identity_generation_preferences:
             Doctrine\DBAL\Platforms\PostgreSQLPlatform: identity
         auto_mapping: false
-        # Each module declares its XML mapping, stored in its Infrastructure/ layer (AD-2):
-        #   Catalog:
-        #       type: xml
-        #       dir: '%kernel.project_dir%/src/Catalog/Infrastructure/Doctrine/mapping'
-        #       prefix: 'App\Catalog\Domain'
-        #       is_bundle: false
+        # Each module declares its XML mapping, stored in its Infrastructure/ layer (AD-2).
+        # A class in a sub-namespace maps from "{SubNamespace}.{Class}.orm.xml" (Brand.Brand.orm.xml).
         mappings:
+            Catalog:
+                type: xml
+                dir: '%kernel.project_dir%/src/Catalog/Infrastructure/Doctrine/mapping'
+                prefix: 'App\Catalog\Domain'
+                is_bundle: false
             Identity:
                 type: xml
                 dir: '%kernel.project_dir%/src/Identity/Infrastructure/Doctrine/mapping'

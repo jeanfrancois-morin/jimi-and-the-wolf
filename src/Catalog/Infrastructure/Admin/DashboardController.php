@@ -6,19 +6,21 @@ namespace App\Catalog\Infrastructure\Admin;
 
 use App\Identity\Domain\Permission;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Config\UserMenu;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
+use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
- * Back-office dashboard. It lives in Catalog: its future links target the Catalog entities
- * (linkToCrud(Brand::class)), which Identity or Shared could not read.
+ * Back-office dashboard. It lives in Catalog: its links target the Catalog CRUD controllers,
+ * which Identity or Shared could not read.
  *
  * The "Create" block lists one shortcut per kind of record; each back-office story adds its own.
  */
@@ -26,15 +28,22 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 #[IsGranted(Permission::BACK_OFFICE)]
 final class DashboardController extends AbstractDashboardController
 {
-    public function __construct(private readonly TranslatorInterface $translator)
-    {
+    public function __construct(
+        private readonly TranslatorInterface $translator,
+        private readonly AdminUrlGeneratorInterface $adminUrlGenerator,
+    ) {
     }
 
     public function index(): Response
     {
         return $this->render('admin/dashboard.html.twig', [
-            // Filled by the back-office stories (1.4 and later).
-            'create_shortcuts' => [],
+            // One shortcut per kind of record, added by each back-office story.
+            'create_shortcuts' => [
+                [
+                    'label' => 'admin.dashboard.create.brand',
+                    'url' => $this->adminUrlGenerator->setController(BrandCrudController::class)->setAction(Action::NEW)->generateUrl(),
+                ],
+            ],
         ]);
     }
 
@@ -55,6 +64,7 @@ final class DashboardController extends AbstractDashboardController
     public function configureMenuItems(): iterable
     {
         yield MenuItem::linkToDashboard('admin.menu.dashboard', 'internal:home');
+        yield MenuItem::linkTo(BrandCrudController::class, 'admin.menu.brands', 'internal:folder-open');
     }
 
     public function configureUserMenu(UserInterface $user): UserMenu

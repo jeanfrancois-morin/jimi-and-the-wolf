@@ -8,8 +8,9 @@ use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
 
 /**
- * Acceptance criteria of story 1.3 checked on the source tree:
- * colors live in tokens.css only, and roles are read in three places only (AD-7).
+ * Acceptance criteria of the back-office stories checked on the source tree:
+ * colors live in tokens.css only, roles are read in three places only (AD-7, story 1.3),
+ * and the EasyAdmin controllers never write the entities themselves (AD-6, story 1.4).
  */
 #[CoversNothing]
 final class BackOfficeAcceptanceTest extends TestCase
@@ -41,6 +42,20 @@ final class BackOfficeAcceptanceTest extends TestCase
         );
 
         self::assertSame([], $offenders, 'Access decisions go through isGranted() and a voter.');
+    }
+
+    public function testTheBackOfficeControllersSendCommandsOnly(): void
+    {
+        $offenders = [];
+        foreach (glob(self::ROOT.'/src/*/Infrastructure/Admin', \GLOB_ONLYDIR) ?: [] as $directory) {
+            $offenders = [...$offenders, ...$this->filesMatching(
+                [substr($directory, \strlen(self::ROOT.'/'))],
+                '/->(persist|flush)\(/',
+                [],
+            )];
+        }
+
+        self::assertSame([], $offenders, 'EasyAdmin is an adapter: it dispatches a command, never persist() nor flush().');
     }
 
     /**
