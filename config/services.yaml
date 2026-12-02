@@ -40,6 +40,8 @@ services:
     App\Identity\Domain\UserRepository: '@App\Identity\Infrastructure\Doctrine\DoctrineUserRepository'
     App\Catalog\Domain\Brand\BrandRepository: '@App\Catalog\Infrastructure\Doctrine\DoctrineBrandRepository'
     App\Catalog\Domain\Brand\BrandModels: '@App\Catalog\Infrastructure\Doctrine\DoctrineBrandModels'
+    App\Catalog\Domain\Model\ModelRepository: '@App\Catalog\Infrastructure\Doctrine\DoctrineModelRepository'
+    App\Catalog\Domain\Model\ModelAppearances: '@App\Catalog\Infrastructure\Doctrine\DoctrineModelAppearances'
     App\Catalog\Domain\Slug\SlugRegistry: '@App\Catalog\Infrastructure\Doctrine\DoctrineSlugRegistry'
 
     # The only producer of slugs (AD-10): a domain service, declared here since Domain/ is excluded.

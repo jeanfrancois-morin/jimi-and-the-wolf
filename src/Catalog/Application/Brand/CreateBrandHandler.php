@@ -8,7 +8,8 @@ use App\Catalog\Application\RichText\RichTextSanitizer;
 use App\Catalog\Domain\Brand\Brand;
 use App\Catalog\Domain\Brand\BrandId;
 use App\Catalog\Domain\Brand\BrandRepository;
-use App\Catalog\Domain\Brand\InvalidBrandName;
+use App\Catalog\Domain\Naming\InvalidRecordName;
+use App\Catalog\Domain\Naming\RecordName;
 use App\Catalog\Domain\Slug\SlugScope;
 use App\Catalog\Domain\Slug\SlugService;
 use App\Catalog\Domain\Slug\UnsluggableText;
@@ -26,16 +27,16 @@ final readonly class CreateBrandHandler
     }
 
     /**
-     * @throws InvalidBrandName
+     * @throws InvalidRecordName
      */
     public function __invoke(CreateBrand $command): void
     {
-        $name = Brand::normalizeName($command->name);
+        $name = RecordName::normalize($command->name);
 
         try {
             $slug = $this->slugs->uniqueSlug(SlugScope::Brand, $name);
         } catch (UnsluggableText) {
-            throw InvalidBrandName::noLetterOrDigit();
+            throw InvalidRecordName::noLetterOrDigit();
         }
 
         $this->brands->add(Brand::create(

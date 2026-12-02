@@ -22,6 +22,7 @@ final readonly class DoctrineSlugRegistry implements SlugRegistry
     {
         $table = match ($scope) {
             SlugScope::Brand => 'brand',
+            SlugScope::Model => 'model',
         };
 
         return false !== $this->connection->fetchOne(

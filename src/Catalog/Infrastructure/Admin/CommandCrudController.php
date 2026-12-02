@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Catalog\Infrastructure\Admin;
 
+use App\Catalog\Domain\Naming\InvalidRecordName;
+use App\Catalog\Domain\Naming\RecordName;
 use App\Catalog\Infrastructure\Admin\Form\CommandDataMapper;
 use App\Shared\Application\Bus\CommandBus;
 use Doctrine\ORM\EntityManagerInterface;
@@ -25,6 +27,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Factory\FieldFactory;
 use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGeneratorInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Security\Permission;
 use Symfony\Component\Form\FormBuilderInterface;
+use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -46,7 +49,10 @@ use Symfony\Contracts\Translation\TranslatorInterface;
  * AfterEntityPersistedEvent carries the created entity. Uploaded files are not processed
  * (the images come with story 1.10, through their own use case).
  *
- * A refused delete shows its reason and dispatches no AfterEntityDeletedEvent.
+ * A refused delete shows its reason and dispatches no AfterEntityDeletedEvent. A refused edit
+ * whose reason the controller knows shows it under the field (the form is shown again with the
+ * input) or as a flash message (back to the page, input lost), and dispatches no
+ * AfterEntityUpdatedEvent; an unknown reason is rethrown.
  *
  * Attributes are not inherited: each concrete controller carries #[IsGranted(Permission::BACK_OFFICE)].
  *
@@ -68,6 +74,11 @@ abstract class CommandCrudController extends AbstractCrudController
         protected readonly TranslatorInterface $translator,
     ) {
     }
+
+    /**
+     * Prefix of the translation keys of the record ("admin.brand"): "{prefix}.error.name_empty"….
+     */
+    abstract protected function translationPrefix(): string;
 
     /**
      * The class of the command sent by the "new" form: the data_class of that form (AD-6).
@@ -112,12 +123,45 @@ abstract class CommandCrudController extends AbstractCrudController
 
     /**
      * Turns a refused command into a message under a field of the form, or returns false.
+     * Knows the name of the record (RecordName); a controller adds its own fields.
      *
      * @param FormInterface<mixed> $form
      */
     protected function addCommandErrorToForm(FormInterface $form, \Throwable $exception): bool
     {
-        return false;
+        if (!$exception instanceof InvalidRecordName || !$form->has('name')) {
+            return false;
+        }
+
+        $prefix = $this->translationPrefix();
+        $message = match ($exception->getCode()) {
+            InvalidRecordName::EMPTY => $this->translator->trans($prefix.'.error.name_empty'),
+            InvalidRecordName::TOO_LONG => $this->translator->trans($prefix.'.error.name_too_long', ['%max%' => RecordName::MAX_LENGTH]),
+            InvalidRecordName::FORBIDDEN_CHARACTER => $this->translator->trans($prefix.'.error.name_forbidden_character'),
+            default => $this->translator->trans($prefix.'.error.name_no_letter_or_digit'),
+        };
+        $form->get('name')->addError(new FormError($message));
+
+        return true;
+    }
+
+    /**
+     * Rich text (Trix) with two subheading levels, h2 and h3, whose buttons assets/admin.js adds
+     * to the toolbar. The h1 stays out: the public page already has its own (the record name).
+     *
+     * @return array<string, mixed>
+     */
+    protected function richTextEditorConfig(): array
+    {
+        $heading = static fn (string $tagName): array => ['tagName' => $tagName, 'terminal' => true, 'breakOnReturn' => true, 'group' => false];
+
+        return [
+            'blockAttributes' => ['heading2' => $heading('h2'), 'heading3' => $heading('h3')],
+            'lang' => [
+                'heading2' => $this->translator->trans('admin.rich_text.heading2'),
+                'heading3' => $this->translator->trans('admin.rich_text.heading3'),
+            ],
+        ];
     }
 
     /**
@@ -196,12 +240,53 @@ abstract class CommandCrudController extends AbstractCrudController
 
     public function updateEntity(EntityManagerInterface $entityManager, object $entityInstance): void
     {
-        $command = $this->editForm?->getData();
-        if (!\is_object($command)) {
+        $form = $this->editForm;
+        $command = $form?->getData();
+        if (null === $form || !\is_object($command)) {
             throw new \LogicException('The edit form was not submitted.');
         }
 
-        $this->commandBus->dispatch($command);
+        try {
+            $this->commandBus->dispatch($command);
+        } catch (\Throwable $exception) {
+            if ($this->addCommandErrorToForm($form, $exception)) {
+                throw new EditRefused($form, $exception);
+            }
+
+            throw new CommandRefused($this->commandErrorMessage($exception) ?? throw $exception, $exception);
+        }
+    }
+
+    /**
+     * EasyAdmin's edit(), except that a refused command shows the form again with its reason
+     * under the field, or goes back to the page with a flash message.
+     *
+     * @param AdminContext<TEntity> $context
+     */
+    public function edit(AdminContext $context): KeyValueStore|Response
+    {
+        try {
+            return parent::edit($context);
+        } catch (CommandRefused $refused) {
+            $this->addFlash('danger', $refused->getMessage());
+
+            return $this->redirect($context->getRequest()->getUri());
+        } catch (EditRefused $refused) {
+            $responseParameters = $this->configureResponseParameters(KeyValueStore::new([
+                'pageName' => Crud::PAGE_EDIT,
+                'templateName' => 'crud/edit',
+                'edit_form' => $refused->form,
+                'entity' => $context->getEntity(),
+            ]));
+
+            $event = new AfterCrudActionEvent($context, $responseParameters);
+            $this->container->get('event_dispatcher')->dispatch($event);
+            if ($event->isPropagationStopped()) {
+                return $event->getResponse();
+            }
+
+            return $responseParameters;
+        }
     }
 
     /**

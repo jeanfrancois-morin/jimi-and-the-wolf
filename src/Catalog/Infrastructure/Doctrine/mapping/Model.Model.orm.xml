@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
+                          https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Catalog\Domain\Model\Model" table="model">
+        <indexes>
+            <index name="idx_model_brand" columns="brand_id"/>
+            <index name="idx_model_instrument_type" columns="instrument_type"/>
+        </indexes>
+        <id name="id" type="guid"/>
+        <!-- The brand by id only (AD-3); the foreign key to brand is declared by the migration. -->
+        <field name="brandId" column="brand_id" type="guid"/>
+        <!-- French ICU collation: lists sort accents next to their letter (Consistency Conventions). -->
+        <field name="name" type="string" length="150">
+            <options>
+                <option name="collation">fr-x-icu</option>
+            </options>
+        </field>
+        <!-- Brand and name, 150 characters, plus a collision suffix. -->
+        <field name="slug" type="string" length="160" unique="true"/>
+        <!-- The slug of a row of the instrument_type reference list (foreign key in the migration). -->
+        <field name="instrumentType" column="instrument_type" type="string" length="40" enum-type="App\Catalog\Domain\Model\InstrumentType"/>
+        <field name="productionStartYear" column="production_start_year" type="smallint"/>
+        <field name="productionEndYear" column="production_end_year" type="smallint" nullable="true"/>
+        <field name="article" type="text"/>
+        <field name="status" type="string" length="20" enum-type="App\Catalog\Domain\Editorial\EditorialStatus"/>
+        <field name="firstPublishedAt" type="datetime_immutable" nullable="true"/>
+    </entity>
+</doctrine-mapping>

@@ -7,17 +7,14 @@ namespace App\Tests\Unit\Catalog\Domain;
 use App\Catalog\Domain\Brand\Brand;
 use App\Catalog\Domain\Brand\BrandHasModels;
 use App\Catalog\Domain\Brand\BrandId;
-use App\Catalog\Domain\Brand\InvalidBrandName;
 use App\Catalog\Domain\Editorial\EditorialStatus;
 use App\Catalog\Domain\Editorial\TransitionNotAllowed;
 use App\Catalog\Domain\Slug\Slug;
 use App\Tests\Unit\Catalog\Fixture\StubBrandModels;
 use PHPUnit\Framework\Attributes\CoversClass;
-use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(Brand::class)]
-#[CoversClass(InvalidBrandName::class)]
 #[CoversClass(BrandHasModels::class)]
 #[CoversClass(TransitionNotAllowed::class)]
 final class BrandTest extends TestCase
@@ -76,36 +73,11 @@ final class BrandTest extends TestCase
         self::assertSame('<p>Fullerton</p>', $brand->presentation());
     }
 
-    public function testTheNameIsTrimmedAndItsSpacesReduced(): void
+    public function testTheNameIsNormalizedAtCreation(): void
     {
-        self::assertSame('Music Man', Brand::normalizeName("  Music \t \u{A0} Man  "));
-    }
+        $brand = Brand::create(BrandId::generate(), "  Music \t Man  ", Slug::fromString('music-man'), '');
 
-    /**
-     * @return iterable<string, array{string}>
-     */
-    public static function invalidNames(): iterable
-    {
-        yield 'empty' => [''];
-        yield 'spaces only' => ['   '];
-        yield 'too long' => [str_repeat('a', Brand::NAME_MAX_LENGTH + 1)];
-        yield 'no letter nor digit' => ['!!!'];
-        yield 'control character' => ["Fen\u{0000}der"];
-        yield 'zero-width character' => ["Fen\u{200B}der"];
-        yield 'invalid UTF-8' => ["Fen\xC3der"];
-    }
-
-    #[DataProvider('invalidNames')]
-    public function testRefusesAnInvalidName(string $name): void
-    {
-        $this->expectException(InvalidBrandName::class);
-
-        Brand::normalizeName($name);
-    }
-
-    public function testANameOf150CharactersIsAccepted(): void
-    {
-        self::assertSame(str_repeat('é', 150), Brand::normalizeName(str_repeat('é', 150)));
+        self::assertSame('Music Man', $brand->name());
     }
 
     public function testABrandWithModelsCannotBeDeleted(): void

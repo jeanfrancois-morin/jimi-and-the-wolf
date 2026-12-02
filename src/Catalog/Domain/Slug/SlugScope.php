@@ -10,4 +10,5 @@ namespace App\Catalog\Domain\Slug;
 enum SlugScope: string
 {
     case Brand = 'brand';
+    case Model = 'model';
 }

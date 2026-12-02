@@ -13,7 +13,6 @@ use App\Catalog\Domain\Brand\Brand;
 use App\Catalog\Domain\Brand\BrandHasModels;
 use App\Catalog\Domain\Brand\BrandId;
 use App\Catalog\Domain\Brand\BrandRepository;
-use App\Catalog\Domain\Brand\InvalidBrandName;
 use App\Catalog\Domain\Editorial\TransitionNotAllowed;
 use App\Identity\Domain\Permission;
 use App\Shared\Application\Bus\CommandBus;
@@ -25,8 +24,6 @@ use EasyCorp\Bundle\EasyAdminBundle\Context\AdminContext;
 use EasyCorp\Bundle\EasyAdminBundle\Field\Field;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
-use Symfony\Component\Form\FormError;
-use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
 use Symfony\Contracts\Translation\TranslatorInterface;
@@ -105,26 +102,7 @@ final class BrandCrudController extends CommandCrudController
             ->onlyOnForms()
             ->setRequired(false)
             ->setHelp('admin.brand.help.presentation')
-            ->setTrixEditorConfig($this->subheadingsConfig());
-    }
-
-    /**
-     * Two subheading levels for Trix (h2, h3), whose buttons assets/admin.js adds to the
-     * toolbar. The h1 stays out: the public page already has its own (the brand name).
-     *
-     * @return array<string, mixed>
-     */
-    private function subheadingsConfig(): array
-    {
-        $heading = static fn (string $tagName): array => ['tagName' => $tagName, 'terminal' => true, 'breakOnReturn' => true, 'group' => false];
-
-        return [
-            'blockAttributes' => ['heading2' => $heading('h2'), 'heading3' => $heading('h3')],
-            'lang' => [
-                'heading2' => $this->translator->trans('admin.rich_text.heading2'),
-                'heading3' => $this->translator->trans('admin.rich_text.heading3'),
-            ],
-        ];
+            ->setTrixEditorConfig($this->richTextEditorConfig());
     }
 
     /**
@@ -143,6 +121,11 @@ final class BrandCrudController extends CommandCrudController
     public function unpublish(AdminContext $context): RedirectResponse
     {
         return $this->runAction($context, new UnpublishBrand($this->brandOf($context)->id()->toString()));
+    }
+
+    protected function translationPrefix(): string
+    {
+        return 'admin.brand';
     }
 
     protected function createCommandClass(): string
@@ -181,26 +164,6 @@ final class BrandCrudController extends CommandCrudController
         }
 
         return $this->brands->get(BrandId::fromString($command->brandId));
-    }
-
-    /**
-     * @param FormInterface<mixed> $form
-     */
-    protected function addCommandErrorToForm(FormInterface $form, \Throwable $exception): bool
-    {
-        if (!$exception instanceof InvalidBrandName || !$form->has('name')) {
-            return false;
-        }
-
-        $message = match ($exception->getCode()) {
-            InvalidBrandName::EMPTY => $this->translator->trans('admin.brand.error.name_empty'),
-            InvalidBrandName::TOO_LONG => $this->translator->trans('admin.brand.error.name_too_long', ['%max%' => Brand::NAME_MAX_LENGTH]),
-            InvalidBrandName::FORBIDDEN_CHARACTER => $this->translator->trans('admin.brand.error.name_forbidden_character'),
-            default => $this->translator->trans('admin.brand.error.name_no_letter_or_digit'),
-        };
-        $form->get('name')->addError(new FormError($message));
-
-        return true;
     }
 
     protected function commandErrorMessage(\Throwable $exception): ?string

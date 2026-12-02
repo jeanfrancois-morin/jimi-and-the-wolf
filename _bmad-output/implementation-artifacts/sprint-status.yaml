@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-29-2026 12:00
-last_updated: 12-02-2026 10:00
+last_updated: 12-02-2026 19:00
 project: Jimi and the wolf
 project_key: NOKEY
 tracking_system: file-system
@@ -40,7 +40,7 @@ development_status:
   1-2-protéger-le-contenu-éditorial-local: done
   1-3-se-connecter-au-back-office: done
   1-4-gérer-les-marques-et-leur-statut: done
-  1-5-gérer-les-modèles: backlog
+  1-5-gérer-les-modèles: review
   1-6-gérer-les-artistes-et-les-morceaux: backlog
   1-7-saisir-une-apparition-et-sa-vidéo: backlog
   1-8-sourcer-une-apparition: backlog

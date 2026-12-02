@@ -43,6 +43,10 @@ final class DashboardController extends AbstractDashboardController
                     'label' => 'admin.dashboard.create.brand',
                     'url' => $this->adminUrlGenerator->setController(BrandCrudController::class)->setAction(Action::NEW)->generateUrl(),
                 ],
+                [
+                    'label' => 'admin.dashboard.create.model',
+                    'url' => $this->adminUrlGenerator->setController(ModelCrudController::class)->setAction(Action::NEW)->generateUrl(),
+                ],
             ],
         ]);
     }
@@ -64,6 +68,7 @@ final class DashboardController extends AbstractDashboardController
     public function configureMenuItems(): iterable
     {
         yield MenuItem::linkToDashboard('admin.menu.dashboard', 'internal:home');
+        yield MenuItem::linkTo(ModelCrudController::class, 'admin.menu.models', 'internal:folder-open');
         yield MenuItem::linkTo(BrandCrudController::class, 'admin.menu.brands', 'internal:folder-open');
     }
 

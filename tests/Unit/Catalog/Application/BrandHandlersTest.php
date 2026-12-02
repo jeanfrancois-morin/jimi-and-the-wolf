@@ -17,8 +17,8 @@ use App\Catalog\Application\Brand\UpdateBrandHandler;
 use App\Catalog\Domain\Brand\BrandHasModels;
 use App\Catalog\Domain\Brand\BrandId;
 use App\Catalog\Domain\Brand\BrandNotFound;
-use App\Catalog\Domain\Brand\InvalidBrandName;
 use App\Catalog\Domain\Editorial\EditorialStatus;
+use App\Catalog\Domain\Naming\InvalidRecordName;
 use App\Catalog\Domain\Slug\SlugService;
 use App\Tests\Unit\Catalog\Fixture\DomainEditorialWorkflow;
 use App\Tests\Unit\Catalog\Fixture\InMemoryBrandRepository;
@@ -69,7 +69,7 @@ final class BrandHandlersTest extends TestCase
         try {
             $this->create('!!!');
             self::fail('The name was accepted.');
-        } catch (InvalidBrandName) {
+        } catch (InvalidRecordName) {
             self::assertSame([], $this->brands->all());
         }
     }
@@ -80,8 +80,8 @@ final class BrandHandlersTest extends TestCase
         try {
             $this->create('ー');
             self::fail('The name was accepted.');
-        } catch (InvalidBrandName $exception) {
-            self::assertSame(InvalidBrandName::NO_LETTER_OR_DIGIT, $exception->getCode());
+        } catch (InvalidRecordName $exception) {
+            self::assertSame(InvalidRecordName::NO_LETTER_OR_DIGIT, $exception->getCode());
             self::assertSame([], $this->brands->all());
         }
     }

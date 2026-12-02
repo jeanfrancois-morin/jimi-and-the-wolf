@@ -1,0 +1,15 @@
+{# Record of a model (UX-DR36): its status, its form, then its appearances (story 1.7 lists them). #}
+{% extends '@EasyAdmin/crud/edit.html.twig' %}
+
+{% block content_title %}
+    {{- parent() }} {{ include('admin/field/_status_badge.html.twig', {status: entity.instance.editorialStatus}, with_context: false) -}}
+{% endblock %}
+
+{% block edit_form %}
+    {{ parent() }}
+
+    <section class="admin-record-section" aria-labelledby="admin-model-appearances-title">
+        <h2 id="admin-model-appearances-title" class="admin-record-section__title">{{ 'admin.model.appearances.title'|trans({}, 'messages') }}</h2>
+        <p class="admin-record-section__empty">{{ 'admin.model.appearances.empty'|trans({}, 'messages') }}</p>
+    </section>
+{% endblock %}
