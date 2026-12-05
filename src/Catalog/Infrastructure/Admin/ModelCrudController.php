@@ -97,7 +97,7 @@ final class ModelCrudController extends CommandCrudController
             ->renderAsForm()
             ->displayIf(static fn (Model $model): bool => $model->isPublished());
 
-        return $actions
+        return $this->labelNewAction($actions)
             ->add(Crud::PAGE_INDEX, $publish)
             ->add(Crud::PAGE_INDEX, $unpublish)
             ->add(Crud::PAGE_EDIT, $publish)

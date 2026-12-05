@@ -11,6 +11,7 @@ use App\Shared\Application\Bus\CommandBus;
 use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Collection\FieldCollection;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Config\KeyValueStore;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Option\EA;
@@ -120,6 +121,15 @@ abstract class CommandCrudController extends AbstractCrudController
      * @return TEntity
      */
     abstract protected function createdEntity(object $command): object;
+
+    /**
+     * The "new" button of the list says what it creates, as the dashboard shortcut does
+     * ("Créer un morceau"), instead of EasyAdmin's "Créer Morceau".
+     */
+    protected function labelNewAction(Actions $actions): Actions
+    {
+        return $actions->update(Crud::PAGE_INDEX, Action::NEW, fn (Action $action): Action => $action->setLabel($this->translationPrefix().'.title.new'));
+    }
 
     /**
      * Turns a refused command into a message under a field of the form, or returns false.

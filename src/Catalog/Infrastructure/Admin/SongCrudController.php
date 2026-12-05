@@ -77,7 +77,7 @@ final class SongCrudController extends CommandCrudController
 
     public function configureActions(Actions $actions): Actions
     {
-        return $actions->disable(Action::BATCH_DELETE, Action::DETAIL);
+        return $this->labelNewAction($actions)->disable(Action::BATCH_DELETE, Action::DETAIL);
     }
 
     public function configureFields(string $pageName): iterable
