@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Tests\Functional\Catalog;
 
+use App\Catalog\Application\Model\CreateModel;
 use App\Catalog\Domain\Brand\Brand;
+use App\Catalog\Domain\Model\ModelId;
 use App\Catalog\Infrastructure\Admin\BrandCrudController;
 use App\Catalog\Infrastructure\Admin\CommandCrudController;
 use App\Catalog\Infrastructure\Admin\DashboardController;
@@ -14,7 +16,6 @@ use App\Identity\Application\CreateAuthor;
 use App\Identity\Domain\UserId;
 use App\Identity\Infrastructure\Security\UserProvider;
 use App\Shared\Application\Bus\CommandBus;
-use App\Tests\Unit\Catalog\Fixture\StubBrandModels;
 use Doctrine\DBAL\Connection;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -29,6 +30,7 @@ use Symfony\Component\DomCrawler\Crawler;
 #[CoversClass(CommandCrudController::class)]
 #[CoversClass(CommandDataMapper::class)]
 #[CoversClass(DashboardController::class)]
+#[CoversClass(DoctrineBrandModels::class)]
 final class BrandAdminTest extends WebTestCase
 {
     private KernelBrowser $client;
@@ -40,7 +42,7 @@ final class BrandAdminTest extends WebTestCase
         $container = self::getContainer();
         $connection = $container->get(Connection::class);
         $connection->executeStatement('TRUNCATE app_user');
-        $connection->executeStatement('TRUNCATE brand');
+        $connection->executeStatement('TRUNCATE model, brand');
 
         $container->get(CommandBus::class)->dispatch(new CreateAuthor(UserId::generate()->toString(), 'jef', 'correct horse battery'));
         $this->client->loginUser($container->get(UserProvider::class)->loadUserByIdentifier('jef'));
@@ -256,12 +258,11 @@ final class BrandAdminTest extends WebTestCase
     {
         $this->createBrand('Gibson');
         $id = $this->brand('Gibson')->id();
+        self::getContainer()->get(CommandBus::class)->dispatch(
+            new CreateModel(ModelId::generate()->toString(), $id->toString(), 'Les Paul', 'guitare-electrique', 1952),
+        );
         $crawler = $this->client->request('GET', '/admin/brand');
         $token = $crawler->filter('input[name="token"]')->attr('value');
-
-        // Models come with story 1.5: the port answers "yes" for this brand.
-        $this->client->disableReboot();
-        self::getContainer()->set(DoctrineBrandModels::class, new StubBrandModels($id));
 
         $this->client->request('POST', '/admin/brand/'.$id.'/delete', ['token' => $token]);
         $crawler = $this->client->followRedirect();

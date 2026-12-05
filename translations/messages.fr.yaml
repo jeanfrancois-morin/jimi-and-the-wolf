@@ -13,6 +13,7 @@ admin:
     menu:
         dashboard: Tableau de bord
         brands: Marques
+        models: Instruments
         logout: Se déconnecter
     dashboard:
         title: Tableau de bord
@@ -20,6 +21,7 @@ admin:
             title: Créer
             empty: Aucune fiche à créer pour le moment.
             brand: Créer une marque
+            model: Créer un instrument
     status:
         draft: Brouillon
         published: Publié
@@ -50,6 +52,62 @@ admin:
             name_no_letter_or_digit: Le nom doit contenir au moins une lettre ou un chiffre.
             has_models: "Cette marque a des modèles. Supprimez-les ou rattachez-les à une autre marque, puis supprimez la marque."
             transition_not_allowed: "Le statut de cette marque a déjà changé. La page est à jour."
+    model:
+        label:
+            singular: Instrument
+            plural: Instruments
+        title:
+            index: Instruments
+            new: Créer un instrument
+            edit: "Instrument « %name% »"
+        field:
+            name: Nom
+            full_name: Instrument
+            brand: Marque
+            instrument_type: Type
+            production_period: Production
+            production_start_year: Début de production
+            production_end_year: Fin de production
+            status: Statut
+            article: Article
+        placeholder:
+            brand: Choisissez une marque
+            instrument_type: Choisissez un type
+        help:
+            name: "Le nom sans la marque, par exemple « Les Paul ». La marque le précède sur le site : « Gibson Les Paul ». Le nom ne se modifie plus ensuite."
+            production_end_year: Laissez vide si l'instrument est toujours produit.
+            brand: "Changer de marque ne change ni le nom ni l'adresse de la page de l'instrument."
+            article: "Facultatif. Présentez l'instrument et citez les versions réellement jouées, avec leur année et leur contexte."
+        action:
+            publish: Publier
+            unpublish: Dépublier
+        appearances:
+            title: Apparitions
+            empty: Aucune apparition pour l'instant.
+        error:
+            name_empty: Saisissez le nom de l'instrument.
+            name_too_long: "Le nom compte %max% caractères au plus."
+            name_forbidden_character: "Le nom contient un caractère invisible ou de contrôle, souvent venu d'un copier-coller. Retapez-le."
+            name_no_letter_or_digit: Le nom doit contenir au moins une lettre ou un chiffre.
+            brand_unknown: Choisissez la marque de l'instrument.
+            instrument_type_unknown: Choisissez le type d'instrument.
+            production_start_missing: Saisissez l'année de début de production.
+            production_year_out_of_range: "Saisissez une année entre %first% et %last%."
+            production_end_before_start: L'année de fin précède l'année de début.
+            has_appearances: "Cet instrument a des apparitions. Supprimez-les ou rattachez-les à un autre instrument, puis supprimez l'instrument."
+            transition_not_allowed: "Le statut de cet instrument a déjà changé. La page est à jour."
+
+catalog:
+    instrument_type:
+        guitare-electrique: Guitare électrique
+        guitare-acoustique: Guitare acoustique
+        basse: Basse
+        batterie: Batterie
+        clavier: Clavier
+        autre: Autre
+    production_period:
+        since: "depuis %start%"
+        range: "%start%–%end%"
 
 security:
     login:

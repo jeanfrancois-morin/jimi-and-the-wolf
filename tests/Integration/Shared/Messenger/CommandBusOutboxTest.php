@@ -15,6 +15,7 @@ use App\Tests\Integration\Shared\Messenger\Fixture\Command\RemoveTestAggregate;
 use App\Tests\Integration\Shared\Messenger\Fixture\Command\RenameTestAggregate;
 use App\Tests\Integration\Shared\Messenger\Fixture\TestAggregateEvent;
 use App\Tests\Integration\Shared\Messenger\Fixture\TestAggregateId;
+use App\Tests\Integration\Shared\Messenger\Fixture\TestAggregateTable;
 use App\Tests\Integration\Shared\Messenger\Fixture\TestHandlerFailed;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
@@ -40,9 +41,7 @@ final class CommandBusOutboxTest extends KernelTestCase
         self::bootKernel();
         // The outbox table comes from the migrations only (run them on the test database first),
         // so a broken migration fails these tests. The test aggregate table is test-only.
-        self::entityManager()->getConnection()->executeStatement(
-            'CREATE TABLE IF NOT EXISTS test_aggregate (id UUID NOT NULL PRIMARY KEY, name VARCHAR(255) NOT NULL)',
-        );
+        TestAggregateTable::create(self::entityManager()->getConnection());
 
         self::ensureKernelShutdown();
     }

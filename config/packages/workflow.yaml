@@ -9,6 +9,7 @@ framework:
                 service: App\Catalog\Infrastructure\Workflow\EditorialStatusMarkingStore
             supports:
                 - App\Catalog\Domain\Brand\Brand
+                - App\Catalog\Domain\Model\Model
             initial_marking: draft
             places:
                 - draft

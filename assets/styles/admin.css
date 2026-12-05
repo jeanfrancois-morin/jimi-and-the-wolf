@@ -143,7 +143,35 @@ body.ea {
     padding: 0;
 }
 
-/* badge-status (DESIGN.md): editorial status in the lists */
+/* Record page (edit page of a model): sections under the form */
+.admin-record-section {
+    background: var(--jw-color-surface);
+    border-radius: var(--jw-radius-md);
+    margin-top: var(--jw-spacing-6);
+    padding: var(--jw-spacing-4) var(--jw-spacing-6);
+}
+
+.admin-record-section__title {
+    color: var(--jw-color-on-surface);
+    font-size: var(--jw-font-headline-sm-size);
+    font-weight: var(--jw-font-headline-sm-weight);
+    line-height: var(--jw-font-headline-sm-line-height);
+    margin: 0 0 var(--jw-spacing-3);
+}
+
+.admin-record-section__empty {
+    color: var(--jw-color-on-surface-variant);
+    font-size: var(--jw-font-body-md-size);
+    line-height: var(--jw-font-body-md-line-height);
+    margin: 0;
+}
+
+/* badge-status (DESIGN.md): editorial status in the lists and on a record page */
+.content-title .badge-status {
+    margin-left: var(--jw-spacing-2);
+    vertical-align: middle;
+}
+
 .badge-status {
     border-radius: var(--jw-radius-sm);
     display: inline-block;

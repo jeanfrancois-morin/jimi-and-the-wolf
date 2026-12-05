@@ -7,7 +7,7 @@ namespace App\Catalog\Infrastructure\Admin;
 /**
  * A command of the back-office was refused by the domain; the message is the translated reason.
  *
- * @internal thrown by CommandCrudController::deleteEntity(), caught by its delete()
+ * @internal thrown by CommandCrudController::deleteEntity() and updateEntity(), caught by its delete() and edit()
  */
 final class CommandRefused extends \RuntimeException
 {

@@ -7,6 +7,8 @@ namespace App\Catalog\Domain\Brand;
 use App\Catalog\Domain\Editorial\EditorialStatus;
 use App\Catalog\Domain\Editorial\Publishable;
 use App\Catalog\Domain\Editorial\TransitionNotAllowed;
+use App\Catalog\Domain\Naming\InvalidRecordName;
+use App\Catalog\Domain\Naming\RecordName;
 use App\Catalog\Domain\Slug\Slug;
 use App\Shared\Domain\AggregateRoot;
 
@@ -16,7 +18,7 @@ use App\Shared\Domain\AggregateRoot;
  */
 class Brand extends AggregateRoot implements Publishable
 {
-    public const int NAME_MAX_LENGTH = 150;
+    public const int NAME_MAX_LENGTH = RecordName::MAX_LENGTH;
 
     private function __construct(
         private string $id,
@@ -29,47 +31,14 @@ class Brand extends AggregateRoot implements Publishable
     }
 
     /**
-     * @param string $name         normalized here (normalizeName()), whatever the caller did
+     * @param string $name         normalized here (RecordName::normalize()), whatever the caller did
      * @param string $presentation sanitized HTML, empty when there is none
      *
-     * @throws InvalidBrandName
+     * @throws InvalidRecordName
      */
     public static function create(BrandId $id, string $name, Slug $slug, string $presentation): self
     {
-        return new self($id->toString(), self::normalizeName($name), $slug->toString(), $presentation, EditorialStatus::Draft, null);
-    }
-
-    /**
-     * Trims the name and reduces its inner spaces to one.
-     *
-     * @throws InvalidBrandName
-     */
-    public static function normalizeName(string $name): string
-    {
-        // preg_* return null or false on invalid UTF-8: refused as well.
-        $collapsed = preg_replace('/[\s\p{Z}]+/u', ' ', $name);
-        if (null === $collapsed) {
-            throw InvalidBrandName::forbiddenCharacter();
-        }
-
-        $normalized = trim($collapsed);
-        if ('' === $normalized) {
-            throw InvalidBrandName::empty();
-        }
-
-        if (0 !== preg_match('/\p{C}/u', $normalized)) {
-            throw InvalidBrandName::forbiddenCharacter();
-        }
-
-        if (mb_strlen($normalized, 'UTF-8') > self::NAME_MAX_LENGTH) {
-            throw InvalidBrandName::tooLong(self::NAME_MAX_LENGTH);
-        }
-
-        if (1 !== preg_match('/[\p{L}\p{N}]/u', $normalized)) {
-            throw InvalidBrandName::noLetterOrDigit();
-        }
-
-        return $normalized;
+        return new self($id->toString(), RecordName::normalize($name), $slug->toString(), $presentation, EditorialStatus::Draft, null);
     }
 
     /**
