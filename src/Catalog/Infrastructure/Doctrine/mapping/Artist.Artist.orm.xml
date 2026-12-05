@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
+                  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping
+                          https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
+    <entity name="App\Catalog\Domain\Artist\Artist" table="artist">
+        <id name="id" type="guid"/>
+        <!-- French ICU collation: lists sort accents next to their letter (Consistency Conventions). -->
+        <field name="name" type="string" length="150">
+            <options>
+                <option name="collation">fr-x-icu</option>
+            </options>
+        </field>
+        <!-- 150 characters, plus a collision suffix. -->
+        <field name="slug" type="string" length="160" unique="true"/>
+    </entity>
+</doctrine-mapping>

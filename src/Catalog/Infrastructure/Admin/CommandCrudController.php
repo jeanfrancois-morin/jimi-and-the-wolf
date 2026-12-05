@@ -129,7 +129,8 @@ abstract class CommandCrudController extends AbstractCrudController
      */
     protected function addCommandErrorToForm(FormInterface $form, \Throwable $exception): bool
     {
-        if (!$exception instanceof InvalidRecordName || !$form->has('name')) {
+        $field = $this->recordNameField();
+        if (!$exception instanceof InvalidRecordName || !$form->has($field)) {
             return false;
         }
 
@@ -140,9 +141,17 @@ abstract class CommandCrudController extends AbstractCrudController
             InvalidRecordName::FORBIDDEN_CHARACTER => $this->translator->trans($prefix.'.error.name_forbidden_character'),
             default => $this->translator->trans($prefix.'.error.name_no_letter_or_digit'),
         };
-        $form->get('name')->addError(new FormError($message));
+        $form->get($field)->addError(new FormError($message));
 
         return true;
+    }
+
+    /**
+     * The form field of the name of the record (RecordName): "name", or "title" for a song.
+     */
+    protected function recordNameField(): string
+    {
+        return 'name';
     }
 
     /**

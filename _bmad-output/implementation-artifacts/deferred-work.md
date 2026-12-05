@@ -27,3 +27,7 @@
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-4-gerer-marques-statut.md`
   summary: Le contrôle d'origine des actions Publier/Dépublier exige `trusted_proxies` derrière le proxy TLS de production.
   evidence: `comesFromThisSite()` compare `Origin` à `getSchemeAndHttpHost()` ; derrière Caddy sans en-têtes de confiance, la requête paraît en http et toutes les actions répondraient 403 (même cause que le constat 16 de la 1.3, epic 6).
+
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-6-gerer-artistes-morceaux.md`
+  summary: Mesurer la croissance de la mémoire de la suite PHPUnit, que `memory_limit` à 512M (story 1.6) pourrait masquer.
+  evidence: pic de 125 Mo, sous la limite de 128 Mo, alors que la suite a dépassé 128M pendant l'implémentation ; même famille que les fins prématurées `zend_mm_heap corrupted` notées en 1.4 et 1.5. Pour trancher, mesurer la mémoire par classe de test (noyaux gardés par `disableReboot()`, services surchargés).

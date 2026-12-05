@@ -11,4 +11,6 @@ enum SlugScope: string
 {
     case Brand = 'brand';
     case Model = 'model';
+    case Artist = 'artist';
+    case Song = 'song';
 }

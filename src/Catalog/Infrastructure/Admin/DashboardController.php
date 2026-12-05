@@ -47,6 +47,14 @@ final class DashboardController extends AbstractDashboardController
                     'label' => 'admin.dashboard.create.model',
                     'url' => $this->adminUrlGenerator->setController(ModelCrudController::class)->setAction(Action::NEW)->generateUrl(),
                 ],
+                [
+                    'label' => 'admin.dashboard.create.song',
+                    'url' => $this->adminUrlGenerator->setController(SongCrudController::class)->setAction(Action::NEW)->generateUrl(),
+                ],
+                [
+                    'label' => 'admin.dashboard.create.artist',
+                    'url' => $this->adminUrlGenerator->setController(ArtistCrudController::class)->setAction(Action::NEW)->generateUrl(),
+                ],
             ],
         ]);
     }
@@ -70,6 +78,9 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::linkToDashboard('admin.menu.dashboard', 'internal:home');
         yield MenuItem::linkTo(ModelCrudController::class, 'admin.menu.models', 'internal:folder-open');
         yield MenuItem::linkTo(BrandCrudController::class, 'admin.menu.brands', 'internal:folder-open');
+        yield MenuItem::linkTo(SongCrudController::class, 'admin.menu.songs', 'internal:folder-open');
+        // One list for performers and musicians (AD-4): their roles come from songs and appearances.
+        yield MenuItem::linkTo(ArtistCrudController::class, 'admin.menu.artists', 'internal:folder-open');
     }
 
     public function configureUserMenu(UserInterface $user): UserMenu
