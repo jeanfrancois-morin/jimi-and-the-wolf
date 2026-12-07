@@ -68,6 +68,8 @@ final class ModelAdminTest extends WebTestCase
         $this->client->click($link->link());
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('form#new-Model-form input[name="Model[name]"]');
+        // No min nor max: EasyAdmin would block the form without the message of the server.
+        self::assertSelectorNotExists('input[name^="Model[production"][min], input[name^="Model[production"][max]');
     }
 
     public function testTheFormOffersTheBrandsAndTheTypesInOrder(): void

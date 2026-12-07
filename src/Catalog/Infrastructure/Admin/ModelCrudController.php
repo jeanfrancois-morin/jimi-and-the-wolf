@@ -147,14 +147,12 @@ final class ModelCrudController extends CommandCrudController
             ->setFormTypeOption('choice_translation_domain', false)
             ->setFormTypeOption('placeholder', 'admin.model.placeholder.instrument_type');
 
-        $years = ['min' => ProductionPeriod::FIRST_YEAR, 'max' => (int) $this->clock->now()->format('Y')];
-
-        yield IntegerField::new('productionStartYear', 'admin.model.field.production_start_year')
-            ->setFormTypeOption('attr', $years);
+        // No min nor max on the years: EasyAdmin would block the form with a red frame and no
+        // message. The bounds are checked by ProductionPeriod, whose message shows under the field.
+        yield IntegerField::new('productionStartYear', 'admin.model.field.production_start_year');
 
         yield IntegerField::new('productionEndYear', 'admin.model.field.production_end_year')
             ->setRequired(false)
-            ->setFormTypeOption('attr', $years)
             ->setHelp('admin.model.help.production_end_year');
 
         yield TextEditorField::new('article', 'admin.model.field.article')

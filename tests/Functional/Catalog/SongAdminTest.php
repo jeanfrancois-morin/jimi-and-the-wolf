@@ -61,6 +61,8 @@ final class SongAdminTest extends WebTestCase
         $this->client->click($link->link());
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('form#new-Song-form input[name="Song[title]"]');
+        // No min nor max: EasyAdmin would block the form without the message of the server.
+        self::assertSelectorNotExists('input[name="Song[year]"][min], input[name="Song[year]"][max]');
     }
 
     public function testTheFormOffersAllTheArtistsSortedByName(): void

@@ -97,3 +97,29 @@ document.addEventListener('trix-initialize', (event) => {
 });
 // Editors initialized before this module ran.
 document.querySelectorAll('trix-editor').forEach(addSubheadingButtons);
+
+/*
+ * A message under a field comes from the server, after the form was sent. Once the author
+ * changes that field, the message no longer describes it: it is removed with its red frame.
+ * The server checks the field again at the next sending.
+ */
+/**
+ * @param {Event} event
+ */
+function clearFieldError(event) {
+    if (!(event.target instanceof Element)) {
+        return;
+    }
+
+    const group = event.target.closest('.form-group.has-error');
+    if (!group) {
+        return;
+    }
+
+    group.classList.remove('has-error');
+    group.querySelectorAll('.is-invalid').forEach((field) => field.classList.remove('is-invalid'));
+    group.querySelectorAll('.invalid-feedback').forEach((message) => message.remove());
+}
+
+document.addEventListener('input', clearFieldError);
+document.addEventListener('change', clearFieldError);

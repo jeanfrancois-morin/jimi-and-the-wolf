@@ -117,8 +117,9 @@ final class SongCrudController extends CommandCrudController
         yield Crud::PAGE_EDIT === $pageName ? $performer->setHelp('admin.song.help.performer') : $performer;
 
         yield IntegerField::new('year', 'admin.song.field.year')
+            // No min nor max: EasyAdmin would block the form with a red frame and no message.
+            // The bounds are checked by SongYear, whose message shows under the field.
             ->setRequired(false)
-            ->setFormTypeOption('attr', ['min' => SongYear::FIRST_YEAR, 'max' => $this->currentYear()])
             ->setHelp('admin.song.help.year');
 
         yield TextField::new('album', 'admin.song.field.album')
