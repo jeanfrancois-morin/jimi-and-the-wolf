@@ -48,7 +48,7 @@ admin:
             presentation: Présentation
         help:
             name: "%max% caractères au plus, par exemple « Gibson ». Le nom ne se modifie plus ensuite."
-            presentation: "Facultative. Le nom ne se modifie pas ici : le renommage arrivera avec une prochaine version."
+            presentation: Facultative.
         action:
             publish: Publier
             unpublish: Dépublier
