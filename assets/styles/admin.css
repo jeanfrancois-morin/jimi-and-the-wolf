@@ -203,3 +203,11 @@ body.ea {
     font-weight: 600;
     min-inline-size: 2.6em;
 }
+
+/* Meaning of the asterisk of the required fields, at the top of each form (RGAA 11.10). */
+.ea .admin-required-legend {
+    color: var(--jw-color-on-surface-variant);
+    font-size: var(--jw-font-body-md-size);
+    line-height: var(--jw-font-body-md-line-height);
+    margin-block-end: 1rem;
+}

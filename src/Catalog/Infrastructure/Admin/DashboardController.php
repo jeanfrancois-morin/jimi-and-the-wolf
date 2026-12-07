@@ -8,6 +8,7 @@ use App\Identity\Domain\Permission;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Config\UserMenu;
@@ -47,6 +48,14 @@ final class DashboardController extends AbstractDashboardController
                     'label' => 'admin.dashboard.create.model',
                     'url' => $this->adminUrlGenerator->setController(ModelCrudController::class)->setAction(Action::NEW)->generateUrl(),
                 ],
+                [
+                    'label' => 'admin.dashboard.create.song',
+                    'url' => $this->adminUrlGenerator->setController(SongCrudController::class)->setAction(Action::NEW)->generateUrl(),
+                ],
+                [
+                    'label' => 'admin.dashboard.create.artist',
+                    'url' => $this->adminUrlGenerator->setController(ArtistCrudController::class)->setAction(Action::NEW)->generateUrl(),
+                ],
             ],
         ]);
     }
@@ -60,6 +69,15 @@ final class DashboardController extends AbstractDashboardController
             ->disableDarkMode();
     }
 
+    /**
+     * Defaults of every CRUD of the back-office: the form theme that says the meaning of the
+     * asterisk and ties the help and the errors to their field (RGAA 11.10).
+     */
+    public function configureCrud(): Crud
+    {
+        return Crud::new()->addFormTheme('admin/form/theme.html.twig');
+    }
+
     public function configureAssets(): Assets
     {
         return Assets::new()->addAssetMapperEntry('admin');
@@ -70,6 +88,9 @@ final class DashboardController extends AbstractDashboardController
         yield MenuItem::linkToDashboard('admin.menu.dashboard', 'internal:home');
         yield MenuItem::linkTo(ModelCrudController::class, 'admin.menu.models', 'internal:folder-open');
         yield MenuItem::linkTo(BrandCrudController::class, 'admin.menu.brands', 'internal:folder-open');
+        yield MenuItem::linkTo(SongCrudController::class, 'admin.menu.songs', 'internal:folder-open');
+        // One list for performers and musicians (AD-4): their roles come from songs and appearances.
+        yield MenuItem::linkTo(ArtistCrudController::class, 'admin.menu.artists', 'internal:folder-open');
     }
 
     public function configureUserMenu(UserInterface $user): UserMenu

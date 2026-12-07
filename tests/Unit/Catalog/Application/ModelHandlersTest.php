@@ -28,6 +28,7 @@ use App\Catalog\Domain\Model\UnknownModelBrand;
 use App\Catalog\Domain\Naming\InvalidRecordName;
 use App\Catalog\Domain\Slug\Slug;
 use App\Catalog\Domain\Slug\SlugService;
+use App\Shared\Application\Validation\InvalidInput;
 use App\Tests\Unit\Catalog\Fixture\DomainEditorialWorkflow;
 use App\Tests\Unit\Catalog\Fixture\InMemoryBrandRepository;
 use App\Tests\Unit\Catalog\Fixture\InMemoryModelRepository;
@@ -194,6 +195,20 @@ final class ModelHandlersTest extends TestCase
         $this->expectException(ModelNotFound::class);
 
         (new PublishModelHandler($this->models, new DomainEditorialWorkflow($this->clock)))(new PublishModel(ModelId::generate()->toString()));
+    }
+
+    public function testEveryRefusedValueIsReportedAtOnce(): void
+    {
+        $this->assertCreatesNothing(InvalidInput::class, fn (): ModelId => $this->create('!!!', BrandId::generate()->toString(), 'theremine', 1849));
+
+        try {
+            $this->create('!!!', BrandId::generate()->toString(), 'theremine', 1849);
+        } catch (InvalidInput $exception) {
+            self::assertSame(
+                [InvalidRecordName::class, UnknownModelBrand::class, UnknownInstrumentType::class, InvalidProductionPeriod::class],
+                array_map(static fn (\Throwable $reason): string => $reason::class, $exception->reasons()),
+            );
+        }
     }
 
     private function create(

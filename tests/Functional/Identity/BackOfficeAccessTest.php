@@ -101,6 +101,27 @@ final class BackOfficeAccessTest extends WebTestCase
         self::assertStringContainsString('/assets/styles/admin-', (string) $this->client->getResponse()->getContent());
     }
 
+    /**
+     * @return iterable<string, array{string, string}>
+     */
+    public static function lists(): iterable
+    {
+        yield 'instruments' => ['/admin/model', 'Créer un instrument'];
+        yield 'marques' => ['/admin/brand', 'Créer une marque'];
+        yield 'morceaux' => ['/admin/song', 'Créer un morceau'];
+        yield 'artistes' => ['/admin/artist', 'Créer un artiste'];
+    }
+
+    #[DataProvider('lists')]
+    public function testTheNewButtonOfAListSaysWhatItCreates(string $path, string $label): void
+    {
+        $this->signIn(self::IDENTIFIER, self::PASSWORD);
+        $this->client->request('GET', $path);
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextSame('.global-actions .action-new', $label);
+    }
+
     public function testTheIdentifierIsCaseInsensitive(): void
     {
         $this->signIn('JEF', self::PASSWORD);

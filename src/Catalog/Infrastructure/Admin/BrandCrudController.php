@@ -26,6 +26,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Component\Translation\TranslatableMessage;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
@@ -78,7 +79,7 @@ final class BrandCrudController extends CommandCrudController
             ->renderAsForm()
             ->displayIf(static fn (Brand $brand): bool => $brand->isPublished());
 
-        return $actions
+        return $this->labelNewAction($actions)
             ->add(Crud::PAGE_INDEX, $publish)
             ->add(Crud::PAGE_INDEX, $unpublish)
             ->add(Crud::PAGE_EDIT, $publish)
@@ -90,7 +91,8 @@ final class BrandCrudController extends CommandCrudController
     {
         if (Crud::PAGE_EDIT !== $pageName) {
             yield TextField::new('name', 'admin.brand.field.name')
-                ->setFormTypeOption('attr', ['maxlength' => Brand::NAME_MAX_LENGTH]);
+                ->setFormTypeOption('attr', ['maxlength' => Brand::NAME_MAX_LENGTH])
+                ->setHelp(new TranslatableMessage('admin.brand.help.name', ['%max%' => Brand::NAME_MAX_LENGTH]));
         }
 
         yield Field::new('editorialStatus', 'admin.brand.field.status')

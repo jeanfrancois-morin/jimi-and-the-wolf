@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Catalog\Application\Model;
 
 use App\Catalog\Application\RichText\RichTextSanitizer;
+use App\Catalog\Domain\Brand\Brand;
 use App\Catalog\Domain\Model\InstrumentType;
 use App\Catalog\Domain\Model\InvalidProductionPeriod;
 use App\Catalog\Domain\Model\Model;
@@ -19,6 +20,8 @@ use App\Catalog\Domain\Slug\Slug;
 use App\Catalog\Domain\Slug\SlugScope;
 use App\Catalog\Domain\Slug\SlugService;
 use App\Catalog\Domain\Slug\UnsluggableText;
+use App\Shared\Application\Validation\InputChecks;
+use App\Shared\Application\Validation\InvalidInput;
 use Psr\Clock\ClockInterface;
 
 /**
@@ -41,17 +44,21 @@ final readonly class CreateModelHandler
      * @throws UnknownModelBrand
      * @throws UnknownInstrumentType
      * @throws InvalidProductionPeriod
+     * @throws InvalidInput            when several of the above are refused at once
      */
     public function __invoke(CreateModel $command): void
     {
-        $name = RecordName::normalize($command->name);
-        $brand = $this->brands->get($command->brandId);
-        $type = InstrumentType::fromSlug($command->instrumentType);
-        $period = ProductionPeriod::fromYears(
+        $checks = new InputChecks();
+        $name = $checks->run(static fn (): string => RecordName::normalize($command->name));
+        $brand = $checks->run(fn (): Brand => $this->brands->get($command->brandId));
+        $type = $checks->run(static fn (): InstrumentType => InstrumentType::fromSlug($command->instrumentType));
+        $period = $checks->run(fn (): ProductionPeriod => ProductionPeriod::fromYears(
             $command->productionStartYear,
             $command->productionEndYear,
             (int) $this->clock->now()->format('Y'),
-        );
+        ));
+        $checks->throwIfAnyFailed();
+        \assert(null !== $name && null !== $brand && null !== $type && null !== $period);
 
         try {
             // The name alone must give a slug: otherwise the slug would be the brand's ("gibson").

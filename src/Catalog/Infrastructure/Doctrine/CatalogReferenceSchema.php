@@ -19,7 +19,10 @@ use Doctrine\ORM\Tools\ToolEvents;
  * and schema:validate agree with the database:
  *
  * - the instrument_type reference list (AD-10), whose rows the migrations write;
- * - the foreign keys between aggregates, which reference each other by id only (AD-3).
+ * - the foreign keys between aggregates, which reference each other by id only (AD-3):
+ *   model to brand and to instrument_type, song to artist (its performer).
+ *
+ * Each part is added once, when its tables are in the schema and it is not there yet.
  */
 #[AsDoctrineListener(event: ToolEvents::postGenerateSchema)]
 final class CatalogReferenceSchema
@@ -27,18 +30,31 @@ final class CatalogReferenceSchema
     public function postGenerateSchema(GenerateSchemaEventArgs $args): void
     {
         $schema = $args->getSchema();
-        if (!$schema->hasTable('model') || $schema->hasTable('instrument_type')) {
+        $completeModel = $schema->hasTable('model') && $schema->hasTable('brand') && !$schema->hasTable('instrument_type');
+        $completeSong = $schema->hasTable('song') && $schema->hasTable('artist') && !$schema->getTable('song')->hasForeignKey('fk_song_performer');
+        if (!$completeModel && !$completeSong) {
             return;
         }
 
-        $args->setSchema($schema->edit()
-            ->addTable(self::instrumentTypeTable())
-            ->modifyTableByUnquotedName('model', static function (TableEditor $model): void {
-                $model
-                    ->addForeignKeyConstraint(self::foreignKey('fk_model_brand', 'brand_id', 'brand', 'id'))
-                    ->addForeignKeyConstraint(self::foreignKey('fk_model_instrument_type', 'instrument_type', 'instrument_type', 'slug'));
-            })
-            ->create());
+        $editor = $schema->edit();
+
+        if ($completeModel) {
+            $editor
+                ->addTable(self::instrumentTypeTable())
+                ->modifyTableByUnquotedName('model', static function (TableEditor $model): void {
+                    $model
+                        ->addForeignKeyConstraint(self::foreignKey('fk_model_brand', 'brand_id', 'brand', 'id'))
+                        ->addForeignKeyConstraint(self::foreignKey('fk_model_instrument_type', 'instrument_type', 'instrument_type', 'slug'));
+                });
+        }
+
+        if ($completeSong) {
+            $editor->modifyTableByUnquotedName('song', static function (TableEditor $song): void {
+                $song->addForeignKeyConstraint(self::foreignKey('fk_song_performer', 'performer_id', 'artist', 'id'));
+            });
+        }
+
+        $args->setSchema($editor->create());
     }
 
     private static function instrumentTypeTable(): Table

@@ -1,0 +1,77 @@
+{#
+ # Form theme of the back-office, on top of EasyAdmin's (RGAA 11.10, input checks):
+ # - the meaning of the asterisk of the required fields is said at the top of each form;
+ # - the help of a field, which gives its expected format, and its error messages are tied
+ #   to the field by aria-describedby, and a refused field carries aria-invalid.
+ # The other blocks are EasyAdmin's. form_row is EasyAdmin's, with ids and attributes added.
+ #}
+{% extends '@EasyAdmin/crud/form_theme.html.twig' %}
+
+{% block form_start %}
+    {{- parent() -}}
+    {%- if form.parent is null -%}
+        <p class="admin-required-legend">{{ 'admin.form.required_legend'|trans }}</p>
+    {%- endif -%}
+{% endblock form_start %}
+
+{% block form_errors %}
+    {% if errors|length > 0 %}
+        <div id="{{ id }}_error" class="field-errors">
+            {% for error in errors %}
+                <div class="{{ attr.errorClass|default('') }} invalid-feedback d-block">{{ error.message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock form_errors %}
+
+{% block form_row %}
+    {% set row_attr = row_attr|merge({
+        class: row_attr.class|default('') ~ ' form-group',
+    }) %}
+    {% set field = form.vars.ea_vars.field|default(null) %}
+
+    {% set help_text = (field.help ?? false) ? field.help|trans(label_translation_parameters, translation_domain) : ((form.vars.help ?? false) ? form.vars.help|trans(form.vars.help_translation_parameters, form.vars.translation_domain) : null) %}
+    {% set described_by = attr['aria-describedby'] is defined ? [attr['aria-describedby']] : [] %}
+    {% if help_text %}{% set described_by = described_by|merge([id ~ '_help']) %}{% endif %}
+    {% if errors|length > 0 %}{% set described_by = described_by|merge([id ~ '_error']) %}{% endif %}
+    {% set widget_attr = described_by is empty ? attr : attr|merge({'aria-describedby': described_by|join(' ')}) %}
+    {% if not compound and not valid %}{% set widget_attr = widget_attr|merge({'aria-invalid': 'true'}) %}{% endif %}
+
+    <div class="{{ field.columns ?? field.defaultColumns ?? '' }}">
+        {%- set row_class = row_class|default(row_attr.class|default('mb-3')) -%}
+        <div {% with {attr: row_attr|merge({class: (row_class ~ ((not compound or force_error|default(false)) and not valid ? ' has-error'))|trim})} %}{{ block('attributes') }}{% endwith %}>
+            {{- form_label(form) -}}
+            <div class="form-widget">
+                {% set ea_addons = ea_addons|default({prepend: [], append: []}) %}
+
+                {% if ea_addons.prepend is not empty or ea_addons.append is not empty %}
+                    <div class="ea-input-group {{ disabled ? 'ea-input-group-disabled' }}">
+                        {% for addon in ea_addons.prepend %}
+                            <span class="ea-input-addon ea-input-addon-prepend">
+                                {%- if addon.icon %}<twig:ea:Icon name="{{ addon.icon }}" />{% endif %}{% if addon.html %}{{ addon.html|trans|raw }}{% elseif addon.text %}{{ addon.text }}{% endif -%}
+                            </span>
+                        {% endfor %}
+                        {{ form_widget(form, {attr: widget_attr}) }}
+                        {% for addon in ea_addons.append %}
+                            <span class="ea-input-addon ea-input-addon-append">
+                                {%- if addon.icon %}<twig:ea:Icon name="{{ addon.icon }}" />{% endif %}{% if addon.html %}{{ addon.html|trans|raw }}{% elseif addon.text %}{{ addon.text }}{% endif -%}
+                            </span>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    {{ form_widget(form, {attr: widget_attr}) }}
+                {% endif %}
+
+                {% if help_text %}
+                    <small id="{{ id }}_help" class="form-text form-help">{{ help_text|raw }}</small>
+                {% endif %}
+
+                {{- form_errors(form) -}}
+            </div>
+        </div>
+    </div>
+
+    {% if field.columns|default(null) is null %}
+        <div class="flex-fill"></div>
+    {% endif %}
+{% endblock form_row %}

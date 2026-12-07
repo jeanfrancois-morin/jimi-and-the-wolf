@@ -42,6 +42,7 @@ use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Component\Translation\TranslatableMessage;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
@@ -97,7 +98,7 @@ final class ModelCrudController extends CommandCrudController
             ->renderAsForm()
             ->displayIf(static fn (Model $model): bool => $model->isPublished());
 
-        return $actions
+        return $this->labelNewAction($actions)
             ->add(Crud::PAGE_INDEX, $publish)
             ->add(Crud::PAGE_INDEX, $unpublish)
             ->add(Crud::PAGE_EDIT, $publish)
@@ -132,7 +133,7 @@ final class ModelCrudController extends CommandCrudController
         if (Crud::PAGE_NEW === $pageName) {
             yield TextField::new('name', 'admin.model.field.name')
                 ->setFormTypeOption('attr', ['maxlength' => Model::NAME_MAX_LENGTH])
-                ->setHelp('admin.model.help.name');
+                ->setHelp(new TranslatableMessage('admin.model.help.name', ['%max%' => Model::NAME_MAX_LENGTH]));
         }
 
         $brand = ChoiceField::new('brandId', 'admin.model.field.brand')
@@ -147,15 +148,16 @@ final class ModelCrudController extends CommandCrudController
             ->setFormTypeOption('choice_translation_domain', false)
             ->setFormTypeOption('placeholder', 'admin.model.placeholder.instrument_type');
 
-        $years = ['min' => ProductionPeriod::FIRST_YEAR, 'max' => (int) $this->clock->now()->format('Y')];
+        // No min nor max on the years: EasyAdmin would block the form with a red frame and no
+        // message. The bounds are checked by ProductionPeriod, whose message shows under the field.
+        $years = ['%first%' => ProductionPeriod::FIRST_YEAR, '%last%' => (int) $this->clock->now()->format('Y')];
 
         yield IntegerField::new('productionStartYear', 'admin.model.field.production_start_year')
-            ->setFormTypeOption('attr', $years);
+            ->setHelp(new TranslatableMessage('admin.model.help.production_start_year', $years));
 
         yield IntegerField::new('productionEndYear', 'admin.model.field.production_end_year')
             ->setRequired(false)
-            ->setFormTypeOption('attr', $years)
-            ->setHelp('admin.model.help.production_end_year');
+            ->setHelp(new TranslatableMessage('admin.model.help.production_end_year', $years));
 
         yield TextEditorField::new('article', 'admin.model.field.article')
             ->setRequired(false)

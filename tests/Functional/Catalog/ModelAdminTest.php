@@ -68,6 +68,8 @@ final class ModelAdminTest extends WebTestCase
         $this->client->click($link->link());
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('form#new-Model-form input[name="Model[name]"]');
+        // No min nor max: EasyAdmin would block the form without the message of the server.
+        self::assertSelectorNotExists('input[name^="Model[production"][min], input[name^="Model[production"][max]');
     }
 
     public function testTheFormOffersTheBrandsAndTheTypesInOrder(): void
@@ -185,6 +187,17 @@ final class ModelAdminTest extends WebTestCase
         $crawler = $this->client->submit($form);
         self::assertStringContainsString('Saisissez l\'année de début de production.', $this->fieldGroup($crawler, 'productionStartYear')->text());
         self::assertSame(0, $this->modelCount());
+    }
+
+    public function testANameAndAPeriodRefusedTogetherAreShownAtOnce(): void
+    {
+        $crawler = $this->createModel('!!!', 'Gibson', start: 1849);
+
+        self::assertResponseStatusCodeSame(422);
+        self::assertStringContainsString('au moins une lettre ou un chiffre', $this->fieldGroup($crawler, 'name')->text());
+        self::assertStringContainsString('entre 1850 et', $this->fieldGroup($crawler, 'productionStartYear')->text());
+        self::assertSame('true', $crawler->filter('input[name="Model[name]"]')->attr('aria-invalid'));
+        self::assertSame('true', $crawler->filter('input[name="Model[productionStartYear]"]')->attr('aria-invalid'));
     }
 
     public function testAnInvalidPeriodIsShownUnderItsField(): void

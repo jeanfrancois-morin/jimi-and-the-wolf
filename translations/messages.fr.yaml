@@ -14,6 +14,8 @@ admin:
         dashboard: Tableau de bord
         brands: Marques
         models: Instruments
+        songs: Morceaux
+        artists: Artistes
         logout: Se déconnecter
     dashboard:
         title: Tableau de bord
@@ -22,6 +24,10 @@ admin:
             empty: Aucune fiche à créer pour le moment.
             brand: Créer une marque
             model: Créer un instrument
+            song: Créer un morceau
+            artist: Créer un artiste
+    form:
+        required_legend: Les champs marqués d'un astérisque (*) sont obligatoires.
     status:
         draft: Brouillon
         published: Publié
@@ -41,7 +47,8 @@ admin:
             status: Statut
             presentation: Présentation
         help:
-            presentation: "Facultative. Le nom ne se modifie pas ici : le renommage arrivera avec une prochaine version."
+            name: "%max% caractères au plus, par exemple « Gibson ». Le nom ne se modifie plus ensuite."
+            presentation: Facultative.
         action:
             publish: Publier
             unpublish: Dépublier
@@ -74,8 +81,9 @@ admin:
             brand: Choisissez une marque
             instrument_type: Choisissez un type
         help:
-            name: "Le nom sans la marque, par exemple « Les Paul ». La marque le précède sur le site : « Gibson Les Paul ». Le nom ne se modifie plus ensuite."
-            production_end_year: Laissez vide si l'instrument est toujours produit.
+            name: "Le nom sans la marque, %max% caractères au plus, par exemple « Les Paul ». La marque le précède sur le site : « Gibson Les Paul ». Le nom ne se modifie plus ensuite."
+            production_start_year: "Année sur quatre chiffres, entre %first% et %last%, par exemple 1952."
+            production_end_year: "Facultative. Année sur quatre chiffres, entre l'année de début et %last%. Laissez vide si l'instrument est toujours produit."
             brand: "Changer de marque ne change ni le nom ni l'adresse de la page de l'instrument."
             article: "Facultatif. Présentez l'instrument et citez les versions réellement jouées, avec leur année et leur contexte."
         action:
@@ -96,6 +104,55 @@ admin:
             production_end_before_start: L'année de fin précède l'année de début.
             has_appearances: "Cet instrument a des apparitions. Supprimez-les ou rattachez-les à un autre instrument, puis supprimez l'instrument."
             transition_not_allowed: "Le statut de cet instrument a déjà changé. La page est à jour."
+    artist:
+        label:
+            singular: Artiste
+            plural: Artistes
+        title:
+            index: Artistes
+            new: Créer un artiste
+        field:
+            name: Nom
+        help:
+            name: "Un groupe ou une personne, %max% caractères au plus, par exemple « Cream ». Le nom ne se modifie plus ensuite."
+        error:
+            name_empty: Saisissez le nom de l'artiste.
+            name_too_long: "Le nom compte %max% caractères au plus."
+            name_forbidden_character: "Le nom contient un caractère invisible ou de contrôle, souvent venu d'un copier-coller. Retapez-le."
+            name_no_letter_or_digit: Le nom doit contenir au moins une lettre ou un chiffre.
+            has_songs: "Cet artiste interprète des morceaux. Supprimez-les ou attribuez-les à un autre artiste, puis supprimez l'artiste."
+            has_appearances: "Cet artiste joue dans des apparitions. Supprimez-les ou attribuez-les à un autre artiste, puis supprimez l'artiste."
+    song:
+        label:
+            singular: Morceau
+            plural: Morceaux
+        title:
+            index: Morceaux
+            new: Créer un morceau
+            edit: "Morceau « %title% »"
+        field:
+            title: Titre
+            performer: Interprète
+            year: Année
+            album: Album
+        placeholder:
+            performer: Choisissez un interprète
+        help:
+            title: "%max% caractères au plus, par exemple « Crossroads ». Le titre ne se modifie plus ensuite."
+            performer: "Changer d'interprète ne change ni le titre ni l'adresse de la page du morceau."
+            year: "Facultative. Année sur quatre chiffres, entre %first% et %last%, par exemple 1968."
+            album: "Facultatif. %max% caractères au plus, par exemple « Wheels of Fire »."
+        error:
+            name_empty: Saisissez le titre du morceau.
+            name_too_long: "Le titre compte %max% caractères au plus."
+            name_forbidden_character: "Le titre contient un caractère invisible ou de contrôle, souvent venu d'un copier-coller. Retapez-le."
+            name_no_letter_or_digit: Le titre doit contenir au moins une lettre ou un chiffre.
+            performer_unknown: Choisissez l'interprète du morceau.
+            year_out_of_range: "Saisissez une année entre %first% et %last%."
+            album_too_long: "L'album compte %max% caractères au plus."
+            album_forbidden_character: "L'album contient un caractère invisible ou de contrôle, souvent venu d'un copier-coller. Retapez-le."
+            album_no_letter_or_digit: L'album doit contenir au moins une lettre ou un chiffre.
+            has_appearances: "Ce morceau a des apparitions. Supprimez-les ou rattachez-les à un autre morceau, puis supprimez le morceau."
 
 catalog:
     instrument_type:

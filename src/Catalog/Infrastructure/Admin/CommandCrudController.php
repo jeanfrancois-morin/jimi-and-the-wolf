@@ -8,9 +8,11 @@ use App\Catalog\Domain\Naming\InvalidRecordName;
 use App\Catalog\Domain\Naming\RecordName;
 use App\Catalog\Infrastructure\Admin\Form\CommandDataMapper;
 use App\Shared\Application\Bus\CommandBus;
+use App\Shared\Application\Validation\InvalidInput;
 use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Collection\FieldCollection;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Config\KeyValueStore;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Option\EA;
@@ -122,6 +124,32 @@ abstract class CommandCrudController extends AbstractCrudController
     abstract protected function createdEntity(object $command): object;
 
     /**
+     * The "new" button of the list says what it creates, as the dashboard shortcut does
+     * ("Créer un morceau"), instead of EasyAdmin's "Créer Morceau".
+     */
+    protected function labelNewAction(Actions $actions): Actions
+    {
+        return $actions->update(Crud::PAGE_INDEX, Action::NEW, fn (Action $action): Action => $action->setLabel($this->translationPrefix().'.title.new'));
+    }
+
+    /**
+     * Shows every reason of a refused command under its field: all the mistakes of a form at once
+     * (InvalidInput), or the only one. False when one of them belongs to no field.
+     *
+     * @param FormInterface<mixed> $form
+     */
+    private function addCommandErrorsToForm(FormInterface $form, \Throwable $exception): bool
+    {
+        foreach ($exception instanceof InvalidInput ? $exception->reasons() : [$exception] as $reason) {
+            if (!$this->addCommandErrorToForm($form, $reason)) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    /**
      * Turns a refused command into a message under a field of the form, or returns false.
      * Knows the name of the record (RecordName); a controller adds its own fields.
      *
@@ -129,7 +157,8 @@ abstract class CommandCrudController extends AbstractCrudController
      */
     protected function addCommandErrorToForm(FormInterface $form, \Throwable $exception): bool
     {
-        if (!$exception instanceof InvalidRecordName || !$form->has('name')) {
+        $field = $this->recordNameField();
+        if (!$exception instanceof InvalidRecordName || !$form->has($field)) {
             return false;
         }
 
@@ -140,9 +169,17 @@ abstract class CommandCrudController extends AbstractCrudController
             InvalidRecordName::FORBIDDEN_CHARACTER => $this->translator->trans($prefix.'.error.name_forbidden_character'),
             default => $this->translator->trans($prefix.'.error.name_no_letter_or_digit'),
         };
-        $form->get('name')->addError(new FormError($message));
+        $form->get($field)->addError(new FormError($message));
 
         return true;
+    }
+
+    /**
+     * The form field of the name of the record (RecordName): "name", or "title" for a song.
+     */
+    protected function recordNameField(): string
+    {
+        return 'name';
     }
 
     /**
@@ -249,7 +286,7 @@ abstract class CommandCrudController extends AbstractCrudController
         try {
             $this->commandBus->dispatch($command);
         } catch (\Throwable $exception) {
-            if ($this->addCommandErrorToForm($form, $exception)) {
+            if ($this->addCommandErrorsToForm($form, $exception)) {
                 throw new EditRefused($form, $exception);
             }
 
@@ -367,7 +404,7 @@ abstract class CommandCrudController extends AbstractCrudController
 
                 return $this->getRedirectResponseAfterSave($context, Action::NEW);
             } catch (\Throwable $exception) {
-                if (!$this->addCommandErrorToForm($newForm, $exception)) {
+                if (!$this->addCommandErrorsToForm($newForm, $exception)) {
                     throw $exception;
                 }
             }
