@@ -26,6 +26,8 @@ admin:
             model: Créer un instrument
             song: Créer un morceau
             artist: Créer un artiste
+    form:
+        required_legend: Les champs marqués d'un astérisque (*) sont obligatoires.
     status:
         draft: Brouillon
         published: Publié
@@ -45,6 +47,7 @@ admin:
             status: Statut
             presentation: Présentation
         help:
+            name: "%max% caractères au plus, par exemple « Gibson ». Le nom ne se modifie plus ensuite."
             presentation: "Facultative. Le nom ne se modifie pas ici : le renommage arrivera avec une prochaine version."
         action:
             publish: Publier
@@ -78,8 +81,9 @@ admin:
             brand: Choisissez une marque
             instrument_type: Choisissez un type
         help:
-            name: "Le nom sans la marque, par exemple « Les Paul ». La marque le précède sur le site : « Gibson Les Paul ». Le nom ne se modifie plus ensuite."
-            production_end_year: Laissez vide si l'instrument est toujours produit.
+            name: "Le nom sans la marque, %max% caractères au plus, par exemple « Les Paul ». La marque le précède sur le site : « Gibson Les Paul ». Le nom ne se modifie plus ensuite."
+            production_start_year: "Année sur quatre chiffres, entre %first% et %last%, par exemple 1952."
+            production_end_year: "Facultative. Année sur quatre chiffres, entre l'année de début et %last%. Laissez vide si l'instrument est toujours produit."
             brand: "Changer de marque ne change ni le nom ni l'adresse de la page de l'instrument."
             article: "Facultatif. Présentez l'instrument et citez les versions réellement jouées, avec leur année et leur contexte."
         action:
@@ -109,6 +113,8 @@ admin:
             new: Créer un artiste
         field:
             name: Nom
+        help:
+            name: "Un groupe ou une personne, %max% caractères au plus, par exemple « Cream ». Le nom ne se modifie plus ensuite."
         error:
             name_empty: Saisissez le nom de l'artiste.
             name_too_long: "Le nom compte %max% caractères au plus."
@@ -132,10 +138,10 @@ admin:
         placeholder:
             performer: Choisissez un interprète
         help:
-            title: Le titre ne se modifie plus ensuite.
+            title: "%max% caractères au plus, par exemple « Crossroads ». Le titre ne se modifie plus ensuite."
             performer: "Changer d'interprète ne change ni le titre ni l'adresse de la page du morceau."
-            year: Facultative.
-            album: Facultatif.
+            year: "Facultative. Année sur quatre chiffres, entre %first% et %last%, par exemple 1968."
+            album: "Facultatif. %max% caractères au plus, par exemple « Wheels of Fire »."
         error:
             name_empty: Saisissez le titre du morceau.
             name_too_long: "Le titre compte %max% caractères au plus."

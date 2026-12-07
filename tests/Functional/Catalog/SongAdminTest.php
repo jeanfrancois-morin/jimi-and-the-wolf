@@ -136,6 +136,41 @@ final class SongAdminTest extends WebTestCase
         self::assertSame(0, $this->songCount());
     }
 
+    public function testEveryRefusedValueIsShownUnderItsFieldAtOnce(): void
+    {
+        $crawler = $this->createSong('!!!', 'Cream', '1849', "Wheels\u{200B} of Fire");
+
+        self::assertResponseStatusCodeSame(422);
+        self::assertStringContainsString('Le titre doit contenir au moins une lettre ou un chiffre.', $this->fieldGroup($crawler, 'title')->text());
+        self::assertStringContainsString('Saisissez une année entre 1850 et', $this->fieldGroup($crawler, 'year')->text());
+        self::assertStringContainsString('L\'album contient un caractère invisible', $this->fieldGroup($crawler, 'album')->text());
+        self::assertSame(0, $this->songCount());
+    }
+
+    public function testTheFormSaysWhatTheAsteriskMeansAndTiesTheFormatToEachField(): void
+    {
+        $crawler = $this->client->request('GET', '/admin/song/new');
+
+        self::assertSelectorTextSame('form#new-Song-form .admin-required-legend', 'Les champs marqués d\'un astérisque (*) sont obligatoires.');
+        foreach (['title' => '150 caractères au plus', 'year' => 'entre 1850 et '.date('Y'), 'album' => '150 caractères au plus'] as $field => $format) {
+            $input = $crawler->filter(\sprintf('input[name="Song[%s]"]', $field));
+            self::assertSame(\sprintf('Song_%s_help', $field), $input->attr('aria-describedby'));
+            self::assertStringContainsString($format, $crawler->filter(\sprintf('#Song_%s_help', $field))->text());
+            self::assertNull($input->attr('aria-invalid'));
+        }
+    }
+
+    public function testARefusedFieldIsMarkedInvalidAndTiedToItsMessage(): void
+    {
+        $crawler = $this->createSong('Crossroads', 'Cream', '1849');
+
+        $year = $crawler->filter('input[name="Song[year]"]');
+        self::assertSame('true', $year->attr('aria-invalid'));
+        self::assertSame('Song_year_help Song_year_error', $year->attr('aria-describedby'));
+        self::assertStringContainsString('Saisissez une année entre 1850 et', $crawler->filter('#Song_year_error')->text());
+        self::assertNull($crawler->filter('input[name="Song[title]"]')->attr('aria-invalid'));
+    }
+
     public function testAMissingPerformerIsShownUnderItsField(): void
     {
         $crawler = $this->client->request('GET', '/admin/song/new');

@@ -34,6 +34,7 @@ use Psr\Clock\ClockInterface;
 use Symfony\Component\Form\FormError;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Component\Translation\TranslatableMessage;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
@@ -106,7 +107,7 @@ final class SongCrudController extends CommandCrudController
         if (Crud::PAGE_NEW === $pageName) {
             yield TextField::new('title', 'admin.song.field.title')
                 ->setFormTypeOption('attr', ['maxlength' => Song::TITLE_MAX_LENGTH])
-                ->setHelp('admin.song.help.title');
+                ->setHelp(new TranslatableMessage('admin.song.help.title', ['%max%' => Song::TITLE_MAX_LENGTH]));
         }
 
         $performer = ChoiceField::new('performerId', 'admin.song.field.performer')
@@ -120,12 +121,12 @@ final class SongCrudController extends CommandCrudController
             // No min nor max: EasyAdmin would block the form with a red frame and no message.
             // The bounds are checked by SongYear, whose message shows under the field.
             ->setRequired(false)
-            ->setHelp('admin.song.help.year');
+            ->setHelp(new TranslatableMessage('admin.song.help.year', ['%first%' => SongYear::FIRST_YEAR, '%last%' => $this->currentYear()]));
 
         yield TextField::new('album', 'admin.song.field.album')
             ->setRequired(false)
             ->setFormTypeOption('attr', ['maxlength' => Song::ALBUM_MAX_LENGTH])
-            ->setHelp('admin.song.help.album');
+            ->setHelp(new TranslatableMessage('admin.song.help.album', ['%max%' => Song::ALBUM_MAX_LENGTH]));
     }
 
     /**

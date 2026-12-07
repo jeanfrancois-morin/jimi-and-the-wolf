@@ -8,6 +8,7 @@ use App\Catalog\Domain\Naming\InvalidRecordName;
 use App\Catalog\Domain\Naming\RecordName;
 use App\Catalog\Infrastructure\Admin\Form\CommandDataMapper;
 use App\Shared\Application\Bus\CommandBus;
+use App\Shared\Application\Validation\InvalidInput;
 use Doctrine\ORM\EntityManagerInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Collection\FieldCollection;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
@@ -129,6 +130,23 @@ abstract class CommandCrudController extends AbstractCrudController
     protected function labelNewAction(Actions $actions): Actions
     {
         return $actions->update(Crud::PAGE_INDEX, Action::NEW, fn (Action $action): Action => $action->setLabel($this->translationPrefix().'.title.new'));
+    }
+
+    /**
+     * Shows every reason of a refused command under its field: all the mistakes of a form at once
+     * (InvalidInput), or the only one. False when one of them belongs to no field.
+     *
+     * @param FormInterface<mixed> $form
+     */
+    private function addCommandErrorsToForm(FormInterface $form, \Throwable $exception): bool
+    {
+        foreach ($exception instanceof InvalidInput ? $exception->reasons() : [$exception] as $reason) {
+            if (!$this->addCommandErrorToForm($form, $reason)) {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     /**
@@ -268,7 +286,7 @@ abstract class CommandCrudController extends AbstractCrudController
         try {
             $this->commandBus->dispatch($command);
         } catch (\Throwable $exception) {
-            if ($this->addCommandErrorToForm($form, $exception)) {
+            if ($this->addCommandErrorsToForm($form, $exception)) {
                 throw new EditRefused($form, $exception);
             }
 
@@ -386,7 +404,7 @@ abstract class CommandCrudController extends AbstractCrudController
 
                 return $this->getRedirectResponseAfterSave($context, Action::NEW);
             } catch (\Throwable $exception) {
-                if (!$this->addCommandErrorToForm($newForm, $exception)) {
+                if (!$this->addCommandErrorsToForm($newForm, $exception)) {
                     throw $exception;
                 }
             }

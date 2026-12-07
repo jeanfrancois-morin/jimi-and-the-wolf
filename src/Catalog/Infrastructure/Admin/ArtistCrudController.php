@@ -23,6 +23,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Dto\EntityDto;
 use EasyCorp\Bundle\EasyAdminBundle\Dto\SearchDto;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\Component\Translation\TranslatableMessage;
 use Symfony\Contracts\Translation\TranslatorInterface;
 
 /**
@@ -68,7 +69,8 @@ final class ArtistCrudController extends CommandCrudController
     {
         yield TextField::new('name', 'admin.artist.field.name')
             ->setSortable(false)
-            ->setFormTypeOption('attr', ['maxlength' => Artist::NAME_MAX_LENGTH]);
+            ->setFormTypeOption('attr', ['maxlength' => Artist::NAME_MAX_LENGTH])
+            ->setHelp(new TranslatableMessage('admin.artist.help.name', ['%max%' => Artist::NAME_MAX_LENGTH]));
     }
 
     /**

@@ -22,6 +22,8 @@ use App\Catalog\Domain\Song\SongHasAppearances;
 use App\Catalog\Domain\Song\SongId;
 use App\Catalog\Domain\Song\SongNotFound;
 use App\Catalog\Domain\Song\UnknownSongPerformer;
+use App\Shared\Application\Validation\InputChecks;
+use App\Shared\Application\Validation\InvalidInput;
 use App\Tests\Unit\Catalog\Fixture\InMemoryArtistRepository;
 use App\Tests\Unit\Catalog\Fixture\InMemorySongRepository;
 use App\Tests\Unit\Catalog\Fixture\StubSongAppearances;
@@ -35,6 +37,7 @@ use Symfony\Component\Clock\MockClock;
 #[CoversClass(SongPerformers::class)]
 #[CoversClass(SongNotFound::class)]
 #[CoversClass(UnknownSongPerformer::class)]
+#[CoversClass(InputChecks::class)]
 final class SongHandlersTest extends TestCase
 {
     private InMemoryArtistRepository $artists;
@@ -199,6 +202,39 @@ final class SongHandlersTest extends TestCase
         $this->artists->add(Artist::create($id, $name, Slug::fromString($slug)));
 
         return $id;
+    }
+
+    public function testEveryRefusedValueIsReportedAtOnce(): void
+    {
+        try {
+            $this->create('!!!', ArtistId::generate()->toString(), 1849, "Wheels\u{200B} of Fire");
+            self::fail('The song was created.');
+        } catch (InvalidInput $exception) {
+            self::assertSame(
+                [InvalidRecordName::class, UnknownSongPerformer::class, InvalidSongYear::class, InvalidSongAlbum::class],
+                array_map(static fn (\Throwable $reason): string => $reason::class, $exception->reasons()),
+            );
+        }
+
+        self::assertSame([], $this->songs->all());
+    }
+
+    public function testEveryRefusedChangeIsReportedAtOnce(): void
+    {
+        $id = $this->create('Crossroads', year: 1968, album: 'Wheels of Fire');
+
+        try {
+            $this->update(new UpdateSong($id->toString(), $this->cream->toString(), 1849, "Wheels\u{200B} of Fire"));
+            self::fail('The song was changed.');
+        } catch (InvalidInput $exception) {
+            self::assertSame(
+                [InvalidSongYear::class, InvalidSongAlbum::class],
+                array_map(static fn (\Throwable $reason): string => $reason::class, $exception->reasons()),
+            );
+        }
+
+        self::assertSame(1968, $this->songs->get($id)->year());
+        self::assertSame('Wheels of Fire', $this->songs->get($id)->album());
     }
 
     private function create(string $title, ?string $performerId = null, ?int $year = null, ?string $album = null): SongId

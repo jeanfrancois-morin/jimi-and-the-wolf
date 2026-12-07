@@ -117,8 +117,18 @@ function clearFieldError(event) {
     }
 
     group.classList.remove('has-error');
-    group.querySelectorAll('.is-invalid').forEach((field) => field.classList.remove('is-invalid'));
-    group.querySelectorAll('.invalid-feedback').forEach((message) => message.remove());
+    group.querySelectorAll('.field-errors, .invalid-feedback').forEach((message) => message.remove());
+    group.querySelectorAll('.is-invalid, [aria-invalid]').forEach((field) => {
+        field.classList.remove('is-invalid');
+        field.removeAttribute('aria-invalid');
+        // The messages are gone: the field no longer points to them (form theme, RGAA 11.10).
+        const describedBy = (field.getAttribute('aria-describedby') ?? '').split(' ').filter((id) => id !== '' && !id.endsWith('_error'));
+        if (describedBy.length > 0) {
+            field.setAttribute('aria-describedby', describedBy.join(' '));
+        } else {
+            field.removeAttribute('aria-describedby');
+        }
+    });
 }
 
 document.addEventListener('input', clearFieldError);

@@ -189,6 +189,17 @@ final class ModelAdminTest extends WebTestCase
         self::assertSame(0, $this->modelCount());
     }
 
+    public function testANameAndAPeriodRefusedTogetherAreShownAtOnce(): void
+    {
+        $crawler = $this->createModel('!!!', 'Gibson', start: 1849);
+
+        self::assertResponseStatusCodeSame(422);
+        self::assertStringContainsString('au moins une lettre ou un chiffre', $this->fieldGroup($crawler, 'name')->text());
+        self::assertStringContainsString('entre 1850 et', $this->fieldGroup($crawler, 'productionStartYear')->text());
+        self::assertSame('true', $crawler->filter('input[name="Model[name]"]')->attr('aria-invalid'));
+        self::assertSame('true', $crawler->filter('input[name="Model[productionStartYear]"]')->attr('aria-invalid'));
+    }
+
     public function testAnInvalidPeriodIsShownUnderItsField(): void
     {
         $crawler = $this->createModel('Les Paul', 'Gibson', start: 1960, end: 1958);

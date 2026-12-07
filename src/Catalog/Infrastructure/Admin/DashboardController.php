@@ -8,6 +8,7 @@ use App\Identity\Domain\Permission;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
+use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Config\UserMenu;
@@ -66,6 +67,15 @@ final class DashboardController extends AbstractDashboardController
             ->setTranslationDomain('messages')
             // Light theme only (DESIGN.md).
             ->disableDarkMode();
+    }
+
+    /**
+     * Defaults of every CRUD of the back-office: the form theme that says the meaning of the
+     * asterisk and ties the help and the errors to their field (RGAA 11.10).
+     */
+    public function configureCrud(): Crud
+    {
+        return Crud::new()->addFormTheme('admin/form/theme.html.twig');
     }
 
     public function configureAssets(): Assets
